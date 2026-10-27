@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_standard" name="shell-type"/>
+  <title>BookCycle &mdash; Notifications</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#fbb88e",
+            "on-surface": "#1c1c18",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffdbc7",
+            "primary-fixed-dim": "#ccc5c1",
+            "outline-variant": "#cec5bd",
+            "surface-container-highest": "#e5e2db",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#789787",
+            "surface-variant": "#e5e2db",
+            "inverse-primary": "#ccc5c1",
+            "tertiary-fixed-dim": "#aecebc",
+            "secondary": "#855230",
+            "on-tertiary-fixed": "#032015",
+            "surface-dim": "#dcdad3",
+            "on-primary-container": "#948f8a",
+            "background": "#fcf9f2",
+            "error": "#ba1a1a",
+            "primary-container": "#2b2825",
+            "on-secondary-container": "#794827",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#311300",
+            "tertiary": "#00190f",
+            "on-primary-fixed": "#1e1b18",
+            "secondary-container": "#febb90",
+            "surface-container-high": "#ebe8e1",
+            "primary": "#161411",
+            "primary-fixed": "#e8e1dc",
+            "on-background": "#1c1c18",
+            "inverse-surface": "#31312c",
+            "surface-bright": "#fcf9f2",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#4a4643",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f6f3ec",
+            "surface": "#fcf9f2",
+            "outline": "#7d766f",
+            "on-surface-variant": "#4c463f",
+            "on-secondary-fixed-variant": "#693b1b",
+            "surface-tint": "#625e5a",
+            "on-tertiary-fixed-variant": "#304d3f",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#f1eee7",
+            "tertiary-fixed": "#c9ead8",
+            "tertiary-container": "#112e22",
+            "inverse-on-surface": "#f3f0e9"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            margin: "3rem",
+            "space-lg": "1.5rem",
+            gutter: "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "margin-mobile": "1rem"
+          },
+          fontFamily: {
+            "label-lg": ["Public Sans"],
+            "headline-md": ["Newsreader"],
+            "body-sm": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "display-lg": ["Newsreader"],
+            "headline-sm": ["Newsreader"],
+            "label-sm": ["Public Sans"],
+            "body-lg": ["Public Sans"],
+            "headline-lg": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "label-md": ["Public Sans"]
+          },
+          fontSize: {
+            "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+            "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.005em", fontWeight: "500" }],
+            "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "500" }],
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "display-lg-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.015em", fontWeight: "500" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40">
+    <div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-lg">
+        <a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="#">
+          <img alt="BookCycle Logo" class="h-8 object-contain w-auto" src="/stitch/bookcycle_logo_original.png"/>
+          <span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-space-md lg:gap-space-lg h-full ml-space-sm">
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-material" href="#">Find Material</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="offer-material" href="#">Offer Material</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-listings" href="#">My Listings</a>
+          <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-requests" href="#">My Requests</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-space-sm sm:gap-space-md">
+        <a aria-current="page" class="relative p-2 rounded-full text-on-surface bg-surface-container transition-colors flex items-center justify-center border-b-2 border-primary" data-path="notifications" href="#" title="Notifications">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-secondary text-on-secondary rounded-full font-label-sm text-[10px] leading-none flex items-center justify-center font-bold" id="headerNotifBadge" style="display: none;">0</span>
+        </a>
+        <a class="font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container px-space-md py-2 rounded-lg transition-colors shadow-sm hidden sm:inline-flex items-center justify-center" data-path="offer-material" href="#">Offer Material</a>
+        <a class="flex items-center gap-space-xs p-1.5 rounded-full hover:bg-surface-container transition-colors border border-outline-variant/50" data-path="profile" href="#" title="Community Profile">
+          <div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-[12px] font-bold tracking-wider">AR</div>
+          <div class="hidden lg:flex flex-col text-left pr-space-xs leading-tight">
+            <span class="font-label-sm text-on-surface font-semibold">Arun R.</span>
+            <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Student</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]">
+    <div class="max-w-4xl mx-auto w-full px-margin-mobile md:px-gutter py-space-lg md:py-space-xl flex flex-col gap-space-lg">
+      <!-- Top Editorial Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant/30 pb-space-lg">
+        <div class="space-y-space-xs max-w-xl">
+          <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm uppercase tracking-wider">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            <span>Academic Notification Registry</span>
+            <span class="text-outline-variant">•</span>
+            <span>Activity Stream</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Notifications</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Stay updated on your offered materials, incoming requests, and handover statuses.</p>
+        </div>
+        <div class="flex items-center gap-space-sm shrink-0">
+          <button id="btnMarkAllRead" type="button" class="inline-flex items-center gap-1.5 px-space-md py-2 bg-surface text-on-surface hover:bg-surface-container rounded-lg font-label-sm text-label-sm font-semibold transition-colors shadow-sm border border-outline-variant/30">
+            <span class="material-symbols-outlined text-[16px]">done_all</span>
+            <span>Mark All as Read</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls Strip -->
+      <div class="flex items-center justify-between gap-space-sm bg-surface-container-low p-1.5 rounded-xl shadow-sm">
+        <div class="flex items-center gap-1" id="filterTabs">
+          <button id="tabAll" type="button" class="px-space-md py-1.5 rounded-lg font-label-lg text-label-lg bg-surface text-primary shadow-sm transition-all" onclick="setNotifFilter('all')">
+            All Notifications <span class="ml-1 font-normal text-on-surface-variant" id="countAll">(0)</span>
+          </button>
+          <button id="tabUnread" type="button" class="px-space-md py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" onclick="setNotifFilter('unread')">
+            Unread <span class="ml-1 font-normal text-on-surface-variant" id="countUnread">(0)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Feedback Banner -->
+      <div id="actionFeedbackBanner" class="hidden p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed font-body-sm flex items-center justify-between gap-space-sm shadow-sm transition-all">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" id="feedbackIcon">check_circle</span>
+          <span id="feedbackText" class="font-medium"></span>
+        </div>
+        <button type="button" class="text-current hover:opacity-75 transition-opacity cursor-pointer flex items-center" onclick="document.getElementById('actionFeedbackBanner').classList.add('hidden')">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Notifications Stream -->
+      <div id="notificationsContainer" class="flex flex-col gap-space-sm">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Empty State Card (Hidden initially) -->
+      <div id="noNotificationsMessage" class="hidden p-space-xl text-center bg-surface-container-low rounded-xl shadow-sm space-y-space-sm">
+        <span class="material-symbols-outlined text-outline text-[44px]">notifications_none</span>
+        <h3 class="font-headline-sm text-headline-sm text-primary">No notifications yet</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+          You are all caught up! You will receive notifications when other members request your materials or update your requests.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-surface-container border-t border-outline-variant/30 mt-space-xl">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-outline-variant/20">
+        <div class="md:col-span-6 space-y-space-sm">
+          <div class="flex items-center gap-space-sm">
+            <img alt="BookCycle Logo" class="h-7 object-contain w-auto" src="/stitch/bookcycle_logo_original.png"/>
+            <span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            A community platform for Donate, Reuse and Recycle. Non-commercial academic stewardship dedicated to preserving educational literature, notebooks, and research materials through collective campus sharing.
+          </p>
+        </div>
+        <div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter">
+          <div class="flex flex-col space-y-space-xs">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Material Categories</span>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Books</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Study Notes</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Notebooks</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Loose Papers</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Xerox / Printouts</a>
+          </div>
+          <div class="flex flex-col space-y-space-xs">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">My Workspace</span>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-listings" href="#">My Listings</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-requests" href="#">My Requests</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#">Notifications</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="#">Community Profile</a>
+          </div>
+          <div class="flex flex-col space-y-space-xs">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Exchange</span>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="offer-material" href="#">Offer Material</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Search Repository</a>
+            <a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant">
+        <p class="font-body-sm text-body-sm">&copy; 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p>
+        <span class="font-label-sm text-label-sm tracking-wider uppercase text-outline">Academic Stewardship &bull; Open Exchange</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auth Guard: Only logged-in users can access Notifications
+    (function checkAuth() {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+      }
+    })();
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatNotificationDate(isoString) {
+      if (!isoString) return 'Recent';
+      try {
+        const d = new Date(isoString);
+        const now = new Date();
+        const diffMs = now - d;
+        const diffMins = Math.floor(diffMs / (1000 * 60));
+        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        if (diffDays === 1) return 'Yesterday';
+        if (diffDays < 7) return `${diffDays}d ago`;
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return 'Recent';
+      }
+    }
+
+    // Step 6: Authentication verification
+    const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+    let currentUser = null;
+    try {
+      const rawUser = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (rawUser) currentUser = JSON.parse(rawUser);
+    } catch (e) {
+      currentUser = null;
+    }
+
+    if (!isLoggedIn || !currentUser || !currentUser.email) {
+      window.location.href = '/stitch/login.html';
+    }
+
+    const currentEmail = (currentUser?.email || '').trim().toLowerCase();
+    const isDemoUser = (currentEmail === 'arun.r@tce.edu');
+
+    // Demo notifications seeding for demo account
+    function seedDemoNotificationsIfEmpty() {
+      if (!isDemoUser) return;
+      try {
+        let notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+        if (!Array.isArray(notifs)) notifs = [];
+        const arunNotifs = notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === currentEmail);
+        if (arunNotifs.length === 0) {
+          const demoSeeds = [
+            {
+              id: 'NOTIF-DEMO-1',
+              recipientEmail: currentEmail,
+              type: 'new_request',
+              title: 'New request for Engineering Mathematics Notes',
+              message: 'P. Sundar requested your listing "Engineering Mathematics Notes" for semester revision.',
+              relatedRequestId: 'REQ-DEMO-1',
+              relatedMaterialCreatedAt: null,
+              read: false,
+              createdAt: new Date(Date.now() - 3600000 * 3).toISOString()
+            },
+            {
+              id: 'NOTIF-DEMO-2',
+              recipientEmail: currentEmail,
+              type: 'request_accepted',
+              title: 'Your request for Engineering Physics Compendium was accepted.',
+              message: 'The owner accepted your request. Handover method: Pick Up.',
+              relatedRequestId: 'REQ-DEMO-2',
+              relatedMaterialCreatedAt: null,
+              read: false,
+              createdAt: new Date(Date.now() - 3600000 * 24).toISOString()
+            }
+          ];
+          notifs = demoSeeds.concat(notifs);
+          localStorage.setItem('bookcycleNotifications', JSON.stringify(notifs));
+        }
+      } catch (e) {
+        console.error('BookCycle demo notifications seed error:', e);
+      }
+    }
+
+    seedDemoNotificationsIfEmpty();
+
+    let currentFilter = 'all';
+
+    function setNotifFilter(filter) {
+      currentFilter = filter;
+      const tabAll = document.getElementById('tabAll');
+      const tabUnread = document.getElementById('tabUnread');
+
+      if (filter === 'all') {
+        tabAll.className = 'px-space-md py-1.5 rounded-lg font-label-lg text-label-lg bg-surface text-primary shadow-sm transition-all';
+        tabUnread.className = 'px-space-md py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+      } else {
+        tabUnread.className = 'px-space-md py-1.5 rounded-lg font-label-lg text-label-lg bg-surface text-primary shadow-sm transition-all';
+        tabAll.className = 'px-space-md py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+      }
+
+      renderNotifications();
+    }
+    window.setNotifFilter = setNotifFilter;
+
+    let feedbackTimeout = null;
+    function showFeedback(message, isError = false) {
+      const banner = document.getElementById('actionFeedbackBanner');
+      const text = document.getElementById('feedbackText');
+      const icon = document.getElementById('feedbackIcon');
+      if (!banner || !text) return;
+
+      text.textContent = message;
+      if (isError) {
+        banner.className = 'p-space-md rounded-xl bg-error-container text-on-error-container font-body-sm flex items-center justify-between gap-space-sm shadow-sm transition-all';
+        if (icon) icon.textContent = 'error';
+      } else {
+        banner.className = 'p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed font-body-sm flex items-center justify-between gap-space-sm shadow-sm transition-all';
+        if (icon) icon.textContent = 'check_circle';
+      }
+      banner.classList.remove('hidden');
+
+      if (feedbackTimeout) clearTimeout(feedbackTimeout);
+      feedbackTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 5000);
+    }
+
+    function getAccountNotifications() {
+      let notifs = [];
+      try {
+        notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+        if (!Array.isArray(notifs)) notifs = [];
+      } catch (e) {
+        notifs = [];
+      }
+      return notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === currentEmail);
+    }
+
+    function getPendingRequestsForOwner() {
+      // Recycler separation: If bookcycleRecyclerLoggedIn === "true", do not treat as regular owner
+      if (localStorage.getItem('bookcycleRecyclerLoggedIn') === 'true') {
+        return [];
+      }
+
+      let requests = [];
+      try {
+        const raw = localStorage.getItem('bookcycleCollectionRequests');
+        if (raw) requests = JSON.parse(raw);
+        if (!Array.isArray(requests)) requests = [];
+      } catch (e) {
+        requests = [];
+      }
+
+      return requests.filter(req => {
+        if (!req || typeof req !== 'object') return false;
+        const purpose = (req.materialPurpose || req.purpose || '').trim().toLowerCase();
+        const status = (req.status || '').trim().toLowerCase();
+        const ownerEmail = (req.materialOwner?.email || req.ownerEmail || '').trim().toLowerCase();
+        return purpose === 'recycle' && status === 'pending' && ownerEmail === currentEmail;
+      });
+    }
+
+    function handleOwnerCollectionAction(requestId, action) {
+      if (!requestId || !action) return;
+      try {
+        const raw = localStorage.getItem('bookcycleCollectionRequests');
+        let requests = [];
+        if (raw) requests = JSON.parse(raw);
+        if (!Array.isArray(requests)) requests = [];
+
+        const targetReq = requests.find(r => r && String(r.id) === String(requestId));
+        if (!targetReq) {
+          showFeedback('Collection request not found.', true);
+          return;
+        }
+
+        // Duplicate / Safe Action Protection: only update if pending
+        const currentStatus = (targetReq.status || '').trim().toLowerCase();
+        if (currentStatus !== 'pending') {
+          showFeedback(`Request is already ${targetReq.status}.`, true);
+          renderNotifications();
+          return;
+        }
+
+        if (action === 'accept') {
+          targetReq.status = 'Accepted';
+          localStorage.setItem('bookcycleCollectionRequests', JSON.stringify(requests));
+          showFeedback('Collection request accepted.');
+        } else if (action === 'reject') {
+          targetReq.status = 'Rejected';
+          localStorage.setItem('bookcycleCollectionRequests', JSON.stringify(requests));
+          showFeedback('Collection request rejected.');
+        }
+
+        renderNotifications();
+      } catch (e) {
+        console.error('Error updating collection request:', e);
+        showFeedback('An error occurred while updating the request.', true);
+      }
+    }
+
+    function createCollectionRequestCard(req) {
+      const card = document.createElement('article');
+      card.className = 'p-space-md rounded-xl border transition-all flex items-start gap-space-md bg-surface-container-lowest border-secondary/40 shadow-sm';
+      card.setAttribute('data-id', req.id);
+
+      const title = req.materialTitle || req.title || 'Recyclable Material';
+      const recyclerName = req.recycler?.facilityName || req.recycler?.name || 'Authorized Recycler';
+      const quantity = req.materialQuantity || req.quantity || 'Standard batch';
+
+      let locationText = req.materialLocation || req.pickupAddress || req.location;
+      if (!locationText && req.materialCity) {
+        locationText = req.materialArea ? `${req.materialArea}, ${req.materialCity}` : req.materialCity;
+      }
+      if (!locationText && req.materialOwner) {
+        locationText = req.materialOwner.area ? `${req.materialOwner.area}, ${req.materialOwner.city || ''}` : (req.materialOwner.city || '');
+      }
+      locationText = locationText || 'Campus / Local';
+
+      const timeText = formatNotificationDate(req.requestedAt || req.createdAt);
+      const reqId = req.id || '';
+
+      card.innerHTML = `
+        <div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+          <span class="material-symbols-outlined text-[20px]">recycling</span>
+        </div>
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="flex items-center justify-between gap-space-sm flex-wrap">
+            <div class="flex items-center gap-space-xs flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-secondary-fixed text-on-secondary-fixed">Pending Collection</span>
+              <span class="text-outline-variant text-[12px]">&bull;</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">${escapeHtml(timeText)}</span>
+              <span class="text-outline-variant text-[12px]">&bull;</span>
+              <span class="font-mono text-[11px] text-on-surface-variant font-medium">${escapeHtml(reqId)}</span>
+            </div>
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Action Required"></span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-[16px] text-primary font-semibold leading-snug">
+              Collection Request: ${escapeHtml(title)}
+            </h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mt-0.5">
+              Recycler <strong class="text-on-surface font-semibold">${escapeHtml(recyclerName)}</strong> has requested collection for this material.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 py-2 px-3 rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px] text-primary">scale</span>
+              <span>Quantity: <strong class="text-on-surface font-medium">${escapeHtml(quantity)}</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+              <span>Location: <strong class="text-on-surface font-medium">${escapeHtml(locationText)}</strong></span>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-sm pt-2 border-t border-outline-variant/15 flex-wrap">
+            <button type="button" class="btn-accept-collection inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-xs" data-id="${escapeHtml(reqId)}">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+              <span>Accept Collection</span>
+            </button>
+            <button type="button" class="btn-reject-collection inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold bg-surface-container-high text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors" data-id="${escapeHtml(reqId)}">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+              <span>Reject Collection</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const btnAccept = card.querySelector('.btn-accept-collection');
+      if (btnAccept) {
+        btnAccept.addEventListener('click', () => {
+          handleOwnerCollectionAction(req.id, 'accept');
+        });
+      }
+
+      const btnReject = card.querySelector('.btn-reject-collection');
+      if (btnReject) {
+        btnReject.addEventListener('click', () => {
+          handleOwnerCollectionAction(req.id, 'reject');
+        });
+      }
+
+      return card;
+    }
+
+    function renderNotifications() {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+        return;
+      }
+
+      const userNotifs = getAccountNotifications();
+      const pendingRequests = getPendingRequestsForOwner();
+      const container = document.getElementById('notificationsContainer');
+      const emptyMsg = document.getElementById('noNotificationsMessage');
+      const countAll = document.getElementById('countAll');
+      const countUnread = document.getElementById('countUnread');
+      const headerBadge = document.getElementById('headerNotifBadge');
+
+      const regularUnreadCount = userNotifs.filter(n => !n.read).length;
+      const totalUnreadCount = regularUnreadCount + pendingRequests.length;
+      const totalAllCount = userNotifs.length + pendingRequests.length;
+
+      if (countAll) countAll.textContent = `(${totalAllCount})`;
+      if (countUnread) countUnread.textContent = `(${totalUnreadCount})`;
+
+      if (headerBadge) {
+        if (totalUnreadCount > 0) {
+          headerBadge.textContent = String(totalUnreadCount);
+          headerBadge.style.display = 'flex';
+        } else {
+          headerBadge.style.display = 'none';
+        }
+      }
+
+      const filtered = userNotifs.filter(n => currentFilter === 'all' || !n.read);
+      const showPendingRequests = (currentFilter === 'all' || currentFilter === 'unread') ? pendingRequests : [];
+
+      if (filtered.length === 0 && showPendingRequests.length === 0) {
+        container.innerHTML = '';
+        if (emptyMsg) emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyMsg) emptyMsg.classList.add('hidden');
+      container.innerHTML = '';
+
+      // Render pending collection requests first
+      showPendingRequests.forEach(req => {
+        const card = createCollectionRequestCard(req);
+        container.appendChild(card);
+      });
+
+      filtered.forEach(n => {
+        let iconName = 'notifications';
+        let iconBg = 'bg-secondary-fixed text-on-secondary-fixed';
+        let badgeText = 'Update';
+        let badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container text-on-surface-variant';
+        let actionLink = '';
+
+        if (n.type === 'new_request') {
+          iconName = 'forward_to_inbox';
+          iconBg = 'bg-secondary-fixed text-on-secondary-fixed';
+          badgeText = 'New Request';
+          badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-secondary-fixed text-on-secondary-fixed';
+          actionLink = `
+            <a href="/stitch/my-listings.html" data-path="my-listings" class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-secondary hover:underline">
+              <span>View in My Listings</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          `;
+        } else if (n.type === 'request_accepted') {
+          iconName = 'check_circle';
+          iconBg = 'bg-tertiary-fixed text-on-tertiary-fixed';
+          badgeText = 'Request Accepted';
+          badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-tertiary-fixed text-on-tertiary-fixed';
+          actionLink = `
+            <a href="/stitch/my-requests.html" data-path="my-requests" class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-secondary hover:underline">
+              <span>Coordinate in My Requests</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          `;
+        } else if (n.type === 'request_rejected') {
+          iconName = 'cancel';
+          iconBg = 'bg-surface-container-high text-on-surface-variant';
+          badgeText = 'Request Declined';
+          badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-medium bg-surface-container-high text-on-surface-variant';
+          actionLink = `
+            <a href="/stitch/my-requests.html" data-path="my-requests" class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-on-surface-variant hover:underline">
+              <span>View in My Requests</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          `;
+        } else if (n.type === 'listing_reserved') {
+          iconName = 'lock';
+          iconBg = 'bg-secondary-fixed-dim text-on-secondary-fixed';
+          badgeText = 'Listing Reserved';
+          badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-secondary-fixed-dim text-on-secondary-fixed';
+          actionLink = `
+            <a href="/stitch/my-listings.html" data-path="my-listings" class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-secondary hover:underline">
+              <span>View Listing Status</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          `;
+        } else if (n.type === 'request_completed') {
+          iconName = 'task_alt';
+          iconBg = 'bg-surface-container-highest text-on-surface';
+          badgeText = 'Handover Completed';
+          badgeClass = 'inline-flex items-center px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold bg-surface-container-highest text-on-surface';
+          actionLink = `
+            <a href="/stitch/my-requests.html" data-path="my-requests" class="inline-flex items-center gap-1 font-label-sm text-label-sm font-semibold text-secondary hover:underline">
+              <span>View Record</span>
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </a>
+          `;
+        }
+
+        const card = document.createElement('article');
+        const cardBgClass = n.read ? 'bg-surface-container-low/70 border-outline-variant/30 text-on-surface-variant' : 'bg-surface-container-lowest border-secondary/40 shadow-sm';
+        card.className = `p-space-md rounded-xl border transition-all flex items-start gap-space-md ${cardBgClass}`;
+        card.setAttribute('data-id', n.id);
+
+        card.innerHTML = `
+          <div class="w-10 h-10 rounded-full ${iconBg} flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+            <span class="material-symbols-outlined text-[20px]">${iconName}</span>
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-xs flex-wrap">
+                <span class="${badgeClass}">${badgeText}</span>
+                <span class="text-outline-variant text-[12px]">&bull;</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">${formatNotificationDate(n.createdAt)}</span>
+              </div>
+              ${!n.read ? '<span class="w-2 h-2 rounded-full bg-secondary shrink-0" title="Unread"></span>' : ''}
+            </div>
+            <h3 class="font-headline-sm text-[16px] text-primary font-semibold leading-snug">${escapeHtml(n.title)}</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">${escapeHtml(n.message)}</p>
+            <div class="flex items-center justify-between pt-2 gap-space-sm border-t border-outline-variant/15 mt-2">
+              <div>
+                ${actionLink}
+              </div>
+              <button type="button" class="btn-toggle-read text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors py-1 px-2 rounded hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[16px]">${n.read ? 'mark_email_unread' : 'done'}</span>
+                <span>${n.read ? 'Mark unread' : 'Mark as read'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        const toggleBtn = card.querySelector('.btn-toggle-read');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            toggleNotificationRead(n.id);
+          });
+        }
+
+        container.appendChild(card);
+      });
+
+      // Bind data-path navigation links
+      bindRoutes();
+    }
+
+    function toggleNotificationRead(notifId) {
+      try {
+        let notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+        if (Array.isArray(notifs)) {
+          const idx = notifs.findIndex(item => item && item.id === notifId);
+          if (idx !== -1) {
+            notifs[idx].read = !notifs[idx].read;
+            localStorage.setItem('bookcycleNotifications', JSON.stringify(notifs));
+            renderNotifications();
+          }
+        }
+      } catch (e) {
+        console.error('Error toggling notification state:', e);
+      }
+    }
+
+    function markAllAsRead() {
+      try {
+        let notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+        if (Array.isArray(notifs)) {
+          let changed = false;
+          notifs.forEach(item => {
+            if (item && (item.recipientEmail || '').trim().toLowerCase() === currentEmail && !item.read) {
+              item.read = true;
+              changed = true;
+            }
+          });
+          if (changed) {
+            localStorage.setItem('bookcycleNotifications', JSON.stringify(notifs));
+          }
+          renderNotifications();
+        }
+      } catch (e) {
+        console.error('Error marking all notifications as read:', e);
+      }
+    }
+
+    document.getElementById('btnMarkAllRead')?.addEventListener('click', markAllAsRead);
+
+    function updateHeaderUserInfo() {
+      if (!currentUser) return;
+      const fullName = currentUser.fullName || '';
+      const role = currentUser.role || '';
+      const parts = fullName.trim().split(/\s+/).filter(Boolean);
+      const initials = parts.length === 0 ? '' : parts.length === 1 ? parts[0].substring(0, 2).toUpperCase() : (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+
+      const headerChip = document.querySelector('header a[data-path="profile"]');
+      if (headerChip) {
+        if (fullName && role) {
+          headerChip.setAttribute('title', fullName + ' (' + role + ')');
+        } else if (fullName) {
+          headerChip.setAttribute('title', fullName);
+        }
+        if (initials) {
+          const headerAvatar = headerChip.querySelector('.w-8.h-8, div[class*="w-8"]');
+          if (headerAvatar) headerAvatar.textContent = initials;
+        }
+        if (fullName) {
+          const headerName = headerChip.querySelector('.hidden.lg\\:flex span:first-child, span.font-semibold');
+          if (headerName) headerName.textContent = fullName;
+        }
+        if (role) {
+          const headerRole = headerChip.querySelector('.hidden.lg\\:flex span:last-child, span.uppercase');
+          if (headerRole) headerRole.textContent = role;
+        }
+      }
+    }
+
+    function bindRoutes() {
+      const routes = {
+        home: '/stitch/home.html',
+        'find-material': '/stitch/find-material.html',
+        'offer-material': '/stitch/offer-material.html',
+        'my-listings': '/stitch/my-listings.html',
+        'my-requests': '/stitch/my-requests.html',
+        'material-details': '/stitch/material-details.html',
+        'request-material': '/stitch/request-material.html',
+        notifications: '/stitch/notifications.html',
+        profile: '/stitch/profile.html'
+      };
+
+      document.querySelectorAll('[data-path]').forEach(link => {
+        const path = link.getAttribute('data-path');
+        if (routes[path]) link.setAttribute('href', routes[path]);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+        return;
+      }
+      updateHeaderUserInfo();
+      renderNotifications();
+      bindRoutes();
+    });
+  </script>
+</body>
+</html>

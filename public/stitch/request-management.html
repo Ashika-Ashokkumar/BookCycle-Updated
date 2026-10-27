@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BookCycle — Requests</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#fcf9f2",
+          "error": "#ba1a1a",
+          "on-secondary-fixed-variant": "#693b1b",
+          "on-tertiary-container": "#789787",
+          "on-primary": "#ffffff",
+          "primary": "#161411",
+          "on-secondary-fixed": "#311300",
+          "outline": "#7d766f",
+          "surface": "#fcf9f2",
+          "tertiary-container": "#112e22",
+          "surface-container": "#f1eee7",
+          "surface-container-high": "#ebe8e1",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#4a4643",
+          "on-surface": "#1c1c18",
+          "inverse-on-surface": "#f3f0e9",
+          "on-error-container": "#93000a",
+          "primary-container": "#2b2825",
+          "surface-container-lowest": "#ffffff",
+          "on-tertiary-fixed-variant": "#304d3f",
+          "surface-container-highest": "#e5e2db",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#31312c",
+          "surface-tint": "#625e5a",
+          "tertiary-fixed-dim": "#aecebc",
+          "secondary": "#855230",
+          "on-tertiary-fixed": "#032015",
+          "on-primary-fixed": "#1e1b18",
+          "on-secondary-container": "#794827",
+          "surface-variant": "#e5e2db",
+          "background": "#fcf9f2",
+          "on-background": "#1c1c18",
+          "on-primary-container": "#948f8a",
+          "tertiary": "#00190f",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed-dim": "#fbb88e",
+          "primary-fixed-dim": "#ccc5c1",
+          "primary-fixed": "#e8e1dc",
+          "outline-variant": "#cec5bd",
+          "tertiary-fixed": "#c9ead8",
+          "inverse-primary": "#ccc5c1",
+          "surface-container-low": "#f6f3ec",
+          "secondary-container": "#febb90",
+          "surface-dim": "#dcdad3",
+          "secondary-fixed": "#ffdbc7",
+          "on-surface-variant": "#4c463f",
+          "on-error": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "Public Sans"
+          ],
+          "headline-sm": [
+            "Newsreader"
+          ],
+          "display-lg-mobile": [
+            "Newsreader"
+          ],
+          "label-sm": [
+            "Public Sans"
+          ],
+          "headline-md": [
+            "Newsreader"
+          ],
+          "headline-lg": [
+            "Newsreader"
+          ],
+          "display-lg": [
+            "Newsreader"
+          ],
+          "body-md": [
+            "Public Sans"
+          ],
+          "body-sm": [
+            "Public Sans"
+          ],
+          "label-lg": [
+            "Public Sans"
+          ],
+          "label-md": [
+            "Public Sans"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      }
+    }
+  }</script><script>
+  (function checkAdminAuth() {
+    if (localStorage.getItem('bookcycleAdminLoggedIn') !== 'true') {
+      window.location.replace('/stitch/admin-login.html');
+    }
+  })();
+</script>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,40,37,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="BookCycle logo" class="h-8 w-auto object-contain" src="/stitch/bookcycle_logo_original.png"/></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary rounded"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="dashboard" href="/stitch/admin-dashboard.html">Dashboard</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="users" href="/stitch/user-management.html">Users</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="materials" href="/stitch/material-management.html">Materials</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="recycler-verification" href="/stitch/recycler-verification.html">Recyclers</a><a aria-current="page" class="font-label-md px-space-sm py-space-xs transition-colors bg-primary text-on-primary rounded" data-path="requests" href="/stitch/request-management.html">Requests</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="reports" href="/stitch/reports-complaints.html">Reports</a></nav></div><div class="flex items-center gap-space-sm"><a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface px-space-xs py-space-xs transition-colors" data-path="admin-login" href="/stitch/admin-login.html">Logout</a></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Title & Operational Statistics Deck -->
+<section class="w-full px-margin-mobile lg:px-margin py-space-lg">
+<div class="max-w-[1280px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Requests</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs max-w-2xl">Monitor material requests and recycler collection requests across BookCycle.</p>
+</div>
+<!-- Metric Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm w-full lg:w-auto">
+<div class="bg-surface-container p-space-md rounded flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Total Requests</span>
+<span id="metricActiveCustody" class="font-headline-md text-headline-md text-on-surface mt-space-xs">0</span>
+<span class="font-body-sm text-body-sm text-tertiary-fixed-variant flex items-center gap-1 mt-space-xs">
+<span class="material-symbols-outlined text-[16px]">verified</span> All Requests
+            </span>
+</div>
+<div class="bg-surface-container p-space-md rounded flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Material Requests</span>
+<span id="metricCampusHandovers" class="font-headline-md text-headline-md text-on-surface mt-space-xs">0</span>
+<span class="font-body-sm text-body-sm text-secondary flex items-center gap-1 mt-space-xs">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span> Donate / Reuse
+            </span>
+</div>
+<div class="bg-surface-container p-space-md rounded col-span-2 sm:col-span-1 flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Collection Requests</span>
+<span id="metricRecyclingLoads" class="font-headline-md text-headline-md text-on-surface mt-space-xs">0</span>
+<span class="font-body-sm text-body-sm text-tertiary-container flex items-center gap-1 mt-space-xs">
+<span class="material-symbols-outlined text-[16px]">recycling</span> Recycle
+            </span>
+</div>
+</div>
+</div>
+<!-- Segment Tabs & Multifaceted Filtering Controls -->
+<div class="flex flex-col gap-space-md">
+<!-- Request Type Tabs -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="font-label-md text-label-md px-space-md py-space-sm rounded bg-primary text-on-primary transition-all flex items-center gap-2 shadow-sm cursor-pointer" id="tab-all" onclick="switchTab('all')">
+<span>All Requests</span>
+<span id="tabCountAll" class="bg-primary-container text-on-primary text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+</button>
+<button class="font-label-md text-label-md px-space-md py-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-all flex items-center gap-2 cursor-pointer" id="tab-material" onclick="switchTab('material')">
+<span>Material Requests</span>
+<span id="tabCountMaterial" class="bg-surface-container-highest text-on-surface text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+</button>
+<button class="font-label-md text-label-md px-space-md py-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-all flex items-center gap-2 cursor-pointer" id="tab-collection" onclick="switchTab('collection')">
+<span>Collection Requests</span>
+<span id="tabCountCollection" class="bg-surface-container-highest text-on-surface text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+</button>
+</div>
+<!-- Filter Controls Bar -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Status Filter -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Status:</span>
+<select class="bg-surface font-body-sm text-body-sm text-on-surface px-space-sm py-1.5 rounded focus:outline-none cursor-pointer" id="statusFilter" onchange="applyFilters()">
+<option value="ALL">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Accepted">Accepted</option>
+<option value="Rejected">Rejected</option>
+<option value="Scheduled">Scheduled</option>
+<option value="Completed">Completed</option>
+<option value="Cancelled">Cancelled</option>
+</select>
+</div>
+<!-- Purpose Filter -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Purpose:</span>
+<select class="bg-surface font-body-sm text-body-sm text-on-surface px-space-sm py-1.5 rounded focus:outline-none cursor-pointer" id="purposeFilter" onchange="applyFilters()">
+<option value="ALL">All Purposes</option>
+<option value="DONATE">DONATE</option>
+<option value="REUSE">REUSE</option>
+<option value="RECYCLE">RECYCLE</option>
+</select>
+</div>
+<!-- Real-Time Search Input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[16px] absolute left-2.5 text-on-surface-variant">search</span>
+<input id="requestSearchInput" class="bg-surface pl-8 pr-space-md py-1.5 rounded font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary w-56 transition-all" placeholder="Search by ID, title, user..." type="text"/>
+</div>
+<!-- Locality -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase font-semibold">Madurai</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="rowCountDisplay">Showing 0 requests</span>
+<button class="font-label-sm text-label-sm text-outline hover:text-on-surface underline cursor-pointer" onclick="resetFilters()">Reset</button>
+</div>
+</div>
+</div>
+<!-- Request Monitoring Table Module -->
+<div class="bg-surface-container-lowest rounded overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Request ID</th>
+<th class="py-space-md px-space-md">Type</th>
+<th class="py-space-md px-space-md">Material</th>
+<th class="py-space-md px-space-md">Purpose</th>
+<th class="py-space-md px-space-md">Requester / Recycler</th>
+<th class="py-space-md px-space-md">Owner / Origin</th>
+<th class="py-space-md px-space-md">Status</th>
+<th class="py-space-md px-space-md">Date</th>
+<th class="py-space-md px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y-0" id="requestTableBody">
+<!-- Dynamically populated from real localStorage requests -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- Modal / Inspection Panel -->
+<div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="custodyModal">
+<div class="bg-surface max-w-2xl w-full rounded shadow-xl max-h-[90vh] overflow-y-auto flex flex-col">
+<!-- Modal Header -->
+<div class="bg-surface-container-high p-space-lg flex items-start justify-between">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold" id="modalRecordLabel">Request Details</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-space-xs" id="modalTitle">—</h2>
+<div class="font-label-md text-label-md text-on-surface-variant font-mono mt-0.5" id="modalReqId">#REQ-—</div>
+</div>
+<button class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors cursor-pointer" onclick="closeInspectionModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Material Specification Grid -->
+<div>
+<h4 class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-space-sm">Material Specifications</h4>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm">
+<div class="bg-surface-container p-space-sm rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Purpose</span>
+<div class="font-label-md text-label-md font-bold text-on-surface mt-0.5" id="modalPurpose">REUSE</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Category</span>
+<div class="font-body-sm text-body-sm font-semibold text-on-surface mt-0.5" id="modalCategory">—</div>
+</div>
+<div class="bg-surface-container p-space-sm rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Quantity</span>
+<div class="font-label-md text-label-md font-bold text-on-surface mt-0.5" id="modalQuantity">—</div>
+</div>
+</div>
+</div>
+<!-- Parties Involved -->
+<div>
+<h4 class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-space-sm">Parties Involved</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container p-space-md rounded">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-secondary font-semibold mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span> Source / Owner
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface" id="modalOwnerName">—</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="modalOwnerRole">—</div>
+<div class="font-label-sm text-label-sm text-outline mt-space-xs" id="modalOwnerEmail">—</div>
+</div>
+<div class="bg-surface-container p-space-md rounded">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase text-tertiary font-semibold mb-space-xs" id="modalTargetTypeLabel">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span> Recipient / Requester
+</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface" id="modalTargetName">—</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="modalTargetRole">—</div>
+<div class="mt-space-xs" id="modalTargetTag">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">—</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Location & Schedule -->
+<div class="bg-surface-container-low p-space-md rounded">
+<h4 class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-space-sm">Location &amp; Schedule</h4>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">pin_drop</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold" id="modalLocality">Campus Handover Desk - Madurai</div>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">schedule</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-semibold" id="modalTimeWindow">—</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Administrative Verification -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between p-space-sm bg-surface-container rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Current Status:</span>
+<span class="font-label-sm text-label-sm font-bold uppercase px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed" id="modalStatusBadge">Pending</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container rounded" id="modalStatusActionRow">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Administrative Action:</span>
+<div id="modalStatusButtons" class="flex items-center gap-space-xs">
+<!-- Dynamic Action Buttons -->
+</div>
+</div>
+<div class="hidden flex items-center justify-between p-space-sm bg-tertiary-fixed text-on-tertiary-fixed rounded" id="modalRecyclerVerificationRow">
+<span class="font-label-sm text-label-sm uppercase font-semibold">Recycler Verification Status:</span>
+<span class="font-label-sm text-label-sm font-bold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span> Verified Partner
+</span>
+</div>
+</div>
+</div>
+<!-- Modal Actions -->
+<div class="bg-surface-container p-space-md flex items-center justify-end mt-auto">
+<button class="font-label-md text-label-md bg-primary text-on-primary px-space-md py-space-xs rounded hover:bg-primary-container transition-colors cursor-pointer" onclick="closeInspectionModal()">
+Close
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Feedback -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-primary text-on-primary px-space-md py-space-sm rounded shadow-lg flex items-center gap-space-sm font-label-md text-label-md" id="toastNotification">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+<span id="toastMessage">Action completed successfully.</span>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  const REQUESTS_KEY = 'bookcycleRequests';
+  const COLLECTION_REQUESTS_KEY = 'bookcycleCollectionRequests';
+  const MATERIALS_KEY = 'bookcyclePublishedMaterials';
+  const USERS_KEY = 'bookcycleUsers';
+  const SELECTED_KEY = 'bookcycleSelectedRequest';
+
+  let currentTab = 'all';
+  let currentStatus = 'ALL';
+  let currentPurpose = 'ALL';
+  let currentSearchQuery = '';
+  let activeInspectedId = null;
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getStoredRequests() {
+    const list = [];
+
+    // 1. Regular Material Requests
+    try {
+      const raw = localStorage.getItem(REQUESTS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((item, idx) => {
+            if (item && typeof item === 'object') {
+              list.push(normalizeRequest(item, 'Material Request', idx));
+            }
+          });
+        } else if (parsed && typeof parsed === 'object') {
+          list.push(normalizeRequest(parsed, 'Material Request', 0));
+        }
+      }
+    } catch (e) {
+      console.error('Error parsing bookcycleRequests:', e);
+    }
+
+    // 2. Recycler Collection Requests
+    try {
+      const rawCol = localStorage.getItem(COLLECTION_REQUESTS_KEY);
+      if (rawCol) {
+        const parsedCol = JSON.parse(rawCol);
+        if (Array.isArray(parsedCol)) {
+          parsedCol.forEach((item, idx) => {
+            if (item && typeof item === 'object') {
+              list.push(normalizeRequest(item, 'Collection Request', idx));
+            }
+          });
+        } else if (parsedCol && typeof parsedCol === 'object') {
+          list.push(normalizeRequest(parsedCol, 'Collection Request', 0));
+        }
+      }
+    } catch (e) {
+      console.error('Error parsing bookcycleCollectionRequests:', e);
+    }
+
+    return list;
+  }
+
+  function normalizeRequest(item, defaultType, index) {
+    let id = item.id || item.requestId || item.colId || item.collectionId || item._id;
+    if (!id) {
+      id = defaultType === 'Collection Request' ? `COL-${4300 + index}` : `REQ-${8800 + index}`;
+    }
+
+    const type = item.type || defaultType;
+    const isRecycler = type === 'Collection Request' || (item.purpose || '').toUpperCase() === 'RECYCLE';
+
+    let purpose = (item.purpose || item.materialPurpose || (isRecycler ? 'RECYCLE' : 'REUSE')).toUpperCase();
+    if (purpose !== 'DONATE' && purpose !== 'REUSE' && purpose !== 'RECYCLE') {
+      purpose = isRecycler ? 'RECYCLE' : 'REUSE';
+    }
+
+    let rawStatus = String(item.status || 'Pending').trim();
+    let status = 'Pending';
+    const sLow = rawStatus.toLowerCase();
+    if (sLow === 'accepted' || sLow === 'approved') {
+      status = 'Accepted';
+    } else if (sLow === 'scheduled') {
+      status = 'Scheduled';
+    } else if (sLow === 'completed' || sLow === 'collected') {
+      status = 'Completed';
+    } else if (sLow === 'rejected' || sLow === 'declined') {
+      status = 'Rejected';
+    } else if (sLow === 'cancelled' || sLow === 'canceled') {
+      status = 'Cancelled';
+    } else {
+      status = 'Pending';
+    }
+
+    const title = item.materialTitle || item.title || 'Educational Material';
+    const category = item.materialCategory || item.category || 'Handwritten Notes';
+    const quantity = item.quantity ? (String(item.quantity).includes('COUNT') || String(item.quantity).includes('kg') || String(item.quantity).includes('Unit') ? String(item.quantity) : `${item.quantity} COUNT`) : (isRecycler ? '50 kg' : '1 COUNT');
+    const condition = item.condition || item.materialCondition || 'Good';
+
+    const requesterName = item.requesterName || item.userName || (item.user && item.user.name) || (isRecycler ? 'Verified Recycler' : 'Scholastic Member');
+    const requesterEmail = item.requesterEmail || item.userEmail || (item.user && item.user.email) || '';
+    const requesterRole = item.requesterRole || item.userRole || (isRecycler ? 'Licensed Industrial Recycler' : 'Student Member');
+
+    const ownerName = item.ownerName || (item.owner && item.owner.name) || 'Community Contributor';
+    const ownerEmail = item.ownerEmail || (item.owner && item.owner.email) || '';
+    const ownerRole = item.ownerRole || (item.owner && item.owner.role) || 'Campus Member';
+
+    const city = item.city || item.materialCity || (item.owner && item.owner.city) || 'Madurai';
+    const area = item.area || item.materialArea || (item.owner && item.owner.area) || 'Central Campus';
+
+    const requestDate = item.requestDate || item.createdAt || item.date || new Date().toISOString();
+
+    return {
+      ...item,
+      id: String(id),
+      _type: type,
+      isRecycler,
+      purpose,
+      status,
+      title,
+      category,
+      quantity,
+      condition,
+      requesterName,
+      requesterEmail,
+      requesterRole,
+      ownerName,
+      ownerEmail,
+      ownerRole,
+      city,
+      area,
+      requestDate
+    };
+  }
+
+  function getAssociatedMaterial(record) {
+    if (!record) return null;
+    try {
+      const raw = localStorage.getItem(MATERIALS_KEY);
+      if (!raw) return null;
+      const list = JSON.parse(raw);
+      if (!Array.isArray(list)) return null;
+
+      const refId = String(record.materialId || record.id || '').trim().toLowerCase();
+      const refTitle = String(record.materialTitle || record.title || '').trim().toLowerCase();
+
+      return list.find(m => {
+        if (!m) return false;
+        const mId = String(m.id || m.catalogId || '').toLowerCase();
+        const mTitle = String(m.title || '').toLowerCase();
+        return (mId && mId === refId) || (mTitle && mTitle === refTitle);
+      }) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formatShortDate(val) {
+    if (!val) return '—';
+    try {
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    } catch (e) {
+      return String(val);
+    }
+  }
+
+  function formatFullDate(val) {
+    if (!val) return '—';
+    try {
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' IST';
+    } catch (e) {
+      return String(val);
+    }
+  }
+
+  function filterRequests(requests) {
+    const q = currentSearchQuery.trim().toLowerCase();
+    const st = currentStatus;
+    const pur = currentPurpose;
+    const tab = currentTab;
+
+    return requests.filter(r => {
+      if (!r) return false;
+
+      // Tab filter
+      if (tab === 'material' && r._type !== 'Material Request') return false;
+      if (tab === 'collection' && r._type !== 'Collection Request') return false;
+
+      // Status filter
+      if (st !== 'ALL' && r.status.toLowerCase() !== st.toLowerCase()) return false;
+
+      // Purpose filter
+      if (pur !== 'ALL' && r.purpose.toUpperCase() !== pur.toUpperCase()) return false;
+
+      // Search match
+      if (q) {
+        const id = (r.id || '').toLowerCase();
+        const title = (r.title || '').toLowerCase();
+        const matId = (r.materialId || '').toLowerCase();
+        const category = (r.category || '').toLowerCase();
+        const purpose = (r.purpose || '').toLowerCase();
+        const reqName = (r.requesterName || '').toLowerCase();
+        const reqEmail = (r.requesterEmail || '').toLowerCase();
+        const ownerName = (r.ownerName || '').toLowerCase();
+        const city = (r.city || '').toLowerCase();
+        const area = (r.area || '').toLowerCase();
+        const status = (r.status || '').toLowerCase();
+
+        const match = id.includes(q) || title.includes(q) || matId.includes(q) ||
+          category.includes(q) || purpose.includes(q) || reqName.includes(q) ||
+          reqEmail.includes(q) || ownerName.includes(q) || city.includes(q) ||
+          area.includes(q) || status.includes(q);
+
+        if (!match) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function updateMetrics(allRequests) {
+    const total = allRequests.length;
+    let materialCount = 0;
+    let collectionCount = 0;
+
+    allRequests.forEach(r => {
+      if (r._type === 'Material Request') materialCount++;
+      else if (r._type === 'Collection Request') collectionCount++;
+    });
+
+    const elActive = document.getElementById('metricActiveCustody');
+    if (elActive) elActive.textContent = total.toLocaleString();
+
+    const elCampus = document.getElementById('metricCampusHandovers');
+    if (elCampus) elCampus.textContent = materialCount.toLocaleString();
+
+    const elRecycle = document.getElementById('metricRecyclingLoads');
+    if (elRecycle) elRecycle.textContent = collectionCount.toLocaleString();
+
+    const tabAll = document.getElementById('tabCountAll');
+    if (tabAll) tabAll.textContent = total;
+
+    const tabMat = document.getElementById('tabCountMaterial');
+    if (tabMat) tabMat.textContent = materialCount;
+
+    const tabCol = document.getElementById('tabCountCollection');
+    if (tabCol) tabCol.textContent = collectionCount;
+  }
+
+  function renderStatusBadge(status) {
+    const s = (status || '').toLowerCase();
+    if (s === 'accepted') {
+      return `
+        <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-semibold uppercase flex items-center gap-1 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Accepted
+        </span>
+      `;
+    }
+    if (s === 'scheduled') {
+      return `
+        <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container-highest text-on-surface font-semibold uppercase flex items-center gap-1 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Scheduled
+        </span>
+      `;
+    }
+    if (s === 'completed') {
+      return `
+        <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container-highest text-on-surface-variant font-semibold uppercase flex items-center gap-1 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Completed
+        </span>
+      `;
+    }
+    if (s === 'rejected') {
+      return `
+        <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-error-container text-on-error-container font-semibold uppercase flex items-center gap-1 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-error"></span> Rejected
+        </span>
+      `;
+    }
+    if (s === 'cancelled' || s === 'canceled') {
+      return `
+        <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-outline font-semibold uppercase flex items-center gap-1 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Cancelled
+        </span>
+      `;
+    }
+    return `
+      <span class="font-label-sm text-label-sm px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-semibold uppercase flex items-center gap-1 w-fit">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pending
+      </span>
+    `;
+  }
+
+  function renderPurposeBadge(purpose) {
+    const p = (purpose || '').toUpperCase();
+    if (p === 'DONATE') {
+      return '<span class="font-label-sm text-label-sm tracking-wider uppercase px-2 py-1 rounded bg-surface-container-high text-on-surface font-bold">DONATE</span>';
+    }
+    if (p === 'RECYCLE') {
+      return '<span class="font-label-sm text-label-sm tracking-wider uppercase px-2 py-1 rounded bg-tertiary-container text-on-tertiary-container font-bold">RECYCLE</span>';
+    }
+    return '<span class="font-label-sm text-label-sm tracking-wider uppercase px-2 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">REUSE</span>';
+  }
+
+  function renderTable(filteredRequests) {
+    const tbody = document.getElementById('requestTableBody');
+    const rowCountEl = document.getElementById('rowCountDisplay');
+
+    if (rowCountEl) {
+      rowCountEl.textContent = `Showing ${filteredRequests.length} request${filteredRequests.length === 1 ? '' : 's'}`;
+    }
+
+    if (!tbody) return;
+
+    if (filteredRequests.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="9" class="py-12 px-space-md text-center bg-surface-bright">
+            <div class="flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-space-sm">
+                <span class="material-symbols-outlined text-[24px]">folder_off</span>
+              </div>
+              <p class="font-headline-sm text-headline-sm text-on-surface text-base">No requests found</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-xs">
+                No requests found matching the current filters.
+              </p>
+            </div>
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    let html = '';
+    filteredRequests.forEach((r, idx) => {
+      const idStr = r.id.startsWith('#') ? r.id : `#${r.id}`;
+      const typeBadge = r._type === 'Collection Request'
+        ? '<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded font-semibold">Collection Request</span>'
+        : '<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Material Request</span>';
+
+      const rowBg = idx % 2 === 0
+        ? 'hover:bg-surface-container-low transition-colors table-row-item'
+        : 'bg-surface-container-lowest hover:bg-surface-container-low transition-colors table-row-item';
+
+      const dateStr = formatShortDate(r.requestDate);
+
+      html += `
+        <tr class="${rowBg}" data-id="${escapeHtml(r.id)}" data-purpose="${escapeHtml(r.purpose)}" data-status="${escapeHtml(r.status)}" data-type="${escapeHtml(r._type)}">
+          <td class="py-space-md px-space-lg font-label-md text-label-md text-on-surface font-semibold whitespace-nowrap">
+            ${escapeHtml(idStr)}
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            ${typeBadge}
+          </td>
+          <td class="py-space-md px-space-md">
+            <div class="font-medium text-on-surface truncate max-w-xs">${escapeHtml(r.title)}</div>
+            <div class="font-label-sm text-label-sm text-outline truncate max-w-xs">Category: ${escapeHtml(r.category)} • ${escapeHtml(r.quantity)}</div>
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            ${renderPurposeBadge(r.purpose)}
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            <div class="text-on-surface font-medium truncate max-w-[180px]">${escapeHtml(r.requesterName)}</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[180px]">${escapeHtml(r.requesterRole)}</div>
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            <div class="text-on-surface font-medium truncate max-w-[180px]">${escapeHtml(r.ownerName)}</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant truncate max-w-[180px]">${escapeHtml(r.ownerRole)}</div>
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap">
+            ${renderStatusBadge(r.status)}
+          </td>
+          <td class="py-space-md px-space-md whitespace-nowrap font-label-md text-label-md text-on-surface-variant">
+            ${escapeHtml(dateStr)}
+          </td>
+          <td class="py-space-md px-space-lg text-right whitespace-nowrap">
+            <button class="font-label-sm text-label-sm text-primary hover:bg-surface-container-high px-space-sm py-1.5 rounded uppercase font-semibold tracking-wider transition-colors inline-flex items-center gap-1 cursor-pointer" onclick="openInspectionModal('${escapeHtml(r.id)}')">
+              <span class="material-symbols-outlined text-[16px]">visibility</span> View Details
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  function renderModal(record) {
+    if (!record) return;
+
+    // Cross-reference material
+    const assocMat = getAssociatedMaterial(record);
+
+    const elId = document.getElementById('modalReqId');
+    if (elId) elId.textContent = record.id.startsWith('#') ? record.id : `#${record.id}`;
+
+    const elLabel = document.getElementById('modalRecordLabel');
+    if (elLabel) {
+      elLabel.textContent = record._type === 'Collection Request'
+        ? 'Collection Request Details'
+        : 'Material Request Details';
+    }
+
+    const elTitle = document.getElementById('modalTitle');
+    if (elTitle) elTitle.textContent = (assocMat && assocMat.title) || record.title || 'Educational Material';
+
+    const elPurpose = document.getElementById('modalPurpose');
+    if (elPurpose) elPurpose.textContent = record.purpose;
+
+    const elCategory = document.getElementById('modalCategory');
+    if (elCategory) elCategory.textContent = (assocMat && assocMat.category) || record.category || '—';
+
+    const elQuantity = document.getElementById('modalQuantity');
+    if (elQuantity) elQuantity.textContent = record.quantity || '—';
+
+    const elOwnerName = document.getElementById('modalOwnerName');
+    if (elOwnerName) elOwnerName.textContent = record.ownerName || '—';
+
+    const elOwnerRole = document.getElementById('modalOwnerRole');
+    if (elOwnerRole) elOwnerRole.textContent = record.ownerRole || '—';
+
+    const elOwnerEmail = document.getElementById('modalOwnerEmail');
+    if (elOwnerEmail) elOwnerEmail.textContent = record.ownerEmail ? `Contact: ${record.ownerEmail}` : '—';
+
+    const targetTypeLabel = document.getElementById('modalTargetTypeLabel');
+    if (targetTypeLabel) {
+      targetTypeLabel.innerHTML = record.isRecycler
+        ? '<span class="material-symbols-outlined text-[16px]">arrow_upward</span> Verified Recycler'
+        : '<span class="material-symbols-outlined text-[16px]">arrow_upward</span> Recipient / Requester';
+    }
+
+    const elTargetName = document.getElementById('modalTargetName');
+    if (elTargetName) elTargetName.textContent = record.requesterName || '—';
+
+    const elTargetRole = document.getElementById('modalTargetRole');
+    if (elTargetRole) elTargetRole.textContent = record.requesterRole || '—';
+
+    const targetTag = document.getElementById('modalTargetTag');
+    if (targetTag) {
+      targetTag.innerHTML = record.requesterEmail
+        ? `<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">${escapeHtml(record.requesterEmail)}</span>`
+        : `<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">—</span>`;
+    }
+
+    const elLocality = document.getElementById('modalLocality');
+    if (elLocality) {
+      const locText = record.city ? `${record.city}${record.area ? ' (' + record.area + ')' : ''}` : 'Madurai';
+      elLocality.textContent = locText;
+    }
+
+    const elTimeWindow = document.getElementById('modalTimeWindow');
+    if (elTimeWindow) {
+      elTimeWindow.textContent = `Requested: ${formatFullDate(record.requestDate)}`;
+    }
+
+    const elStatusBadge = document.getElementById('modalStatusBadge');
+    if (elStatusBadge) {
+      elStatusBadge.textContent = record.status;
+      if (record.status === 'Accepted' || record.status === 'Completed') {
+        elStatusBadge.className = 'font-label-sm text-label-sm font-bold uppercase px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed';
+      } else if (record.status === 'Rejected') {
+        elStatusBadge.className = 'font-label-sm text-label-sm font-bold uppercase px-2 py-0.5 rounded bg-error-container text-on-error-container';
+      } else {
+        elStatusBadge.className = 'font-label-sm text-label-sm font-bold uppercase px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed';
+      }
+    }
+
+    const recRow = document.getElementById('modalRecyclerVerificationRow');
+    if (recRow) {
+      if (record.isRecycler) {
+        recRow.classList.remove('hidden');
+      } else {
+        recRow.classList.add('hidden');
+      }
+    }
+
+    // Administrative status controls adhering strictly to workflow:
+    // Pending -> Accepted / Rejected
+    // Accepted -> Completed / Cancelled
+    // Completed, Rejected, Cancelled -> Final
+    const statusBtns = document.getElementById('modalStatusButtons');
+    if (statusBtns) {
+      if (record.status === 'Pending') {
+        statusBtns.innerHTML = `
+          <button class="px-space-sm py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-bold hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1 shadow-sm" onclick="handleAdminStatusChange('Accepted')">
+            <span class="material-symbols-outlined text-[14px]">check</span> Accept
+          </button>
+          <button class="px-space-sm py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm uppercase font-bold hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1 shadow-sm" onclick="handleAdminStatusChange('Rejected')">
+            <span class="material-symbols-outlined text-[14px]">close</span> Reject
+          </button>
+        `;
+      } else if (record.status === 'Accepted' || record.status === 'Scheduled') {
+        statusBtns.innerHTML = `
+          <button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm uppercase font-bold hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1 shadow-sm" onclick="handleAdminStatusChange('Completed')">
+            <span class="material-symbols-outlined text-[14px]">done_all</span> Mark Completed
+          </button>
+          <button class="px-space-sm py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase font-bold hover:bg-surface-container-high transition-colors cursor-pointer flex items-center gap-1" onclick="handleAdminStatusChange('Cancelled')">
+            <span class="material-symbols-outlined text-[14px]">cancel</span> Cancel
+          </button>
+        `;
+      } else {
+        statusBtns.innerHTML = `
+          <span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Final State</span>
+        `;
+      }
+    }
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const text = document.getElementById('toastMessage');
+    if (!toast || !text) return;
+    text.textContent = message;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3500);
+  }
+
+  function updateRequestStatusInStorage(id, newStatus) {
+    let updated = false;
+
+    const isValidTransition = (current, target) => {
+      const c = current.toLowerCase();
+      const t = target.toLowerCase();
+      if (c === 'pending') {
+        return t === 'accepted' || t === 'rejected' || t === 'scheduled' || t === 'cancelled';
+      }
+      if (c === 'accepted' || c === 'scheduled') {
+        return t === 'completed' || t === 'cancelled';
+      }
+      return false;
+    };
+
+    const keys = [REQUESTS_KEY, COLLECTION_REQUESTS_KEY];
+    for (const key of keys) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        const isArray = Array.isArray(parsed);
+        const list = isArray ? parsed : [parsed];
+
+        const idx = list.findIndex(r => r && (String(r.id || r.requestId || r.colId) === String(id)));
+        if (idx !== -1) {
+          const currentStatus = list[idx].status || 'Pending';
+          if (!isValidTransition(currentStatus, newStatus)) {
+            console.warn(`Invalid status transition from ${currentStatus} to ${newStatus}`);
+            return false;
+          }
+          list[idx].status = newStatus;
+          list[idx].updatedAt = new Date().toISOString();
+          localStorage.setItem(key, JSON.stringify(isArray ? list : list[0]));
+          updated = true;
+          break;
+        }
+      } catch (e) {
+        console.error(`Error updating in ${key}:`, e);
+      }
+    }
+
+    return updated;
+  }
+
+  window.handleAdminStatusChange = function (newStatus) {
+    if (!activeInspectedId) return;
+    const ok = updateRequestStatusInStorage(activeInspectedId, newStatus);
+    if (ok) {
+      showToast(`Request #${activeInspectedId} status updated to ${newStatus}.`);
+      render();
+      const all = getStoredRequests();
+      const updatedRecord = all.find(r => String(r.id) === String(activeInspectedId));
+      if (updatedRecord) {
+        renderModal(updatedRecord);
+      }
+    } else {
+      showToast('Invalid status update.');
+    }
+  };
+
+  window.switchTab = function (tab) {
+    currentTab = tab;
+    const tabAll = document.getElementById('tab-all');
+    const tabMat = document.getElementById('tab-material');
+    const tabCol = document.getElementById('tab-collection');
+
+    [tabAll, tabMat, tabCol].forEach(btn => {
+      if (btn) btn.className = 'font-label-md text-label-md px-space-md py-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-all flex items-center gap-2 cursor-pointer';
+    });
+
+    if (tab === 'all' && tabAll) {
+      tabAll.className = 'font-label-md text-label-md px-space-md py-space-sm rounded bg-primary text-on-primary transition-all flex items-center gap-2 shadow-sm cursor-pointer';
+    } else if (tab === 'material' && tabMat) {
+      tabMat.className = 'font-label-md text-label-md px-space-md py-space-sm rounded bg-primary text-on-primary transition-all flex items-center gap-2 shadow-sm cursor-pointer';
+    } else if (tab === 'collection' && tabCol) {
+      tabCol.className = 'font-label-md text-label-md px-space-md py-space-sm rounded bg-primary text-on-primary transition-all flex items-center gap-2 shadow-sm cursor-pointer';
+    }
+
+    applyFilters();
+  };
+
+  window.applyFilters = function () {
+    const statusEl = document.getElementById('statusFilter');
+    const purposeEl = document.getElementById('purposeFilter');
+
+    currentStatus = statusEl ? statusEl.value : 'ALL';
+    currentPurpose = purposeEl ? purposeEl.value : 'ALL';
+
+    render();
+  };
+
+  window.resetFilters = function () {
+    const statusEl = document.getElementById('statusFilter');
+    const purposeEl = document.getElementById('purposeFilter');
+    const searchEl = document.getElementById('requestSearchInput');
+
+    if (statusEl) statusEl.value = 'ALL';
+    if (purposeEl) purposeEl.value = 'ALL';
+    if (searchEl) searchEl.value = '';
+
+    currentStatus = 'ALL';
+    currentPurpose = 'ALL';
+    currentSearchQuery = '';
+
+    window.switchTab('all');
+  };
+
+  window.openInspectionModal = function (id) {
+    activeInspectedId = id;
+    const all = getStoredRequests();
+    const record = all.find(r => String(r.id) === String(id));
+    if (!record) return;
+
+    try {
+      localStorage.setItem(SELECTED_KEY, JSON.stringify(record));
+    } catch (e) {
+      console.error('Error saving selected request:', e);
+    }
+
+    renderModal(record);
+    const modal = document.getElementById('custodyModal');
+    if (modal) modal.classList.remove('hidden');
+  };
+
+  window.closeInspectionModal = function () {
+    const modal = document.getElementById('custodyModal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  function render() {
+    const allRequests = getStoredRequests();
+    updateMetrics(allRequests);
+    const filtered = filterRequests(allRequests);
+    renderTable(filtered);
+  }
+
+  // Setup search input
+  const searchInput = document.getElementById('requestSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      currentSearchQuery = searchInput.value;
+      render();
+    });
+  }
+
+  // Route bindings
+  function bindRoutes() {
+    const routes = {
+      dashboard: '/stitch/admin-dashboard.html',
+      users: '/stitch/user-management.html',
+      materials: '/stitch/material-management.html',
+      'recycler-verification': '/stitch/recycler-verification.html',
+      'admin-login': '/stitch/admin-login.html',
+      requests: '/stitch/request-management.html',
+      reports: '/stitch/reports-complaints.html'
+    };
+    document.querySelectorAll('a[data-path]').forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (routes[path]) {
+        link.setAttribute('href', routes[path]);
+        link.removeAttribute('target');
+      }
+    });
+
+    const adminLogoutLink = document.querySelector('a[data-path="admin-login"]');
+    if (adminLogoutLink) {
+      adminLogoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('bookcycleAdminLoggedIn');
+        localStorage.removeItem('bookcycleAdminUser');
+        window.location.href = '/stitch/admin-login.html';
+      });
+    }
+  }
+
+  // Escape key closes modal
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      window.closeInspectionModal();
+    }
+  });
+
+  // Multi-tab synchronization
+  window.addEventListener('storage', function (e) {
+    if (e.key === REQUESTS_KEY || e.key === COLLECTION_REQUESTS_KEY) {
+      render();
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindRoutes();
+      render();
+    });
+  } else {
+    bindRoutes();
+    render();
+  }
+})();
+</script></div></main><footer class="w-full bg-surface-container-low py-space-xl shadow-[0_-1px_8px_rgba(43,40,37,0.03)]"><div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin text-center text-on-surface-variant font-body-sm text-body-sm">© 2025 BookCycle. All rights reserved.</div></footer></body></html>

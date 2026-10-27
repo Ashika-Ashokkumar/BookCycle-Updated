@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BookCycle — Send Collection Request</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#fbb88e","on-surface":"#1c1c18","on-error":"#ffffff","secondary-fixed":"#ffdbc7","primary-fixed-dim":"#ccc5c1","outline-variant":"#cec5bd","surface-container-highest":"#e5e2db","on-primary":"#ffffff","on-error-container":"#93000a","on-tertiary-container":"#789787","surface-variant":"#e5e2db","inverse-primary":"#ccc5c1","tertiary-fixed-dim":"#aecebc","secondary":"#855230","on-tertiary-fixed":"#032015","surface-dim":"#dcdad3","on-primary-container":"#948f8a","background":"#fcf9f2","error":"#ba1a1a","primary-container":"#2b2825","on-secondary-container":"#794827","error-container":"#ffdad6","on-secondary-fixed":"#311300","tertiary":"#00190f","on-primary-fixed":"#1e1b18","secondary-container":"#febb90","surface-container-high":"#ebe8e1","primary":"#161411","primary-fixed":"#e8e1dc","on-background":"#1c1c18","inverse-surface":"#31312c","surface-bright":"#fcf9f2","on-secondary":"#ffffff","on-primary-fixed-variant":"#4a4643","on-tertiary":"#ffffff","surface-container-low":"#f6f3ec","surface":"#fcf9f2","outline":"#7d766f","on-surface-variant":"#4c463f","on-secondary-fixed-variant":"#693b1b","surface-tint":"#625e5a","on-tertiary-fixed-variant":"#304d3f","surface-container-lowest":"#ffffff","surface-container":"#f1eee7","tertiary-fixed":"#c9ead8","tertiary-container":"#112e22","inverse-on-surface":"#f3f0e9"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"3rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem","space-md":"1rem","margin-mobile":"1rem"},"fontFamily":{"label-lg":["Public Sans"],"headline-md":["Newsreader"],"body-sm":["Public Sans"],"body-md":["Public Sans"],"display-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-sm":["Public Sans"],"body-lg":["Public Sans"],"headline-lg":["Newsreader"],"display-lg-mobile":["Newsreader"],"label-md":["Public Sans"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.005em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"500"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HEADER — identical structure to my-requests.html / find-recycler-shops.html
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40">
+  <div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between gap-space-md">
+    <!-- Logo + wordmark -->
+    <div class="flex items-center gap-space-lg">
+      <a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="#">
+        <img alt="BookCycle Logo" class="h-8 w-auto object-contain block" src="/stitch/bookcycle_logo_original.png"/>
+        <span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span>
+      </a>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-space-md lg:gap-space-lg h-full ml-space-sm" data-active-classes="text-on-surface border-b-2 border-primary font-semibold">
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-material" href="#">Find Material</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="offer-material" href="/stitch/offer-material.html">Offer Material</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-listings" href="/stitch/my-listings.html">My Listings</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-requests" href="/stitch/my-requests.html">My Requests</a>
+        <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-recycler-shops" href="/stitch/find-recycler-shops.html">Find Recycler Shops</a>
+      </nav>
+    </div>
+    <!-- Right controls -->
+    <div class="flex items-center gap-space-sm sm:gap-space-md">
+      <!-- Notifications bell -->
+      <a class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" data-path="notifications" href="#" title="Notifications">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+        <span class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-secondary text-on-secondary rounded-full font-label-sm text-[10px] leading-none items-center justify-center font-bold hidden" id="notifBadge">0</span>
+      </a>
+      <!-- Offer Material CTA -->
+      <a class="font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container px-space-md py-2 rounded-lg transition-colors shadow-sm hidden sm:inline-flex items-center justify-center" data-path="offer-material" href="/stitch/offer-material.html">Offer Material</a>
+      <!-- User chip -->
+      <a class="flex items-center gap-space-xs p-1.5 rounded-full hover:bg-surface-container transition-colors border border-outline-variant/50" data-path="profile" href="#" id="headerUserChip" title="Profile">
+        <div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-[12px] font-bold tracking-wider" id="headerAvatar">?</div>
+        <div class="hidden lg:flex flex-col text-left pr-space-xs leading-tight">
+          <span class="font-label-sm text-on-surface font-semibold" id="headerUserName">—</span>
+          <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider" id="headerUserRole">—</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]">
+  <div class="flex flex-col w-full">
+    <div class="max-w-7xl mx-auto w-full px-margin-mobile md:px-gutter lg:px-margin py-space-lg md:py-space-xl flex flex-col gap-space-xl">
+
+      <!-- ═══ PAGE HEADER ═══ -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-sm border-b border-outline-variant/30">
+        <div class="space-y-space-xs max-w-2xl">
+          <div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+            <a class="hover:text-on-surface transition-colors" href="/stitch/find-recycler-shops.html">Find Recycler Shops</a>
+            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            <span class="text-primary font-semibold">Send Collection Request</span>
+          </div>
+          <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Send Collection Request</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Select one of your recyclable material listings and send a collection request to the chosen recycler shop.</p>
+        </div>
+        <a class="inline-flex items-center gap-space-xs px-space-md py-2.5 bg-surface-container text-on-surface-variant rounded-lg font-label-lg text-label-lg hover:bg-surface-container-high shadow-sm transition-all shrink-0" href="/stitch/find-recycler-shops.html">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Change Shop</span>
+        </a>
+      </div>
+
+      <!-- ═══ TWO-COLUMN LAYOUT ═══ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+
+        <!-- ═══ LEFT: MAIN CONTENT (8 cols) ═══ -->
+        <div class="lg:col-span-8 flex flex-col gap-space-xl">
+
+          <!-- SECTION A: Selected Recycler Shop Summary (read-only) -->
+          <section class="space-y-space-md">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-label-sm text-label-sm text-secondary font-bold">01</span>
+              <h2 class="font-headline-md text-headline-sm text-primary">Sending Request To</h2>
+            </div>
+
+            <!-- Shop card — populated by JS -->
+            <div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm border border-outline-variant/30 flex flex-col sm:flex-row sm:items-start justify-between gap-space-md" id="shopSummaryCard">
+              <!-- Populated by JS -->
+              <div class="flex items-center gap-space-md">
+                <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">recycling</span>
+                </div>
+                <div class="space-y-0.5">
+                  <p class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Loading shop…</p>
+                  <h3 class="font-headline-sm text-headline-sm text-primary" id="shopNameDisplay">—</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant" id="shopLocationDisplay">—</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1 shrink-0" id="shopContactDisplay">
+                <!-- contact lines added by JS -->
+              </div>
+            </div>
+
+            <!-- No shop selected warning (shown if nothing in localStorage) -->
+            <div class="hidden bg-error-container/40 border border-error/30 rounded-xl p-space-md flex items-start gap-space-sm" id="noShopWarning">
+              <span class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">warning</span>
+              <div>
+                <p class="font-label-lg text-label-lg text-on-error-container">No recycler shop selected.</p>
+                <p class="font-body-sm text-body-sm text-on-error-container mt-0.5">Please <a class="underline font-semibold" href="/stitch/find-recycler-shops.html">go back and select a shop</a> before sending a request.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION B: Select a Recyclable Material Listing -->
+          <section class="space-y-space-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant/30 pt-space-lg">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-label-sm text-label-sm text-secondary font-bold">02</span>
+                <h2 class="font-headline-md text-headline-sm text-primary">Select Material to Recycle</h2>
+              </div>
+              <span class="font-label-sm text-label-sm text-on-surface-variant hidden" id="recycleListingCount">0 listings</span>
+            </div>
+
+            <!-- Recycle listings container — populated by JS -->
+            <div class="flex flex-col gap-space-md" id="recycleListingsContainer">
+              <!-- JS-populated -->
+            </div>
+
+            <!-- Empty state: no recycle listings at all -->
+            <div class="hidden p-space-xl text-center bg-surface-container-low rounded-xl shadow-sm space-y-space-sm" id="noRecycleListings">
+              <span class="material-symbols-outlined text-outline text-[40px]">recycling</span>
+              <h3 class="font-headline-sm text-headline-sm text-primary">No recyclable listings found</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+                You have not listed any material with purpose "Recycle" yet. Use
+                <a class="text-secondary font-semibold underline decoration-outline-variant" href="/stitch/offer-material.html">Offer Material</a>
+                to add a recyclable listing first.
+              </p>
+            </div>
+          </section>
+
+          <!-- SECTION C: Optional note from owner -->
+          <section class="space-y-space-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant/30 pt-space-lg">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-label-sm text-label-sm text-secondary font-bold">03</span>
+                <h2 class="font-headline-md text-headline-sm text-primary">Additional Note <span class="font-normal text-on-surface-variant">(Optional)</span></h2>
+              </div>
+            </div>
+            <textarea
+              class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md p-space-md rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none shadow-sm leading-relaxed"
+              id="ownerNote"
+              placeholder="Any special instructions for the recycler shop — e.g. preferred pickup time, packaging details, access instructions…"
+              rows="3"
+            ></textarea>
+          </section>
+
+        </div>
+
+        <!-- ═══ RIGHT: Sticky Summary Sidebar (4 cols) ═══ -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-space-md">
+
+          <!-- Request Summary Card -->
+          <div class="bg-surface-container p-space-lg rounded-xl border border-outline-variant/40 shadow-sm space-y-space-md">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-sm">
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-secondary text-[18px]">receipt_long</span>
+                <span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold text-primary">Request Summary</span>
+              </div>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[10px] font-bold tracking-widest uppercase">Recycle</span>
+            </div>
+
+            <div class="space-y-space-sm text-on-surface-variant">
+              <!-- Shop -->
+              <div>
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-on-surface-variant block">Recycler Shop</span>
+                <span class="font-label-md text-label-md text-primary font-medium" id="summaryShopName">—</span>
+              </div>
+              <!-- Material -->
+              <div>
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-on-surface-variant block">Selected Material</span>
+                <span class="font-label-md text-label-md text-primary font-medium" id="summaryMaterialTitle">None selected</span>
+              </div>
+              <!-- Quantity -->
+              <div class="grid grid-cols-2 gap-space-xs py-2 border-y border-outline-variant/20">
+                <div>
+                  <span class="font-label-sm text-[10px] uppercase tracking-wider block">Category</span>
+                  <span class="font-label-md text-label-md text-primary font-medium" id="summaryCategory">—</span>
+                </div>
+                <div>
+                  <span class="font-label-sm text-[10px] uppercase tracking-wider block">Quantity</span>
+                  <span class="font-label-md text-label-md text-primary font-medium" id="summaryQty">—</span>
+                </div>
+              </div>
+              <!-- Location -->
+              <div>
+                <span class="font-label-sm text-[10px] uppercase tracking-wider text-on-surface-variant block">Your Location</span>
+                <span class="font-body-sm text-body-sm text-on-surface flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+                  <span id="summaryLocation">—</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Non-commercial note -->
+            <div class="p-space-sm rounded-lg bg-surface-container-high text-on-surface-variant text-[12px] leading-relaxed">
+              <span class="font-semibold text-primary block mb-0.5">Non-Commercial Commitment:</span>
+              Collection requests through BookCycle are non-monetary. The recycler shop may offer a price or token — this is arranged directly between both parties after acceptance.
+            </div>
+
+            <!-- Submit button -->
+            <div class="space-y-space-sm pt-space-xs">
+              <button
+                class="w-full bg-primary hover:bg-primary-container text-on-primary py-3 px-space-md rounded-lg font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs transition-all shadow-md active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed"
+                id="submitRequestBtn"
+                type="button"
+                disabled
+              >
+                <span class="material-symbols-outlined text-[20px]">send</span>
+                <span>Send Collection Request</span>
+              </button>
+              <a
+                class="w-full bg-surface-container-lowest hover:bg-surface-container-high text-on-surface py-2.5 px-space-md rounded-lg border border-outline-variant/60 font-label-md text-label-md transition-colors flex items-center justify-center gap-1"
+                href="/stitch/find-recycler-shops.html"
+              >
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to Shops
+              </a>
+            </div>
+          </div>
+
+          <!-- Stewardship reminder -->
+          <div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+            <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
+            <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              The recycler shop will receive your request and can <strong class="text-primary">Accept</strong> or <strong class="text-primary">Reject</strong> it. You can track the status in <a class="text-secondary font-semibold underline decoration-outline-variant" href="/stitch/my-requests.html">My Requests</a>.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ═══ FOOTER — identical to my-requests.html ═══ -->
+<footer class="w-full bg-surface-container border-t border-outline-variant/30 mt-space-xl"><div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-outline-variant/20"><div class="md:col-span-6 space-y-space-sm"><div class="flex items-center gap-space-sm"><img alt="BookCycle Logo" class="h-7 w-auto object-contain block" src="/stitch/bookcycle_logo_original.png"/><span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">A community platform for Donate, Reuse and Recycle. Non-commercial academic stewardship dedicated to preserving educational literature, notebooks, and research materials through collective campus sharing.</p></div><div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter"><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Material Categories</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Books</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Study Notes</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Notebooks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Loose Papers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Xerox / Printouts</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">My Workspace</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/stitch/my-listings.html">My Listings</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/stitch/my-requests.html">My Requests</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Notifications</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Community Profile</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Exchange</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="/stitch/offer-material.html">Offer Material</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Search Repository</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Home</a></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><p class="font-body-sm text-body-sm">&copy; 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p><span class="font-label-sm text-label-sm tracking-wider uppercase text-outline">Academic Stewardship &bull; Open Exchange</span></div></div></footer>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  AUTH GUARD
+// ══════════════════════════════════════════════════════════
+(function checkAuth() {
+  const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+  const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+  if (!isLoggedIn || !currentUserRaw) {
+    window.location.href = '/stitch/login.html';
+  }
+})();
+
+// ══════════════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════════════
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function getCurrentUser() {
+  try {
+    const raw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
+
+// ══════════════════════════════════════════════════════════
+//  HEADER — populate user chip + notification badge
+// ══════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  const user = getCurrentUser();
+  if (!user) return;
+
+  const fullName = user.fullName || '';
+  const role = user.role || '';
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  const initials = parts.length === 0 ? '?'
+    : parts.length === 1 ? parts[0].substring(0, 2).toUpperCase()
+    : (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+
+  const avatarEl = document.getElementById('headerAvatar');
+  const nameEl   = document.getElementById('headerUserName');
+  const roleEl   = document.getElementById('headerUserRole');
+  const chipEl   = document.getElementById('headerUserChip');
+
+  if (avatarEl) avatarEl.textContent = initials;
+  if (nameEl)   nameEl.textContent   = fullName || '—';
+  if (roleEl)   roleEl.textContent   = role || '—';
+  if (chipEl && (fullName || role)) {
+    chipEl.setAttribute('title', fullName + (role ? ' (' + role + ')' : ''));
+  }
+
+  // Notification badge
+  const notifBadge = document.getElementById('notifBadge');
+  if (notifBadge) {
+    try {
+      const notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+      const userEmail = (user.email || '').trim().toLowerCase();
+      const isDemoUser = (userEmail === 'arun.r@tce.edu');
+      let unread = (Array.isArray(notifs) ? notifs : []).filter(
+        n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail && !n.read
+      ).length;
+      if (isDemoUser && notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail).length === 0) {
+        unread = 2;
+      }
+      if (unread > 0) {
+        notifBadge.textContent = String(unread);
+        notifBadge.classList.remove('hidden');
+        notifBadge.classList.add('flex');
+      }
+    } catch (e) {}
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  LOAD SELECTED SHOP from localStorage
+  // ══════════════════════════════════════════════════════
+  let selectedShop = null;
+  try {
+    const raw = localStorage.getItem('bookcycleSelectedRecyclerShop');
+    if (raw) selectedShop = JSON.parse(raw);
+  } catch (e) {}
+
+  const shopNameDisplay     = document.getElementById('shopNameDisplay');
+  const shopLocationDisplay = document.getElementById('shopLocationDisplay');
+  const shopContactDisplay  = document.getElementById('shopContactDisplay');
+  const noShopWarning       = document.getElementById('noShopWarning');
+  const summaryShopName     = document.getElementById('summaryShopName');
+
+  if (!selectedShop) {
+    // Show warning, hide shop card content
+    noShopWarning && noShopWarning.classList.remove('hidden');
+    if (shopNameDisplay) shopNameDisplay.textContent = 'No shop selected';
+    if (summaryShopName) summaryShopName.textContent = '—';
+  } else {
+    // Populate shop summary card
+    if (shopNameDisplay) shopNameDisplay.textContent = selectedShop.bizName || 'Recycler Shop';
+    if (summaryShopName) summaryShopName.textContent = selectedShop.bizName || '—';
+
+    const locationParts = [selectedShop.area, selectedShop.city].filter(Boolean);
+    if (shopLocationDisplay) shopLocationDisplay.textContent = locationParts.join(', ') || '—';
+
+    if (shopContactDisplay) {
+      const contactLines = [];
+      if (selectedShop.mobileNumber) {
+        contactLines.push(`<span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-outline">phone</span>${escapeHtml(selectedShop.mobileNumber)}</span>`);
+      }
+      if (selectedShop.email) {
+        contactLines.push(`<span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-outline">mail</span>${escapeHtml(selectedShop.email)}</span>`);
+      }
+      if (selectedShop.businessType) {
+        contactLines.push(`<span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-outline">store</span>${escapeHtml(selectedShop.businessType)}</span>`);
+      }
+      if (contactLines.length > 0) {
+        shopContactDisplay.innerHTML = contactLines.join('');
+      }
+    }
+  }
+
+  // ══════════════════════════════════════════════════════
+  //  LOAD OWNER'S RECYCLE LISTINGS from localStorage
+  // ══════════════════════════════════════════════════════
+  const userEmail = (user.email || '').trim().toLowerCase();
+
+  let recycleListings = [];
+  try {
+    const all = JSON.parse(localStorage.getItem('bookcyclePublishedMaterials') || '[]');
+    if (Array.isArray(all)) {
+      recycleListings = all.filter(m => {
+        if (!m || typeof m !== 'object') return false;
+        // Must be Recycle purpose
+        if ((m.purpose || '').toLowerCase() !== 'recycle') return false;
+        // Must belong to current user (match by email if owner object present, else show all)
+        if (m.owner && m.owner.email) {
+          return (m.owner.email || '').trim().toLowerCase() === userEmail;
+        }
+        // If no owner email on record, include it (edge case for older entries)
+        return true;
+      });
+    }
+  } catch (e) {}
+
+  const container        = document.getElementById('recycleListingsContainer');
+  const noListingsDiv    = document.getElementById('noRecycleListings');
+  const countLabel       = document.getElementById('recycleListingCount');
+  const submitBtn        = document.getElementById('submitRequestBtn');
+  const summaryTitle     = document.getElementById('summaryMaterialTitle');
+  const summaryCategory  = document.getElementById('summaryCategory');
+  const summaryQty       = document.getElementById('summaryQty');
+  const summaryLocation  = document.getElementById('summaryLocation');
+
+  // Track selected material
+  let selectedMaterial = null;
+
+  function updateSidebar() {
+    if (!selectedMaterial) {
+      if (summaryTitle)    summaryTitle.textContent    = 'None selected';
+      if (summaryCategory) summaryCategory.textContent = '—';
+      if (summaryQty)      summaryQty.textContent      = '—';
+      if (summaryLocation) summaryLocation.textContent = '—';
+      if (submitBtn)       submitBtn.disabled = true;
+    } else {
+      if (summaryTitle)    summaryTitle.textContent    = selectedMaterial.title || '—';
+      if (summaryCategory) summaryCategory.textContent = selectedMaterial.category || '—';
+      if (summaryQty)      summaryQty.textContent      = (selectedMaterial.quantity || '—') + ' units';
+      const locParts = [selectedMaterial.city, selectedMaterial.area].filter(Boolean);
+      if (summaryLocation) summaryLocation.textContent = locParts.join(', ') || '—';
+      // Only enable submit if a shop is also selected
+      if (submitBtn) submitBtn.disabled = !selectedShop;
+    }
+  }
+
+  function selectListing(card, material) {
+    // Deselect all
+    document.querySelectorAll('.listing-select-card').forEach(c => {
+      c.classList.remove('border-primary', 'bg-surface-container', 'shadow-md');
+      c.classList.add('border-outline-variant/40', 'bg-surface-container-low');
+      const dot = c.querySelector('.select-dot');
+      if (dot) dot.classList.add('hidden');
+    });
+    // Select this one
+    card.classList.remove('border-outline-variant/40', 'bg-surface-container-low');
+    card.classList.add('border-primary', 'bg-surface-container', 'shadow-md');
+    const dot = card.querySelector('.select-dot');
+    if (dot) dot.classList.remove('hidden');
+
+    selectedMaterial = material;
+    updateSidebar();
+  }
+
+  if (recycleListings.length === 0) {
+    noListingsDiv && noListingsDiv.classList.remove('hidden');
+    if (countLabel) { countLabel.textContent = '0 listings'; countLabel.classList.remove('hidden'); }
+  } else {
+    if (countLabel) { countLabel.textContent = `${recycleListings.length} listing${recycleListings.length !== 1 ? 's' : ''}`; countLabel.classList.remove('hidden'); }
+
+    recycleListings.forEach(material => {
+      const card = document.createElement('article');
+      card.className = 'listing-select-card cursor-pointer p-space-lg rounded-xl bg-surface-container-low shadow-sm border border-outline-variant/40 hover:border-outline-variant hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-md';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      const statusBadgeHtml = (() => {
+        const s = (material.status || 'Available').toLowerCase();
+        if (s === 'available') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface text-primary font-label-sm text-label-sm shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>Available</span>`;
+        if (s === 'completed') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Completed</span>`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>${escapeHtml(material.status)}</span>`;
+      })();
+
+      const locText = [material.city, material.area].filter(Boolean).join(', ') || '—';
+      const dateText = material.dateLabel || material.date || '—';
+
+      card.innerHTML = `
+        <!-- Selection indicator -->
+        <div class="flex items-center gap-space-md min-w-0 flex-1">
+          <div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary select-dot hidden"></span>
+          </div>
+          <div class="space-y-space-xs min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-space-xs">
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold">Recycle</span>
+              ${statusBadgeHtml}
+            </div>
+            <h3 class="font-headline-md text-headline-sm text-primary tracking-tight truncate">${escapeHtml(material.title || 'Untitled Material')}</h3>
+            <div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+              ${material.category ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">description</span>${escapeHtml(material.category)}</span><span class="text-outline-variant">&bull;</span>` : ''}
+              ${material.condition ? `<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">auto_stories</span>${escapeHtml(material.condition)}</span><span class="text-outline-variant">&bull;</span>` : ''}
+              <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">location_on</span>${escapeHtml(locText)}</span>
+              <span class="text-outline-variant">&bull;</span>
+              <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">inventory_2</span>${escapeHtml(material.quantity || '?')} Qty</span>
+              ${dateText !== '—' ? `<span class="text-outline-variant">&bull;</span><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>${escapeHtml(dateText)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <!-- Select CTA -->
+        <div class="shrink-0 self-end sm:self-center">
+          <span class="inline-flex items-center gap-1 px-space-md py-2 rounded-lg bg-surface text-on-surface-variant font-label-lg text-label-lg shadow-sm border border-outline-variant/30 select-label-btn">Select</span>
+        </div>
+      `;
+
+      card.addEventListener('click', () => selectListing(card, material));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectListing(card, material); } });
+      container && container.appendChild(card);
+    });
+  }
+
+  updateSidebar();
+
+  // ══════════════════════════════════════════════════════
+  //  SUBMIT: Create collection request entry
+  // ══════════════════════════════════════════════════════
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      if (!selectedShop) {
+        alert('No recycler shop selected. Please go back and select a shop.');
+        return;
+      }
+      if (!selectedMaterial) {
+        alert('Please select a material listing to recycle.');
+        return;
+      }
+
+      // Re-auth check
+      const loggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const userRaw  = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!loggedIn || !userRaw) {
+        window.location.href = '/stitch/login.html';
+        return;
+      }
+
+      let currentUser = null;
+      try { currentUser = JSON.parse(userRaw); } catch (e) {}
+      if (!currentUser) {
+        window.location.href = '/stitch/login.html';
+        return;
+      }
+
+      const ownerNote = (document.getElementById('ownerNote') || {}).value || '';
+      const now = new Date();
+
+      // Build the new request object
+      const newRequest = {
+        id: 'creq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        // Recycler shop info
+        recycler: {
+          email:          selectedShop.email        || '',
+          bizName:        selectedShop.bizName       || '',
+          contactPerson:  selectedShop.contactPerson || '',
+          mobileNumber:   selectedShop.mobileNumber  || '',
+          city:           selectedShop.city          || '',
+          area:           selectedShop.area          || '',
+          address:        selectedShop.address       || '',
+          businessType:   selectedShop.businessType  || ''
+        },
+        // Material owner info (from logged-in session)
+        materialOwner: {
+          name:  currentUser.fullName || '',
+          email: currentUser.email    || '',
+          role:  currentUser.role     || '',
+          city:  currentUser.city     || selectedMaterial.city || '',
+          area:  currentUser.area     || selectedMaterial.area || ''
+        },
+        // Material details
+        materialId:       selectedMaterial.id || selectedMaterial.createdAt || '',
+        materialCreatedAt: selectedMaterial.createdAt || '',
+        materialTitle:    selectedMaterial.title     || '',
+        materialCategory: selectedMaterial.category  || '',
+        materialQuantity: selectedMaterial.quantity  || '',
+        materialCondition: selectedMaterial.condition || '',
+        materialPurpose:  'Recycle',
+        materialCity:     selectedMaterial.city      || '',
+        materialArea:     selectedMaterial.area      || '',
+        // Request meta
+        ownerNote:        ownerNote,
+        requestedAt:      now.toISOString(),
+        status:           'Pending',
+        // Direction marker: this request was INITIATED BY OWNER
+        initiatedBy:      'owner'
+      };
+
+      // Persist to bookcycleCollectionRequests
+      let requests = [];
+      try {
+        const existing = JSON.parse(localStorage.getItem('bookcycleCollectionRequests') || '[]');
+        if (Array.isArray(existing)) requests = existing;
+      } catch (e) {}
+      requests.unshift(newRequest);
+
+      try {
+        localStorage.setItem('bookcycleCollectionRequests', JSON.stringify(requests));
+      } catch (storageErr) {
+        alert('Could not save the request due to storage limitations. Please try again.');
+        return;
+      }
+
+      // Clear the selected shop (so next visit to find-recycler-shops starts fresh)
+      localStorage.removeItem('bookcycleSelectedRecyclerShop');
+
+      // Animate button → success → redirect
+      submitBtn.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin">autorenew</span><span>Sending…</span>`;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-80', 'cursor-wait');
+
+      setTimeout(() => {
+        submitBtn.classList.remove('bg-primary', 'hover:bg-primary-container', 'opacity-80', 'cursor-wait');
+        submitBtn.classList.add('bg-tertiary-container', 'text-on-primary-fixed');
+        submitBtn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Request Sent!</span>`;
+        setTimeout(() => {
+          // Redirect to My Requests so owner can track it
+          window.location.href = '/stitch/my-requests.html';
+        }, 800);
+      }, 700);
+    });
+  }
+
+});
+</script>
+</body></html>

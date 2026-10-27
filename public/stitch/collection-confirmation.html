@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#311300", "secondary": "#855230", "inverse-on-surface": "#f3f0e9", "primary-fixed": "#e8e1dc", "on-secondary": "#ffffff", "outline": "#7d766f", "outline-variant": "#cec5bd", "primary": "#161411", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#304d3f", "error": "#ba1a1a", "surface-container-highest": "#e5e2db", "on-error": "#ffffff", "surface-bright": "#fcf9f2", "background": "#fcf9f2", "surface-variant": "#e5e2db", "surface": "#fcf9f2", "on-surface": "#1c1c18", "tertiary-fixed": "#c9ead8", "on-error-container": "#93000a", "tertiary-container": "#112e22", "surface-container-high": "#ebe8e1", "secondary-fixed": "#ffdbc7", "inverse-primary": "#ccc5c1", "on-primary": "#ffffff", "inverse-surface": "#31312c", "on-surface-variant": "#4c463f", "primary-container": "#2b2825", "on-tertiary-fixed": "#032015", "on-secondary-fixed-variant": "#693b1b", "surface-tint": "#625e5a", "on-background": "#1c1c18", "surface-container-low": "#f6f3ec", "on-primary-fixed-variant": "#4a4643", "on-secondary-container": "#794827", "tertiary": "#00190f", "secondary-container": "#febb90", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#aecebc", "error-container": "#ffdad6", "secondary-fixed-dim": "#fbb88e", "surface-dim": "#dcdad3", "primary-fixed-dim": "#ccc5c1", "surface-container": "#f1eee7", "on-tertiary-container": "#789787", "on-primary-container": "#948f8a", "on-primary-fixed": "#1e1b18" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "3rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-sm": [ "Newsreader" ], "label-lg": [ "Public Sans" ], "headline-md": [ "Newsreader" ], "label-md": [ "Public Sans" ], "body-lg": [ "Public Sans" ], "body-md": [ "Public Sans" ], "display-lg-mobile": [ "Newsreader" ], "label-sm": [ "Public Sans" ], "display-lg": [ "Newsreader" ], "headline-lg": [ "Newsreader" ], "body-sm": [ "Public Sans" ] }, "fontSize": { "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ] } } } };</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Public+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script>
+  (function() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUser = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUser) {
+      window.location.replace("/stitch/recycler-login.html");
+    }
+  })();
+</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto object-contain"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span><span class="hidden sm:inline-block h-4 w-px bg-outline-variant mx-space-xs"></span><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recycler Portal</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-surface-container-high text-on-surface font-bold"><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recycler-dashboard" href="/stitch/recycler-dashboard.html">Dashboard</a><a aria-current="page" class="px-space-sm py-1.5 rounded-lg transition-colors bg-surface-container-high text-on-surface font-bold" data-path="collection-requests" href="/stitch/collection-requests.html">Collection Requests</a><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="completed-collections" href="/stitch/completed-collections.html">Completed Collections</a></nav><div class="flex items-center gap-space-md"><div id="headerStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-[14px]">verified</span><span id="headerStatusText">Verified Recycler</span></div><div class="relative group"><button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-space-xs p-1 rounded-full hover:bg-surface-container-high transition-colors focus:outline-none" type="button"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button><div class="absolute right-0 mt-2 w-48 py-space-xs bg-surface-container-lowest rounded-lg shadow-[0_8px_24px_-4px_rgba(43,40,37,0.08)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50"><div class="px-space-md py-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Certified Partner</div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recycler-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Profile</a><div class="h-px bg-outline-variant my-space-xs"></div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors cursor-pointer" href="/stitch/recycler-login.html" id="recyclerLogoutBtn" onclick="handleRecyclerLogout(event)"><span class="material-symbols-outlined text-[18px]">logout</span>Logout</a></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-[1280px] w-full mx-auto px-margin-mobile md:px-margin py-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Reclamation Chain
+          </span>
+<span class="text-on-surface-variant text-label-sm font-label-sm tracking-wider uppercase">Catalog Ledger</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Collection Confirmation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Confirm the handover and collection of the recyclable material. Academic covenants require mutual physical verification prior to terminal milling dispatch.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container px-space-md py-space-sm rounded-lg self-start md:self-auto shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">inventory_2</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Reference Identifier</span>
+<span id="confirmationRefId" class="font-label-lg text-label-lg font-bold text-on-surface tracking-wider">REF: CLX-9824-REC</span>
+</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-low rounded-xl p-space-md md:p-space-lg mb-space-xl shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">rule</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Six-Stage Reclamation Custody</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider font-semibold uppercase">Active Step 5 of 6</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-6 gap-space-sm relative">
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-surface-container-highest/60 transition-all">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">01</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">Requested</span>
+<span id="stepperStep1Date" class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 11:20 AM</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-surface-container-highest/60 transition-all">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">02</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">Accepted</span>
+<span id="stepperStep2Date" class="font-body-sm text-body-sm text-on-surface-variant">Oct 24, 02:40 PM</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-surface-container-highest/60 transition-all">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">03</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">Scheduled</span>
+<span id="stepperStep3Date" class="font-body-sm text-body-sm text-on-surface-variant">Oct 25, 09:15 AM</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-tertiary-fixed/40 transition-all">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed">done_all</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">04</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Owner Confirmed</span>
+<span id="stepperStep4Date" class="font-body-sm text-body-sm text-on-tertiary-fixed-variant font-medium">Oct 26, 04:35 PM</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-primary text-on-primary shadow-md transition-all" id="stepper-step-5">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold animate-pulse">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary-fixed">05</span>
+</div>
+<span class="font-label-md text-label-md text-on-primary font-bold">Recycler Confirmed</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim" id="stepper-step-5-status">Action required</span>
+</div>
+<div class="flex flex-col gap-2 p-space-sm rounded-lg bg-surface-container opacity-60 transition-all" id="stepper-step-6">
+<div class="flex items-center justify-between">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">06</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">Completed</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="stepper-step-6-status">Awaiting Step 5</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md justify-between">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<span id="detailCategoryBadge" class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+                  Recycle Category
+                </span>
+<h2 id="detailMaterialTitle" class="font-headline-md text-headline-md text-on-surface mt-1">Old Xerox Printouts</h2>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Exact Count</span>
+<span id="detailExactCount" class="font-headline-sm text-headline-sm text-secondary font-bold">40 Units</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface font-semibold self-start">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified_user</span>
+<span id="detailVerifiedCountText">Verified Count: 40 Xerox / Printouts</span>
+</div>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between py-1 bg-surface-container-lowest px-space-sm rounded">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Material Class</span>
+<span id="detailMaterialClass" class="font-body-md text-body-md text-on-surface font-medium">Monochrome Print &amp; Copy Pulp</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container px-space-sm rounded">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Academic Location</span>
+<span id="detailAcademicLocation" class="font-body-md text-body-md text-on-surface font-medium">Madurai — Anna Nagar</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-lowest px-space-sm rounded">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Material Owner</span>
+<span id="detailMaterialOwner" class="font-body-md text-body-md text-on-surface font-medium">Arun R. (Community Member)</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container px-space-sm rounded">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Designated Recycler</span>
+<span id="detailDesignatedRecycler" class="font-body-md text-body-md text-on-surface font-medium">Cauvery Paper Reclamation Hub</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-lowest px-space-sm rounded">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Schedule Window</span>
+<span id="detailScheduleWindow" class="font-body-md text-body-md text-on-surface font-medium">Oct 26, 2025 at 04:30 PM</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">pin_drop</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Designated Handover Station</span>
+<span id="detailHandoverStation" class="font-body-md text-body-md text-on-surface font-medium">Campus Handover Desk (TCE West Gate)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Civic transfer point with supervised catalog verification</span>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-high/70 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[22px]">eco</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">Closed-Loop Non-Commercial Reuse</h3>
+<p id="detailYieldText" class="font-body-sm text-body-sm text-on-surface-variant">Calculated yield: ~1.82 kg raw educational paper pulp</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">workspace_premium</span>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Custody Protocol</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Dual Confirmation Control Panels</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">sync_alt</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Panel A</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                    Verified
+                  </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Material Owner Handover</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Confirm when the material has been handed over to the recycler.
+                </p>
+</div>
+<div class="mt-space-md pt-space-sm">
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-2">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[18px] shrink-0 mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Handover Confirmed by Owner</span>
+<span id="panelAOwnerTimestamp" class="font-body-sm text-body-sm text-on-surface-variant">Oct 26, 04:35 PM • Signed via student portal</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-all" id="panel-b">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Panel B</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold" id="panel-b-tag">
+<span class="material-symbols-outlined text-[13px]">hourglass_top</span>
+                    Pending
+                  </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Recycler Collection Receipt</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Confirm when the recyclable material has been collected.
+                </p>
+</div>
+<div class="mt-space-md pt-space-sm space-y-space-sm">
+<div class="p-space-sm rounded bg-surface-container-high/60" id="recycler-unconfirmed-box">
+<span id="panelBCheckNote" class="font-body-sm text-body-sm text-on-surface-variant block">Physical check: count match of 40 loose Xerox sheets verified.</span>
+</div>
+<div class="hidden p-space-sm rounded bg-tertiary-fixed/50 flex items-start gap-2" id="recycler-confirmed-box">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[18px] shrink-0 mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Collection Confirmed by Recycler</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="recycler-timestamp">Just now • Receipt #REC-7712</span>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-semibold shadow transition-all cursor-pointer" id="btn-confirm-collected" onclick="handleRecyclerConfirmation()" type="button">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+<span>Confirm Collected</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">shield</span>
+<div class="space-y-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">Completion Rule</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                The collection becomes “Completed” ONLY after both the material owner confirms handover AND the recycler confirms collection. No partial or unilateral handovers are permitted under the Academic Covenant.
+              </p>
+</div>
+</div>
+</div>
+<div class="rounded-xl p-space-lg bg-surface-container-lowest shadow-sm transition-all duration-300" id="completed-state-card">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0 shadow-sm" id="completion-badge-icon">
+<span class="material-symbols-outlined text-[28px]">check_circle</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Collection Completed</h3>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold" id="live-completion-pill">Active Demonstration</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The recyclable material handover has been successfully confirmed.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto bg-surface-container px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-secondary">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase font-bold tracking-wider">Milling Certificate Draft</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low/70 my-space-md space-y-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-on-surface">Verification Certificate Summary</span>
+</div>
+<span id="certId" class="font-label-sm text-label-sm text-on-surface-variant">Certificate #BKC-MDU-2025-084</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Status</span>
+<span id="certStatus" class="font-label-lg text-label-lg text-tertiary-container font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Completed
+                </span>
+</div>
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Material Item</span>
+<span id="certMaterialTitle" class="font-label-lg text-label-lg text-on-surface font-semibold">Old Xerox Printouts</span>
+</div>
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Exact Quantity</span>
+<span id="certQuantity" class="font-label-lg text-label-lg text-on-surface font-semibold">40 Xerox / Printouts</span>
+</div>
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Collection Date</span>
+<span id="certCollectionDate" class="font-body-md text-body-md text-on-surface">October 26, 2025</span>
+</div>
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Material Owner</span>
+<span id="certMaterialOwner" class="font-body-md text-body-md text-on-surface font-medium">Arun R.</span>
+</div>
+<div class="p-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Verified Recycler</span>
+<span id="certRecycler" class="font-body-md text-body-md text-on-surface font-medium">Cauvery Paper Reclamation Hub</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Dispatch Destination</span>
+<span class="font-label-md text-label-md text-secondary font-bold">Madurai Board &amp; Paper Mill Node #3</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">history_edu</span>
+              Academic ledger archival complete. No commercial consideration involved.
+            </span>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-lg text-label-lg font-semibold shadow-sm transition-colors" data-path="recycler-dashboard" href="/stitch/recycler-dashboard.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Recycler Dashboard</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-xl p-space-lg rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Custody Traceability</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Campus Drop-Box &amp; Handover Protocol (Madurai Circle)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+            BookCycle facilitates zero-cost educational fiber salvage directly to regional circular pulp mills. No fiscal transactions or door-to-door courier services are engaged.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="text-right">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">Verification Status</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Covenant Validated</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let currentRequestId = null;
+
+  function getCollectionRequests() {
+    const raw = localStorage.getItem("bookcycleCollectionRequests");
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error("Error parsing bookcycleCollectionRequests:", e);
+      return [];
+    }
+  }
+
+  function formatRequestTime(isoString) {
+    if (!isoString) return "Today, " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    try {
+      const d = new Date(isoString);
+      if (!isNaN(d.getTime())) {
+        const timeStr = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        const dateStr = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        return `${dateStr}, ${timeStr}`;
+      }
+    } catch (e) {}
+    return String(isoString);
+  }
+
+  function renderCompletedUI(req, isJustConfirmed) {
+    const btn = document.getElementById('btn-confirm-collected');
+    const unconfirmedBox = document.getElementById('recycler-unconfirmed-box');
+    const confirmedBox = document.getElementById('recycler-confirmed-box');
+    const panelBTag = document.getElementById('panel-b-tag');
+    const panelB = document.getElementById('panel-b');
+    const step5 = document.getElementById('stepper-step-5');
+    const step6 = document.getElementById('stepper-step-6');
+    const completedCard = document.getElementById('completed-state-card');
+    const livePill = document.getElementById('live-completion-pill');
+    const badgeIcon = document.getElementById('completion-badge-icon');
+    const certStatus = document.getElementById('certStatus');
+    const recyclerTimestamp = document.getElementById('recycler-timestamp');
+
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span><span>Collection Confirmed</span>';
+    }
+
+    if (unconfirmedBox) unconfirmedBox.classList.add('hidden');
+    if (confirmedBox) confirmedBox.classList.remove('hidden');
+
+    const completionTimeStr = req && req.completedAt ? formatRequestTime(req.completedAt) : (req && req.scheduledDate ? `${req.scheduledDate}, ${req.scheduledTime || ''}` : "Today");
+    const reqId = (req && (req.id || req.requestId)) || "REC";
+
+    if (recyclerTimestamp) {
+      recyclerTimestamp.textContent = `${completionTimeStr} • Receipt #${reqId}`;
+    }
+
+    if (panelBTag) {
+      panelBTag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold';
+      panelBTag.innerHTML = '<span class="material-symbols-outlined text-[13px]">check_circle</span>Confirmed';
+    }
+
+    if (panelB) {
+      panelB.classList.add('bg-tertiary-fixed/10');
+    }
+
+    if (step5) {
+      step5.className = 'flex flex-col gap-2 p-space-sm rounded-lg bg-surface-container-highest/60 transition-all';
+      step5.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center text-xs">
+            <span class="material-symbols-outlined text-[14px]">check</span>
+          </span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">05</span>
+        </div>
+        <span class="font-label-md text-label-md text-on-surface font-medium">Recycler Confirmed</span>
+        <span class="font-body-sm text-body-sm text-on-surface-variant">${completionTimeStr}</span>
+      `;
+    }
+
+    if (step6) {
+      step6.className = 'flex flex-col gap-2 p-space-sm rounded-lg bg-primary text-on-primary shadow-md transition-all';
+      step6.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">
+            <span class="material-symbols-outlined text-[14px]">done_all</span>
+          </span>
+          <span class="font-label-sm text-label-sm text-primary-fixed">06</span>
+        </div>
+        <span class="font-label-md text-label-md text-on-primary font-bold">Completed</span>
+        <span class="font-body-sm text-body-sm text-primary-fixed-dim">Mutual Covenant Met</span>
+      `;
+    }
+
+    if (livePill) {
+      livePill.textContent = 'Live Confirmed';
+      livePill.className = 'px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm uppercase tracking-wider font-bold';
+    }
+
+    if (badgeIcon) {
+      badgeIcon.className = 'w-12 h-12 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 shadow-md';
+    }
+
+    if (certStatus) {
+      certStatus.className = 'font-label-lg text-label-lg text-tertiary-container font-bold flex items-center gap-1';
+      certStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-secondary"></span>Completed';
+    }
+
+    if (isJustConfirmed && completedCard) {
+      completedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function handleRecyclerConfirmation() {
+    const btn = document.getElementById('btn-confirm-collected');
+    if (!btn || btn.disabled) return;
+
+    // 10. Re-read bookcycleCollectionRequests immediately before modifying it
+    const requests = getCollectionRequests();
+
+    if (!currentRequestId) {
+      console.warn("No active request ID to confirm.");
+      return;
+    }
+
+    // Find the exact request by request ID
+    const targetReq = requests.find(r => r && (String(r.id) === String(currentRequestId) || String(r.requestId) === String(currentRequestId)));
+    if (!targetReq) {
+      console.warn("Collection request not found in bookcycleCollectionRequests.");
+      return;
+    }
+
+    // Confirm that its current status is still exactly "Scheduled"
+    const currentStatus = (targetReq.status || "").trim();
+    if (currentStatus !== "Scheduled") {
+      console.warn("Cannot confirm collection: status is not Scheduled (current: " + targetReq.status + ")");
+      return;
+    }
+
+    // Change ONLY the request status to: "Completed"
+    // Preserve all existing request properties and metadata
+    // Do not replace the request object with a new object
+    // Do not delete the request
+    targetReq.status = "Completed";
+    const completedAtIso = new Date().toISOString();
+    targetReq.completedAt = completedAtIso;
+    targetReq.materialImage = "";
+    targetReq.image = "";
+
+    // Save the updated array back to: bookcycleCollectionRequests
+    try {
+      localStorage.setItem("bookcycleCollectionRequests", JSON.stringify(requests));
+    } catch (e) {
+      console.error("Error saving bookcycleCollectionRequests:", e);
+    }
+
+    // 11. Save/update the selected request context: bookcycleSelectedCollectionRequest
+    try {
+      const currentSelectedRaw = localStorage.getItem("bookcycleSelectedCollectionRequest");
+      let curSelected = currentSelectedRaw ? JSON.parse(currentSelectedRaw) : null;
+      if (curSelected && typeof curSelected === "object") {
+        curSelected.status = "Completed";
+        curSelected.completedAt = completedAtIso;
+        curSelected.materialImage = "";
+        curSelected.image = "";
+        localStorage.setItem("bookcycleSelectedCollectionRequest", JSON.stringify(curSelected));
+      } else {
+        localStorage.setItem("bookcycleSelectedCollectionRequest", JSON.stringify(targetReq));
+      }
+    } catch (e) {
+      console.error("Error updating bookcycleSelectedCollectionRequest:", e);
+    }
+
+    // Update associated published material so it is no longer Available (marked as Completed)
+    try {
+      const publishedMaterials = JSON.parse(localStorage.getItem('bookcyclePublishedMaterials') || '[]');
+      if (Array.isArray(publishedMaterials) && publishedMaterials.length > 0) {
+        const matIdx = publishedMaterials.findIndex(m => {
+          if (!m) return false;
+          if (targetReq.materialId && m.id && String(m.id) === String(targetReq.materialId)) return true;
+          if (targetReq.materialCreatedAt && m.createdAt && m.createdAt === targetReq.materialCreatedAt) return true;
+          if (targetReq.materialId && m.createdAt && m.createdAt === targetReq.materialId) return true;
+          return false;
+        });
+
+        if (matIdx !== -1) {
+          const associatedMat = publishedMaterials[matIdx];
+          associatedMat.status = "Completed";
+          publishedMaterials[matIdx] = associatedMat;
+          localStorage.setItem('bookcyclePublishedMaterials', JSON.stringify(publishedMaterials));
+
+          // Also update single published material if matching
+          try {
+            const singlePub = JSON.parse(localStorage.getItem('bookcyclePublishedMaterial') || 'null');
+            if (singlePub && (
+              (associatedMat.id && singlePub.id && String(singlePub.id) === String(associatedMat.id)) ||
+              (associatedMat.createdAt && singlePub.createdAt && singlePub.createdAt === associatedMat.createdAt)
+            )) {
+              singlePub.status = "Completed";
+              localStorage.setItem('bookcyclePublishedMaterial', JSON.stringify(singlePub));
+            }
+          } catch (e) {}
+
+          // Also update selected material if matching
+          try {
+            const selMat = JSON.parse(localStorage.getItem('bookcycleSelectedMaterial') || 'null');
+            if (selMat && (
+              (associatedMat.id && selMat.id && String(selMat.id) === String(associatedMat.id)) ||
+              (associatedMat.createdAt && selMat.createdAt && selMat.createdAt === associatedMat.createdAt)
+            )) {
+              selMat.status = "Completed";
+              localStorage.setItem('bookcycleSelectedMaterial', JSON.stringify(selMat));
+            }
+          } catch (e) {}
+        }
+      }
+    } catch (err) {
+      console.error("Error updating associated published material status on recycling completion:", err);
+    }
+
+    // 12. After successful confirmation: update existing page workflow/state
+    renderCompletedUI(targetReq, true);
+  }
+  window.handleRecyclerConfirmation = handleRecyclerConfirmation;
+
+  function initConfirmationPage() {
+    const btn = document.getElementById('btn-confirm-collected');
+
+    // 1. Read bookcycleSelectedCollectionRequest from localStorage
+    // 2. Safely parse the stored JSON
+    let selectedRequest = null;
+    const rawSelected = localStorage.getItem("bookcycleSelectedCollectionRequest");
+    if (rawSelected) {
+      try {
+        selectedRequest = JSON.parse(rawSelected);
+      } catch (e) {
+        console.error("Error parsing bookcycleSelectedCollectionRequest:", e);
+        selectedRequest = null;
+      }
+    }
+
+    // 16. If bookcycleSelectedCollectionRequest is missing: preserve fallback behavior, do not create fake data
+    if (!selectedRequest || typeof selectedRequest !== "object") {
+      console.warn("No selected collection request found in localStorage.");
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">error</span><span>No Request Selected</span>';
+      }
+      return;
+    }
+
+    // 3. Also read the latest bookcycleCollectionRequests array from localStorage
+    const allRequests = getCollectionRequests();
+
+    // 4. Identify the exact collection request using its request ID
+    const selectedReqId = selectedRequest.id || selectedRequest.requestId;
+    let targetReq = null;
+    if (selectedReqId) {
+      targetReq = allRequests.find(r => r && (String(r.id) === String(selectedReqId) || String(r.requestId) === String(selectedReqId)));
+    }
+
+    // 17. If the selected request cannot be found in bookcycleCollectionRequests: preserve fallback, do not create new request
+    if (!targetReq) {
+      console.warn("Selected collection request not found in bookcycleCollectionRequests.");
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">error</span><span>Request Not Found</span>';
+      }
+      return;
+    }
+
+    // 5. Do NOT rely only on the copied selected-request object if the latest request exists in bookcycleCollectionRequests
+    currentRequestId = targetReq.id || targetReq.requestId || selectedReqId;
+    const activeRequest = {
+      ...selectedRequest,
+      ...targetReq,
+      materialImage: "",
+      image: ""
+    };
+
+    // 6. Display the real request/material information using existing elements and existing Stitch styling
+    const requestId = activeRequest.id || activeRequest.requestId || "CR-REQ";
+    const materialTitle = activeRequest.materialTitle || activeRequest.title || "Recyclable Educational Material";
+    const materialCategory = activeRequest.materialCategory || activeRequest.category || "Recyclable Paper";
+    const quantity = activeRequest.materialQuantity || activeRequest.quantity || "1 batch";
+    const condition = activeRequest.materialCondition || activeRequest.condition || "Used / For Recycling";
+
+    const owner = activeRequest.materialOwner || activeRequest.owner || {};
+    const ownerName = (owner.name || "").trim() || "Community Member";
+    const ownerRole = (owner.role || "").trim() || "Verified Campus Scholar";
+    const ownerCity = (owner.city || activeRequest.materialCity || "").trim();
+    const ownerArea = (owner.area || activeRequest.materialArea || "").trim();
+    let locationStr = "";
+    if (ownerCity && ownerArea) {
+      locationStr = `${ownerCity} — ${ownerArea}`;
+    } else {
+      locationStr = ownerCity || ownerArea || "Academic Zone";
+    }
+
+    let recyclerUser = null;
+    try {
+      const rawCur = localStorage.getItem("bookcycleRecyclerCurrentUser");
+      if (rawCur) recyclerUser = JSON.parse(rawCur);
+    } catch (e) {}
+
+    const recyclerObj = activeRequest.recycler || {};
+    const recyclerName = recyclerObj.facilityName || recyclerObj.bizName || recyclerObj.name || (recyclerUser && (recyclerUser.bizName || recyclerUser.facilityName || recyclerUser.name)) || "Verified Recycler";
+
+    const scheduledDate = activeRequest.scheduledDate || activeRequest.scheduleDate || "Oct 26, 2025";
+    const scheduledTime = activeRequest.scheduledTime || activeRequest.scheduleTime || "04:30 PM";
+    const scheduleWindowStr = `${scheduledDate} at ${scheduledTime}`;
+
+    // Header Reference ID
+    const refIdEl = document.getElementById("confirmationRefId");
+    if (refIdEl) refIdEl.textContent = `REF: ${requestId}`;
+
+    // Stepper dates
+    const step1Date = document.getElementById("stepperStep1Date");
+    if (step1Date) step1Date.textContent = formatRequestTime(activeRequest.requestedAt);
+
+    const step2Date = document.getElementById("stepperStep2Date");
+    if (step2Date) step2Date.textContent = formatRequestTime(activeRequest.acceptedAt || activeRequest.requestedAt);
+
+    const step3Date = document.getElementById("stepperStep3Date");
+    if (step3Date) step3Date.textContent = formatRequestTime(activeRequest.scheduledAt || activeRequest.scheduledDate);
+
+    const step4Date = document.getElementById("stepperStep4Date");
+    if (step4Date) step4Date.textContent = `${scheduledDate}, ${scheduledTime}`;
+
+    // Material Details Card
+    const catBadge = document.getElementById("detailCategoryBadge");
+    if (catBadge) catBadge.textContent = materialCategory;
+
+    const titleEl = document.getElementById("detailMaterialTitle");
+    if (titleEl) titleEl.textContent = materialTitle;
+
+    const countEl = document.getElementById("detailExactCount");
+    if (countEl) countEl.textContent = quantity;
+
+    const verCountEl = document.getElementById("detailVerifiedCountText");
+    if (verCountEl) verCountEl.textContent = `Verified Count: ${quantity}`;
+
+    const matClassEl = document.getElementById("detailMaterialClass");
+    if (matClassEl) matClassEl.textContent = condition ? `${materialCategory} • ${condition}` : materialCategory;
+
+    const acadLocEl = document.getElementById("detailAcademicLocation");
+    if (acadLocEl) acadLocEl.textContent = locationStr;
+
+    const ownerEl = document.getElementById("detailMaterialOwner");
+    if (ownerEl) ownerEl.textContent = ownerRole ? `${ownerName} (${ownerRole})` : ownerName;
+
+    const recyclerEl = document.getElementById("detailDesignatedRecycler");
+    if (recyclerEl) recyclerEl.textContent = recyclerName;
+
+    const schedWindowEl = document.getElementById("detailScheduleWindow");
+    if (schedWindowEl) schedWindowEl.textContent = scheduleWindowStr;
+
+    const handoverStationEl = document.getElementById("detailHandoverStation");
+    if (handoverStationEl) handoverStationEl.textContent = `Owner Location (${[ownerArea, ownerCity].filter(Boolean).join(", ") || locationStr})`;
+
+    const yieldEl = document.getElementById("detailYieldText");
+    if (yieldEl) yieldEl.textContent = `Physical reclamation batch: ${quantity} educational material prepared for sustainable pulping.`;
+
+    // Panel A
+    const panelAOwnerEl = document.getElementById("panelAOwnerTimestamp");
+    if (panelAOwnerEl) panelAOwnerEl.textContent = `${scheduledDate}, ${scheduledTime} • Signed via student portal`;
+
+    // Panel B
+    const checkNoteEl = document.getElementById("panelBCheckNote");
+    if (checkNoteEl) checkNoteEl.textContent = `Physical check: verification of ${quantity} (${materialTitle}) match confirmed.`;
+
+    // Certificate Summary Card
+    const certIdEl = document.getElementById("certId");
+    if (certIdEl) certIdEl.textContent = `Certificate #${requestId}`;
+
+    const certMatEl = document.getElementById("certMaterialTitle");
+    if (certMatEl) certMatEl.textContent = materialTitle;
+
+    const certQtyEl = document.getElementById("certQuantity");
+    if (certQtyEl) certQtyEl.textContent = quantity;
+
+    const certDateEl = document.getElementById("certCollectionDate");
+    if (certDateEl) certDateEl.textContent = scheduledDate;
+
+    const certOwnerEl = document.getElementById("certMaterialOwner");
+    if (certOwnerEl) certOwnerEl.textContent = ownerName;
+
+    const certRecyclerEl = document.getElementById("certRecycler");
+    if (certRecyclerEl) certRecyclerEl.textContent = recyclerName;
+
+    // 8, 9, 13, 14. Validate request status
+    const currentStatus = (targetReq.status || "").trim();
+
+    if (currentStatus === "Completed") {
+      // 14. "Completed" -> show completed state and do not allow confirmation again
+      renderCompletedUI(activeRequest, false);
+    } else if (currentStatus === "Scheduled") {
+      // 8, 9. "Scheduled" -> show existing confirmation workflow, allow recycler to confirm
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">how_to_reg</span><span>Confirm Collected</span>';
+      }
+    } else {
+      // 14. "Pending", "Accepted", "Rejected" -> do not allow confirmation
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">lock</span><span>Cannot Confirm (${currentStatus})</span>`;
+      }
+      const panelBTag = document.getElementById('panel-b-tag');
+      if (panelBTag) {
+        panelBTag.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold';
+        panelBTag.innerHTML = `<span class="material-symbols-outlined text-[13px]">info</span>${currentStatus}`;
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initConfirmationPage);
+  } else {
+    initConfirmationPage();
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] mt-space-xl"><div class="max-w-[1280px] mx-auto px-margin py-space-xl"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg pb-space-lg"><div class="flex items-center gap-space-sm"><img alt="Minimal and professional BookCycle brand mark: an open book icon in the center enclosed by a clean circular cycle arrow representing continuous reuse and academic sharing, followed by the BookCycle wordmark. Monochrome dark style (#1C1A18).. Brand logo. - Primary color: #2b2825 - Font: newsreader - Mode: light - Roundness: rounded-sm" class="h-6 w-auto opacity-70 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1V4CKTnwRteP02AEUCO2QRHVVs8qD062OiWuLcMip7pFxly03JhhorQdlF903ojJdu5opT0PqjizCbRjfvTBvyxbnkSimXOJD4Z9JyYcBu3wC4ztaD_6ntzIlxmpC_8OujMquERhSg14yzx5Nix-mgEM3hZ21UyTVgO0DD6ptQwpWlvCRl5TxPew8zFbsCxpWhh3OD4AwkbFrzDdsu7doxXeyZrRsh7cnL2j8Wm-F_kAhU4a-6rODpln50c"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span></div><div class="flex flex-wrap justify-center gap-space-lg font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="recycler-guidelines" href="#">Recycler Guidelines</a><a class="hover:text-on-surface transition-colors" data-path="academic-covenant" href="#">Academic Covenant</a><a class="hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></div></div><div class="pt-space-md text-center md:text-left font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p></div></div></footer>
+<script>
+  (function initRecyclerSession() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUserJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUserJson) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    let recycler = null;
+    try {
+      recycler = JSON.parse(currentUserJson);
+    } catch (e) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    if (!recycler || typeof recycler !== "object") {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    // Verification Status Badge
+    const status = recycler.status || "Approved";
+    const headerStatusText = document.getElementById("headerStatusText");
+    const headerStatusBadge = document.getElementById("headerStatusBadge");
+
+    if (headerStatusText) {
+      headerStatusText.textContent = status === "Approved" ? "Verified Recycler" : status;
+    }
+    if (headerStatusBadge) {
+      if (status.toLowerCase() === "approved") {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      } else if (status.toLowerCase() === "rejected") {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wider";
+      } else {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      }
+    }
+  })();
+
+  function handleRecyclerLogout(event) {
+    if (event) {
+      event.preventDefault();
+      if (typeof event.stopPropagation === 'function') {
+        event.stopPropagation();
+      }
+      if (typeof event.stopImmediatePropagation === 'function') {
+        event.stopImmediatePropagation();
+      }
+    }
+    try {
+      localStorage.removeItem("bookcycleRecyclerLoggedIn");
+      localStorage.removeItem("bookcycleRecyclerCurrentUser");
+    } catch (e) {
+      console.error("Logout error:", e);
+    }
+    window.location.replace("/stitch/recycler-login.html");
+  }
+
+  const logoutBtn = document.getElementById("recyclerLogoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", handleRecyclerLogout);
+  }
+</script>
+</body></html>

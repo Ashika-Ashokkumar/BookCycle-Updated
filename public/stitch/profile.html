@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BookCycle — Academic &amp; Educational Material Exchange</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#fbb88e","on-surface":"#1c1c18","on-error":"#ffffff","secondary-fixed":"#ffdbc7","primary-fixed-dim":"#ccc5c1","outline-variant":"#cec5bd","surface-container-highest":"#e5e2db","on-primary":"#ffffff","on-error-container":"#93000a","on-tertiary-container":"#789787","surface-variant":"#e5e2db","inverse-primary":"#ccc5c1","tertiary-fixed-dim":"#aecebc","secondary":"#855230","on-tertiary-fixed":"#032015","surface-dim":"#dcdad3","on-primary-container":"#948f8a","background":"#fcf9f2","error":"#ba1a1a","primary-container":"#2b2825","on-secondary-container":"#794827","error-container":"#ffdad6","on-secondary-fixed":"#311300","tertiary":"#00190f","on-primary-fixed":"#1e1b18","secondary-container":"#febb90","surface-container-high":"#ebe8e1","primary":"#161411","primary-fixed":"#e8e1dc","on-background":"#1c1c18","inverse-surface":"#31312c","surface-bright":"#fcf9f2","on-secondary":"#ffffff","on-primary-fixed-variant":"#4a4643","on-tertiary":"#ffffff","surface-container-low":"#f6f3ec","surface":"#fcf9f2","outline":"#7d766f","on-surface-variant":"#4c463f","on-secondary-fixed-variant":"#693b1b","surface-tint":"#625e5a","on-tertiary-fixed-variant":"#304d3f","surface-container-lowest":"#ffffff","surface-container":"#f1eee7","tertiary-fixed":"#c9ead8","tertiary-container":"#112e22","inverse-on-surface":"#f3f0e9"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"3rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem","space-md":"1rem","margin-mobile":"1rem"},"fontFamily":{"label-lg":["Public Sans"],"headline-md":["Newsreader"],"body-sm":["Public Sans"],"body-md":["Public Sans"],"display-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-sm":["Public Sans"],"body-lg":["Public Sans"],"headline-lg":["Newsreader"],"display-lg-mobile":["Newsreader"],"label-md":["Public Sans"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.005em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"500"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40"><div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="#"><img alt="BookCycle Logo" class="h-8 w-auto object-contain block" src="/stitch/bookcycle_logo_original.png"/><span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span></a><nav class="hidden md:flex items-center gap-space-md lg:gap-space-lg h-full ml-space-sm" data-active-classes="text-on-surface border-b-2 border-primary font-semibold"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-material" href="#">Find Material</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="offer-material" href="#">Offer Material</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-listings" href="#">My Listings</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-requests" href="#">My Requests</a></nav></div><div class="flex items-center gap-space-sm sm:gap-space-md"><a class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" data-path="notifications" href="#" title="Notifications"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-secondary text-on-secondary rounded-full font-label-sm text-[10px] leading-none flex items-center justify-center font-bold">2</span></a><a class="font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container px-space-md py-2 rounded-lg transition-colors shadow-sm hidden sm:inline-flex items-center justify-center" data-path="offer-material" href="#">Offer Material</a><a class="flex items-center gap-space-xs p-1.5 rounded-full hover:bg-surface-container transition-colors border border-outline-variant/50" data-path="profile" href="#" title="Arun R. (Student)"><div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-[12px] font-bold tracking-wider">AR</div><div class="hidden lg:flex flex-col text-left pr-space-xs leading-tight"><span class="font-label-sm text-on-surface font-semibold">Arun R.</span><span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Student</span></div></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Toast Notification Alert (Hidden initially) -->
+<div class="fixed top-24 right-6 z-50 transform translate-y-[-120%] opacity-0 transition-all duration-300 pointer-events-none max-w-md w-full" id="toastNotification">
+<div class="bg-primary text-on-primary p-space-md rounded-lg shadow-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px] mt-0.5">verified</span>
+<div class="flex-1">
+<p class="font-label-lg text-label-lg text-on-primary" id="toastTitle">Profile Updated Successfully</p>
+<p class="font-body-sm text-body-sm text-on-primary-container" id="toastSubtitle">Your changes have been preserved in the institutional directory.</p>
+</div>
+<button class="text-on-primary-container hover:text-on-primary transition-colors" onclick="dismissToast()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="max-w-7xl w-full mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-lg lg:py-space-xl">
+<!-- Editorial Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between pb-space-lg mb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs text-secondary mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">local_library</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase">Academic Member Dossier</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-headline-md">My Profile</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your account information, academic credentials, and security preferences.</p>
+</div>
+<div class="mt-space-md md:mt-0 flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Institutional Peer Network Active
+        </span>
+</div>
+</div>
+<!-- 2-Column Desktop Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Profile Summary & Quick Stats (4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Main Member Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col relative overflow-hidden">
+<!-- Top subtle archival stamp watermark -->
+<div class="absolute -right-4 -top-6 select-none pointer-events-none opacity-5 text-primary">
+<span class="material-symbols-outlined text-[140px]">auto_stories</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="relative">
+<div class="w-20 h-20 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-headline-md text-[28px] font-semibold tracking-normal shadow-sm">
+                AR
+              </div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary rounded-full p-1 shadow flex items-center justify-center" title="Verified Institutional Member">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase tracking-wider">
+              Student
+            </span>
+</div>
+<div class="mt-space-md">
+<h2 class="font-headline-md text-headline-md text-primary font-semibold leading-tight">Arun R.</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Madurai, Anna Nagar</span>
+</p>
+</div>
+<!-- Academic Affiliation Inset Well -->
+<div class="mt-space-md p-space-md bg-surface-container rounded-lg">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[14px]">school</span>
+<span>Affiliation</span>
+</div>
+<p class="font-body-md text-body-md text-primary font-medium leading-snug">Thiagarajar College of Engineering</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Member since August 2024</p>
+</div>
+<!-- Summary Metrics Bento-lite Grid -->
+<div class="mt-space-lg pt-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Stewardship Ledger</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Verified</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Circulated</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary font-semibold leading-none mt-1">4</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Materials Offered</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between text-outline mb-1">
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Received</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-primary font-semibold leading-none mt-1">3</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Requests Completed</div>
+</div>
+</div>
+<!-- Score Progress Gauge -->
+<div class="mt-space-sm bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">recycling</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Stewardship Score</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">98%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mt-2.5 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full transition-all duration-500" style="width: 98%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 text-[12px] leading-relaxed">Top 5% of active paper caretakers in Tamil Nadu campus circles.</p>
+</div>
+</div>
+<!-- Sign Out Link -->
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<button id="logoutBtn" onclick="handleLogout()" class="w-full py-2.5 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Log out of account</span>
+</button>
+</div>
+</div>
+<!-- Archival Trust Card -->
+<div class="bg-surface-container-high rounded-xl p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">policy</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary text-[17px]">Verified Institutional Trust</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Your profile identity is validated against campus educational status to prevent commercial reselling.</p>
+</div>
+</div>
+</aside>
+<!-- Right Column — Detailed Sections (8 cols) -->
+<main class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- SECTION 1: Account Information -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Registry Record</span>
+<h2 class="font-headline-md text-headline-md text-primary font-semibold mt-0.5">Account Information</h2>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-highest text-primary font-label-lg text-label-lg transition-colors flex items-center gap-1.5" id="editToggleBtn" onclick="toggleEditMode()">
+<span class="material-symbols-outlined text-[18px]" id="editIcon">edit</span>
+<span id="editText">Edit Profile</span>
+</button>
+</div>
+<!-- READ-ONLY VIEW MODE -->
+<div class="space-y-space-md" id="readOnlyView">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Full Legal Name</span>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispName">Arun R.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Verified Email</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">lock</span>
+</div>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispEmail">arun.r@tce.edu</p>
+<span class="font-label-sm text-[11px] text-on-surface-variant block mt-1">Email is used as your verified account identifier and cannot be changed directly.</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Mobile Contact</span>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispMobile">+91 98421 •••••</p>
+<span class="font-label-sm text-[11px] text-on-surface-variant block mt-1">Masked for privacy. Shared only upon mutual physical exchange agreement.</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Peer Role</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-body-lg text-body-lg text-primary font-medium" id="dispRole">Student</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[11px]">Undergraduate</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Institutional Affiliation</span>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispInst">Thiagarajar College of Engineering, Madurai</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">City / Region</span>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispCity">Madurai</p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Locality / Handover Zone</span>
+<p class="font-body-lg text-body-lg text-primary font-medium" id="dispArea">Anna Nagar</p>
+</div>
+</div>
+</div>
+<!-- EDIT FORM MODE (Hidden by default) -->
+<form class="hidden space-y-space-md" id="editFormView" onsubmit="handleProfileSave(event)">
+<div class="p-space-md bg-surface-container-highest rounded-lg flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+                Editing Profile Details
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">All fields except verified academic email can be revised.</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputName">Full Name</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputName" required="" type="text" value="Arun R."/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputEmail">Academic Email (Locked)</label>
+<input class="w-full bg-surface-container text-on-surface-variant opacity-70 font-body-md text-body-md rounded-lg p-space-sm cursor-not-allowed" disabled="" id="inputEmail" type="email" value="arun.r@tce.edu"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputMobile">Mobile Contact Number</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputMobile" required="" type="tel" value="+91 98421 82740"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputUserType">User Classification</label>
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputUserType">
+<option selected="" value="Student">Student</option>
+<option value="Faculty / Teacher">Faculty / Teacher</option>
+<option value="Xerox / Printing Shop">Xerox / Printing Shop</option>
+<option value="Institution / Organization">Institution / Organization</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputInst">Institution / Organization Name</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputInst" required="" type="text" value="Thiagarajar College of Engineering, Madurai"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputCity">City</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputCity" required="" type="text" value="Madurai"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="inputArea">Area / Handover Locality</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inputArea" required="" type="text" value="Anna Nagar"/>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-space-sm pt-space-md">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg transition-colors" onclick="toggleEditMode()" type="button">
+                Cancel
+              </button>
+<button class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-colors flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Save Changes</span>
+</button>
+</div>
+</form>
+</section>
+<!-- SECTION 2: Security & Credentials -->
+<section class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="pb-space-md mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Authentication</span>
+<h2 class="font-headline-md text-headline-md text-primary font-semibold mt-0.5">Security &amp; Credentials</h2>
+</div>
+<!-- Change Password Form -->
+<form class="space-y-space-md max-w-xl" onsubmit="handlePasswordUpdate(event)">
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="currPassword">Current Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary pr-10" id="currPassword" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 px-3 flex items-center text-outline hover:text-on-surface" onclick="togglePasswordVisibility('currPassword')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="newPassword">New Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary pr-10" id="newPassword" placeholder="At least 8 characters" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 px-3 flex items-center text-outline hover:text-on-surface" onclick="togglePasswordVisibility('newPassword')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px] mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                At least 8 characters with letters and numbers.
+              </p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1" for="confirmPassword">Confirm New Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg p-space-sm focus:outline-none focus:ring-1 focus:ring-primary pr-10" id="confirmPassword" placeholder="Re-enter new password" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 px-3 flex items-center text-outline hover:text-on-surface" onclick="togglePasswordVisibility('confirmPassword')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="pt-space-xs">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container-highest hover:bg-surface-dim text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<span>Update Password</span>
+</button>
+</div>
+</form>
+</section>
+<!-- SECTION 3: Community Guidelines & Paper Circulation Protocol -->
+<section class="bg-surface-container-high rounded-xl p-space-lg shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
+</div>
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Community Covenant</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Paper Circulation &amp; Peer Handover Protocol</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                BookCycle is an entirely non-commercial academic commons. Requesters and owners coordinate physical handovers with <strong class="text-on-surface font-semibold">zero money, zero delivery fees, or commercial charges</strong>.
+              </p>
+<div class="pt-space-sm grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span>Pure Peer-to-Peer Physical Handovers</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span>Strictly Non-Commercial Academic Resource</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Inline Script for interactive view toggles and notifications -->
+<script>
+    // Auth Guard: Only logged-in users can access Profile
+    (function checkAuth() {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+      }
+    })();
+
+    function getStoredUsers() {
+      let users = [];
+      try {
+        const raw = localStorage.getItem('bookcycleUsers');
+        if (raw) {
+          users = JSON.parse(raw);
+          if (!Array.isArray(users)) users = [];
+        }
+      } catch (e) {
+        users = [];
+      }
+
+      // Migration: If bookcycleUsers is empty but a user exists in session
+      if (users.length === 0) {
+        try {
+          const rawOld = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+          if (rawOld) {
+            const oldUser = JSON.parse(rawOld);
+            if (oldUser && oldUser.email) {
+              users.push({
+                id: oldUser.id || ('USR-' + Date.now()),
+                fullName: oldUser.fullName || 'Community Member',
+                email: oldUser.email,
+                role: oldUser.role || 'Student',
+                city: oldUser.city || 'Madurai',
+                area: oldUser.area || 'Anna Nagar',
+                password: 'password123'
+              });
+              localStorage.setItem('bookcycleUsers', JSON.stringify(users));
+            }
+          }
+        } catch (e) {}
+      }
+      return users;
+    }
+
+    function toggleEditMode() {
+      const readView = document.getElementById('readOnlyView');
+      const editView = document.getElementById('editFormView');
+      const editText = document.getElementById('editText');
+      const editIcon = document.getElementById('editIcon');
+
+      const isEditing = !editView.classList.contains('hidden');
+
+      if (isEditing) {
+        editView.classList.add('hidden');
+        readView.classList.remove('hidden');
+        editText.textContent = 'Edit Profile';
+        editIcon.textContent = 'edit';
+      } else {
+        editView.classList.remove('hidden');
+        readView.classList.add('hidden');
+        editText.textContent = 'View Info';
+        editIcon.textContent = 'visibility';
+      }
+    }
+
+    function getDispEmailElement() {
+      const el = document.getElementById('dispEmail');
+      if (el) return el;
+      const spans = document.querySelectorAll('#readOnlyView span');
+      for (let i = 0; i < spans.length; i++) {
+        if (spans[i].textContent.trim() === 'Verified Email') {
+          const container = spans[i].closest('div.bg-surface-container-lowest');
+          if (container) return container.querySelector('p');
+        }
+      }
+      return null;
+    }
+
+    function getDispRoleElement() {
+      const el = document.getElementById('dispRole');
+      if (el) return el;
+      const spans = document.querySelectorAll('#readOnlyView span');
+      for (let i = 0; i < spans.length; i++) {
+        if (spans[i].textContent.trim() === 'Peer Role') {
+          const container = spans[i].closest('div.bg-surface-container-lowest');
+          if (container) return container.querySelector('.flex > span.font-body-lg');
+        }
+      }
+      return null;
+    }
+
+    function getInitials(name) {
+      if (!name || typeof name !== 'string') return '';
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return '';
+      if (parts.length === 1) {
+        return parts[0].substring(0, 2).toUpperCase();
+      }
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
+    function updateSidebarAndHeader(fullName, role, city, area) {
+      const initials = getInitials(fullName);
+      const locString = city && area ? (city + ', ' + area) : (city || area || '');
+
+      // 1. Left Sidebar — User Name
+      if (fullName) {
+        const sidebarName = document.querySelector('aside h2');
+        if (sidebarName) sidebarName.textContent = fullName;
+      }
+
+      // 2. Left Sidebar — Avatar Initials
+      if (initials) {
+        const sidebarAvatar = document.querySelector('aside .w-20.h-20');
+        if (sidebarAvatar) sidebarAvatar.textContent = initials;
+      }
+
+      // 3. Left Sidebar — Location
+      if (locString) {
+        const sidebarLocP = document.querySelector('aside p.font-body-sm');
+        if (sidebarLocP) {
+          const spans = sidebarLocP.querySelectorAll('span');
+          for (let i = 0; i < spans.length; i++) {
+            if (!spans[i].classList.contains('material-symbols-outlined')) {
+              spans[i].textContent = locString;
+              break;
+            }
+          }
+        }
+      }
+
+      // Left Sidebar — Role Badge
+      if (role) {
+        const sidebarRole = document.querySelector('aside .rounded-full.bg-surface-container-highest');
+        if (sidebarRole) sidebarRole.textContent = role;
+      }
+
+      // 4 & 5. Top-Right Profile Chip & Avatar
+      const headerChip = document.querySelector('header a[data-path="profile"]');
+      if (headerChip) {
+        if (fullName && role) {
+          headerChip.setAttribute('title', fullName + ' (' + role + ')');
+        } else if (fullName) {
+          headerChip.setAttribute('title', fullName);
+        }
+
+        if (initials) {
+          const headerAvatar = headerChip.querySelector('.w-8.h-8');
+          if (headerAvatar) headerAvatar.textContent = initials;
+        }
+
+        if (fullName) {
+          const headerName = headerChip.querySelector('.hidden.lg\\:flex span:first-child');
+          if (headerName) headerName.textContent = fullName;
+        }
+
+        if (role) {
+          const headerRole = headerChip.querySelector('.hidden.lg\\:flex span:last-child');
+          if (headerRole) headerRole.textContent = role;
+        }
+      }
+
+      // Update header notification badge count
+      const notifBadge = document.querySelector('header a[data-path="notifications"] span.absolute, a[data-path="notifications"] span.rounded-full');
+      if (notifBadge) {
+        let notifs = [];
+        try {
+          notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+          if (!Array.isArray(notifs)) notifs = [];
+        } catch (e) { notifs = []; }
+
+        let userEmail = '';
+        try {
+          const rawSession = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+          if (rawSession) {
+            const u = JSON.parse(rawSession);
+            userEmail = (u?.email || '').trim().toLowerCase();
+          }
+        } catch (e) {}
+
+        const isDemoUser = (userEmail === 'arun.r@tce.edu');
+        let unreadCount = notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail && !n.read).length;
+
+        if (isDemoUser && notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail).length === 0) {
+          unreadCount = 2;
+        }
+
+        if (unreadCount > 0) {
+          notifBadge.textContent = String(unreadCount);
+          notifBadge.style.display = 'flex';
+        } else {
+          notifBadge.style.display = 'none';
+        }
+      }
+    }
+
+    function loadUserProfile() {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+        return;
+      }
+
+      try {
+        const rawCurrentUser = localStorage.getItem('bookcycleCurrentUser');
+        const rawUserData = localStorage.getItem('bookcycleUserData');
+        const rawData = rawCurrentUser || rawUserData;
+        if (!rawData) return;
+
+        const userData = JSON.parse(rawData);
+        if (!userData || typeof userData !== 'object') return;
+
+        const fullName = userData.fullName || '';
+        const email = userData.email || '';
+        const role = userData.role || '';
+        const city = userData.city || '';
+        const area = userData.area || '';
+
+        // Read-only display
+        if (fullName) {
+          const dispName = document.getElementById('dispName');
+          if (dispName) dispName.textContent = fullName;
+        }
+
+        if (email) {
+          const dispEmail = getDispEmailElement();
+          if (dispEmail) dispEmail.textContent = email;
+        }
+
+        if (role) {
+          const dispRole = getDispRoleElement();
+          if (dispRole) dispRole.textContent = role;
+        }
+
+        if (city) {
+          const dispCity = document.getElementById('dispCity');
+          if (dispCity) dispCity.textContent = city;
+        }
+
+        if (area) {
+          const dispArea = document.getElementById('dispArea');
+          if (dispArea) dispArea.textContent = area;
+        }
+
+        // Edit form
+        if (fullName) {
+          const inputName = document.getElementById('inputName');
+          if (inputName) inputName.value = fullName;
+        }
+
+        if (email) {
+          const inputEmail = document.getElementById('inputEmail');
+          if (inputEmail) inputEmail.value = email;
+        }
+
+        if (role) {
+          const inputUserType = document.getElementById('inputUserType');
+          if (inputUserType) {
+            let matched = false;
+            for (let i = 0; i < inputUserType.options.length; i++) {
+              const opt = inputUserType.options[i];
+              if (
+                opt.value === role ||
+                opt.text === role ||
+                opt.value.toLowerCase().startsWith(role.toLowerCase()) ||
+                role.toLowerCase().startsWith(opt.value.toLowerCase())
+              ) {
+                inputUserType.selectedIndex = i;
+                matched = true;
+                break;
+              }
+            }
+            if (!matched) {
+              const newOpt = new Option(role, role, true, true);
+              inputUserType.add(newOpt);
+            }
+          }
+        }
+
+        if (city) {
+          const inputCity = document.getElementById('inputCity');
+          if (inputCity) inputCity.value = city;
+        }
+
+        if (area) {
+          const inputArea = document.getElementById('inputArea');
+          if (inputArea) inputArea.value = area;
+        }
+
+        // Sidebar & Header Chip
+        updateSidebarAndHeader(fullName, role, city, area);
+      } catch (err) {
+        console.error('Error loading user profile from localStorage:', err);
+      }
+    }
+
+    function handleProfileSave(event) {
+      event.preventDefault();
+
+      const newName = document.getElementById('inputName').value.trim();
+      const newMobile = document.getElementById('inputMobile') ? document.getElementById('inputMobile').value.trim() : '';
+      const newInst = document.getElementById('inputInst') ? document.getElementById('inputInst').value.trim() : '';
+      const newCity = document.getElementById('inputCity').value.trim();
+      const newArea = document.getElementById('inputArea').value.trim();
+      const inputUserType = document.getElementById('inputUserType');
+      const newRole = inputUserType ? inputUserType.value : '';
+
+      let sessionUser = null;
+      try {
+        const rawSession = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+        if (rawSession) sessionUser = JSON.parse(rawSession);
+      } catch (e) {}
+
+      if (!sessionUser) return;
+
+      const currentEmail = (sessionUser.email || '').toLowerCase();
+      const currentId = sessionUser.id;
+
+      // Update bookcycleUsers array, preserving password
+      const users = getStoredUsers();
+      let userFound = false;
+
+      for (let i = 0; i < users.length; i++) {
+        const u = users[i];
+        const matchId = currentId && u.id && u.id === currentId;
+        const matchEmail = currentEmail && u.email && u.email.toLowerCase() === currentEmail;
+        if (matchId || matchEmail) {
+          users[i] = {
+            ...u,
+            fullName: newName || u.fullName,
+            role: newRole || u.role,
+            city: newCity || u.city,
+            area: newArea || u.area
+          };
+          userFound = true;
+          break;
+        }
+      }
+
+      if (!userFound && currentEmail) {
+        users.push({
+          id: currentId || ('USR-' + Date.now()),
+          fullName: newName,
+          email: sessionUser.email,
+          role: newRole,
+          city: newCity,
+          area: newArea,
+          password: 'password123'
+        });
+      }
+
+      const updatedSession = {
+        ...sessionUser,
+        fullName: newName,
+        role: newRole,
+        city: newCity,
+        area: newArea
+      };
+      delete updatedSession.password;
+
+      try {
+        localStorage.setItem('bookcycleUsers', JSON.stringify(users));
+        localStorage.setItem('bookcycleCurrentUser', JSON.stringify(updatedSession));
+        localStorage.setItem('bookcycleUserData', JSON.stringify(updatedSession));
+      } catch (err) {
+        console.error('Error saving updated profile to localStorage:', err);
+      }
+
+      // Update display elements
+      const dispName = document.getElementById('dispName');
+      if (dispName) dispName.textContent = newName;
+
+      const dispMobile = document.getElementById('dispMobile');
+      if (dispMobile) dispMobile.textContent = newMobile.replace(/(\+?\d{2,4}\s?\d{3})\d{4}/, '$1 ••••');
+
+      const dispInst = document.getElementById('dispInst');
+      if (dispInst) dispInst.textContent = newInst;
+
+      const dispCity = document.getElementById('dispCity');
+      if (dispCity) dispCity.textContent = newCity;
+
+      const dispArea = document.getElementById('dispArea');
+      if (dispArea) dispArea.textContent = newArea;
+
+      const dispRole = getDispRoleElement();
+      if (dispRole && newRole) {
+        dispRole.textContent = newRole;
+      }
+
+      // Update sidebar & header chip
+      updateSidebarAndHeader(newName, newRole, newCity, newArea);
+
+      toggleEditMode();
+      showToast('Profile Updated Successfully', 'Your account record has been updated in the campus registry.');
+    }
+
+    function handlePasswordUpdate(event) {
+      event.preventDefault();
+      const currPass = document.getElementById('currPassword') ? document.getElementById('currPassword').value : '';
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+
+      if (newPass !== confirmPass) {
+        alert('Passwords do not match. Please ensure both fields match.');
+        return;
+      }
+
+      try {
+        const rawSession = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+        if (rawSession) {
+          const session = JSON.parse(rawSession);
+          const users = getStoredUsers();
+          const target = users.find(function (u) {
+            return (session.id && u.id === session.id) || (session.email && u.email && u.email.toLowerCase() === session.email.toLowerCase());
+          });
+          if (target) {
+            if (currPass && target.password && target.password !== currPass) {
+              alert('Current password does not match.');
+              return;
+            }
+            target.password = newPass;
+            localStorage.setItem('bookcycleUsers', JSON.stringify(users));
+          }
+        }
+      } catch (e) {
+        console.error('Password update error:', e);
+      }
+
+      event.target.reset();
+      showToast('Password Updated Successfully', 'Your login credentials have been renewed.');
+    }
+
+    function handleLogout() {
+      try {
+        localStorage.removeItem('bookcycleCurrentUser');
+        localStorage.removeItem('bookcycleUserData');
+        localStorage.removeItem('bookcycleUser');
+        localStorage.setItem('bookcycleLoggedIn', 'false');
+      } catch (e) {
+        console.error('Logout error:', e);
+      }
+      window.location.replace('/stitch/login.html');
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+
+    function showToast(title, subtitle) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastSubtitle').textContent = subtitle;
+
+      toast.classList.remove('translate-y-[-120%]', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        dismissToast();
+      }, 4500);
+    }
+
+    function dismissToast() {
+      const toast = document.getElementById('toastNotification');
+      toast.classList.add('translate-y-[-120%]', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+        const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+        if (!isLoggedIn || !currentUserRaw) {
+          window.location.href = '/stitch/login.html';
+          return;
+        }
+        loadUserProfile();
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', handleLogout);
+        }
+      });
+    } else {
+      const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+      const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (!isLoggedIn || !currentUserRaw) {
+        window.location.href = '/stitch/login.html';
+      } else {
+        loadUserProfile();
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', handleLogout);
+        }
+      }
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container border-t border-outline-variant/30 mt-space-xl"><div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-outline-variant/20"><div class="md:col-span-6 space-y-space-sm"><div class="flex items-center gap-space-sm"><img alt="BookCycle Logo" class="h-7 w-auto object-contain block" src="/stitch/bookcycle_logo_original.png"/><span class="font-headline-md text-headline-sm text-primary tracking-tight font-semibold">BookCycle</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">A community platform for Donate, Reuse and Recycle. Non-commercial academic stewardship dedicated to preserving educational literature, notebooks, and research materials through collective campus sharing.</p></div><div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter"><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Material Categories</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Books</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Study Notes</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Notebooks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Loose Papers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Xerox / Printouts</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">My Workspace</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-listings" href="#">My Listings</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-requests" href="#">My Requests</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#">Notifications</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="#">Community Profile</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Exchange</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="offer-material" href="#">Offer Material</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Search Repository</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><p class="font-body-sm text-body-sm">© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p><span class="font-label-sm text-label-sm tracking-wider uppercase text-outline">Academic Stewardship • Open Exchange</span></div></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const routes = {
+    home:'/stitch/home.html',
+    'find-material':'/stitch/find-material.html',
+    'offer-material':'/stitch/offer-material.html',
+    'my-listings':'/stitch/my-listings.html',
+    'my-requests':'/stitch/my-requests.html',
+    'material-details':'/stitch/material-details.html',
+    'request-material':'/stitch/request-material.html',
+    notifications:'/stitch/notifications.html',
+    profile:'/stitch/profile.html',
+    login:'/stitch/login.html',
+    register:'/stitch/register.html'
+  };
+  document.querySelectorAll('[data-path]').forEach(link => {
+    const path = link.getAttribute('data-path');
+    if (routes[path]) link.setAttribute('href', routes[path]);
+  });
+});
+</script>
+</body></html>

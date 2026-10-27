@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" style=""><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BookCycle &mdash; Academic &amp; Educational Material Exchange</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-fixed-dim":"#fbb88e","on-surface":"#1c1c18","on-error":"#ffffff","secondary-fixed":"#ffdbc7","primary-fixed-dim":"#ccc5c1","outline-variant":"#cec5bd","surface-container-highest":"#e5e2db","on-primary":"#ffffff","on-error-container":"#93000a","on-tertiary-container":"#789787","surface-variant":"#e5e2db","inverse-primary":"#ccc5c1","tertiary-fixed-dim":"#aecebc","secondary":"#855230","on-tertiary-fixed":"#032015","surface-dim":"#dcdad3","on-primary-container":"#948f8a","background":"#fcf9f2","error":"#ba1a1a","primary-container":"#2b2825","on-secondary-container":"#794827","error-container":"#ffdad6","on-secondary-fixed":"#311300","tertiary":"#00190f","on-primary-fixed":"#1e1b18","secondary-container":"#febb90","surface-container-high":"#ebe8e1","primary":"#161411","primary-fixed":"#e8e1dc","on-background":"#1c1c18","inverse-surface":"#31312c","surface-bright":"#fcf9f2","on-secondary":"#ffffff","on-primary-fixed-variant":"#4a4643","on-tertiary":"#ffffff","surface-container-low":"#f6f3ec","surface":"#fcf9f2","outline":"#7d766f","on-surface-variant":"#4c463f","on-secondary-fixed-variant":"#693b1b","surface-tint":"#625e5a","on-tertiary-fixed-variant":"#304d3f","surface-container-lowest":"#ffffff","surface-container":"#f1eee7","tertiary-fixed":"#c9ead8","tertiary-container":"#112e22","inverse-on-surface":"#f3f0e9"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"3rem","space-lg":"1.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xl":"2.5rem","space-md":"1rem","margin-mobile":"1rem"},"fontFamily":{"label-lg":["Public Sans"],"headline-md":["Newsreader"],"body-sm":["Public Sans"],"body-md":["Public Sans"],"display-lg":["Newsreader"],"headline-sm":["Newsreader"],"label-sm":["Public Sans"],"body-lg":["Public Sans"],"headline-lg":["Newsreader"],"display-lg-mobile":["Newsreader"],"label-md":["Public Sans"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.005em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"500"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40"><div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="#"><img alt="BookCycle Logo" class="h-8 w-auto block" src="/stitch/bookcycle_logo_original.png"/></a><nav class="hidden md:flex items-center gap-space-md lg:gap-space-lg h-full ml-space-sm" data-active-classes="text-on-surface border-b-2 border-primary font-semibold"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-material" href="#">Find Material</a><a aria-current="page" class="transition-colors py-2 flex items-center text-on-surface border-b-2 border-primary font-semibold" data-path="offer-material" href="#">Offer Material</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-listings" href="#">My Listings</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="my-requests" href="#">My Requests</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-recycler-shops" href="/stitch/find-recycler-shops.html">Find Recycler Shops</a></nav></div><div class="flex items-center gap-space-sm sm:gap-space-md"><a class="relative p-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" data-path="notifications" href="#" title="Notifications"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-secondary text-on-secondary rounded-full font-label-sm text-[10px] leading-none flex items-center justify-center font-bold">2</span></a><a class="font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container px-space-md py-2 rounded-lg transition-colors shadow-sm hidden sm:inline-flex items-center justify-center" data-path="offer-material" href="#">Offer Material</a><a class="flex items-center gap-space-xs p-1.5 rounded-full hover:bg-surface-container transition-colors border border-outline-variant/50" data-path="profile" href="#" title="Arun R. (Student)"><div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-[12px] font-bold tracking-wider">AR</div><div class="hidden lg:flex flex-col text-left pr-space-xs leading-tight"><span class="font-label-sm text-on-surface font-semibold">Arun R.</span><span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Student</span></div></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin pb-space-xl">
+<!-- Archival Progress & Context Rail -->
+<div class="w-full pt-space-lg pb-space-md flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-outline-variant/30">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="font-label-sm text-label-sm tracking-wider uppercase">Repository Intake</span>
+<span class="text-outline-variant">/</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold text-primary">Form BC-041</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Offer Material</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+        Give your unused or partially used educational materials a new cycle. Connect directly with students and academic peers without monetary exchange.
+      </p>
+</div>
+<!-- Stepper Indicator -->
+<div class="flex items-center gap-space-xs sm:gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] flex items-center justify-center font-bold">1</span>
+<span class="font-label-sm text-label-sm font-semibold hidden sm:inline">Purpose</span>
+</div>
+<div class="w-4 h-px bg-outline-variant/60"></div>
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] flex items-center justify-center font-bold">2</span>
+<span class="font-label-sm text-label-sm font-semibold hidden sm:inline">Details</span>
+</div>
+<div class="w-4 h-px bg-outline-variant/60"></div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">3</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Location</span>
+</div>
+<div class="w-4 h-px bg-outline-variant/60"></div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[11px] flex items-center justify-center font-bold">4</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Publish</span>
+</div>
+</div>
+</div>
+<!-- Form Layout: Asymmetric 8 / 4 Column Architecture -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mt-space-xl items-start">
+<!-- Main Interactive Form Body (8 Cols) -->
+<div class="lg:col-span-8 space-y-space-xl">
+<!-- SECTION 1: PURPOSE SELECTION -->
+<section class="space-y-space-md" id="section-purpose">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold">01</span>
+<h2 class="font-headline-md text-headline-sm text-primary">What would you like to do?</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Select one intent</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md" id="purpose-selector"><label class="cursor-pointer relative flex flex-col p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container hover:border-outline-variant transition-all"><input class="peer sr-only" name="material_purpose" type="radio" value="Donate"/><div class="w-full flex items-start justify-between mb-space-sm"><span class="material-symbols-outlined text-primary text-[28px]">volunteer_activism</span><span class="w-4 h-4 rounded-full border-2 border-outline-variant/60 flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-primary hidden peer-checked:block"></span></span></div><span class="font-headline-sm text-headline-sm text-primary font-semibold mb-1">Donate</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Give usable educational materials to someone who needs them.</p></label><label class="cursor-pointer relative flex flex-col p-space-md rounded-xl bg-surface-container border-2 border-primary shadow-sm transition-all"><input checked="" class="peer sr-only" name="material_purpose" type="radio" value="Reuse"/><div class="w-full flex items-start justify-between mb-space-sm"><span class="material-symbols-outlined text-secondary text-[28px]">autorenew</span><span class="w-4 h-4 rounded-full border-2 border-primary flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-primary block"></span></span></div><span class="font-headline-sm text-headline-sm text-primary font-semibold mb-1">Reuse</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Pass partially used but still usable materials to another person.</p></label><label class="cursor-pointer relative flex flex-col p-space-md rounded-xl bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container hover:border-outline-variant transition-all"><input class="peer sr-only" name="material_purpose" type="radio" value="Recycle"/><div class="w-full flex items-start justify-between mb-space-sm"><span class="material-symbols-outlined text-tertiary-container text-[28px]">recycling</span><span class="w-4 h-4 rounded-full border-2 border-outline-variant/60 flex items-center justify-center"><span class="w-2 h-2 rounded-full bg-primary hidden peer-checked:block"></span></span></div><span class="font-headline-sm text-headline-sm text-primary font-semibold mb-1">Recycle</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Send unwanted paper materials for responsible recycling.</p></label></div>
+<!-- Archival Verification Note -->
+<div class="flex items-start gap-space-sm p-space-sm sm:p-space-md rounded-lg bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm">
+<strong class="font-semibold text-primary">Recycling through verified recyclers:</strong> Your recyclable material can be connected with an authorized campus recycling steward for scheduled bulk collection. (Not eligible for individual peer find requests).
+          </p>
+</div>
+</section>
+<!-- SECTION 2: MATERIAL CATEGORY -->
+<section class="space-y-space-md" id="section-category">
+<div class="flex items-baseline justify-between border-t border-outline-variant/30 pt-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold">02</span>
+<h2 class="font-headline-md text-headline-sm text-primary">Select Material Type</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Archival Taxonomy</span>
+</div>
+<!-- STRICT 5 Categories Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-space-xs sm:gap-space-sm" id="category-selector">
+<!-- Books -->
+<label class="cursor-pointer block text-center">
+<input class="peer sr-only" name="material_category" type="radio" value="Books"/>
+<div class="py-space-md px-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary transition-colors flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+<span class="font-label-md text-label-md">Books</span>
+</div>
+</label>
+<!-- Study Notes (Selected) -->
+<label class="cursor-pointer block text-center">
+<input checked="" class="peer sr-only" name="material_category" type="radio" value="Study Notes"/>
+<div class="py-space-md px-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary transition-colors flex flex-col items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">edit_note</span>
+<span class="font-label-md text-label-md">Study Notes</span>
+</div>
+</label>
+<!-- Notebooks -->
+<label class="cursor-pointer block text-center">
+<input class="peer sr-only" name="material_category" type="radio" value="Notebooks"/>
+<div class="py-space-md px-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary transition-colors flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[24px]">history_edu</span>
+<span class="font-label-md text-label-md">Notebooks</span>
+</div>
+</label>
+<!-- Loose Papers -->
+<label class="cursor-pointer block text-center">
+<input class="peer sr-only" name="material_category" type="radio" value="Loose Papers"/>
+<div class="py-space-md px-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary transition-colors flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[24px]">draft</span>
+<span class="font-label-md text-label-md">Loose Papers</span>
+</div>
+</label>
+<!-- Xerox / Printouts -->
+<label class="cursor-pointer block text-center col-span-2 sm:col-span-1">
+<input class="peer sr-only" name="material_category" type="radio" value="Xerox / Printouts"/>
+<div class="py-space-md px-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary transition-colors flex flex-col items-center gap-1.5">
+<span class="material-symbols-outlined text-[24px]">print</span>
+<span class="font-label-md text-label-md">Xerox / Printouts</span>
+</div>
+</label>
+</div>
+</section>
+<!-- SECTION 3: MATERIAL DETAILS -->
+<section class="space-y-space-md" id="section-details">
+<div class="flex items-baseline justify-between border-t border-outline-variant/30 pt-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold">03</span>
+<h2 class="font-headline-md text-headline-sm text-primary">Material Details</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">* Required fields</span>
+</div>
+<div class="space-y-space-md">
+<!-- Material Title -->
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-primary block" for="material-title">
+              Material Title <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-title" placeholder="e.g. Organic Chemistry Lecture Bindings, Volume II" type="text" value="Engineering Mathematics Notes"/>
+</div>
+<!-- Description Textarea -->
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-primary" for="material-description">
+                Description &amp; Syllabus Context <span class="text-error">*</span>
+</label>
+<span class="font-label-sm text-[11px] text-on-surface-variant">148 / 500 chars</span>
+</div>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md p-space-md rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none shadow-sm leading-relaxed" id="material-description" rows="4">Comprehensive multivariable calculus, linear algebra matrices, and differential equations handwritten compendium. Clean pages with solved semester problems.</textarea>
+</div>
+<!-- Dual Field: Quantity (Count Strict) & Academic Subject -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Numeric Count (Strict count, never weight) -->
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-primary block" for="material-quantity">
+                Quantity (Item Count) <span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-quantity" max="100" min="1" type="number" value="5"/>
+<span class="absolute right-3 font-label-sm text-label-sm text-on-surface-variant pointer-events-none uppercase">Units</span>
+</div>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-1">Specify total count of booklets, volumes, or distinct sets.</p>
+</div>
+<!-- Subject Category -->
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-primary block" for="material-subject">
+                Subject <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-subject" placeholder="Enter subject name" type="text"/>
+</div>
+</div>
+<!-- Condition Radio Array -->
+<div class="space-y-1.5 pt-space-xs">
+<label class="font-label-md text-label-md text-primary block">
+              Physical Condition <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs sm:gap-space-sm">
+<label class="cursor-pointer">
+<input class="peer sr-only" name="material_condition" type="radio" value="Good"/>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                  Good
+                </div>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="material_condition" type="radio" value="Partially Used"/>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all shadow-sm">
+                  Partially Used
+                </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="material_condition" type="radio" value="Used"/>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                  Used
+                </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="material_condition" type="radio" value="Damaged"/>
+<div class="p-space-sm rounded-lg bg-surface-container-low text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all">
+                  Damaged
+                </div>
+</label>
+</div>
+</div>
+
+</section>
+<!-- SECTION 4: LOCATION -->
+<section class="space-y-space-md" id="section-location">
+<div class="flex items-baseline justify-between border-t border-outline-variant/30 pt-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold">04</span>
+<h2 class="font-headline-md text-headline-sm text-primary">Location</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Peer Meetup Point</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-primary block" for="material-city">
+              City <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-city" type="text" value="Madurai"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-primary block" for="material-area">
+              Campus Area / Locality <span class="text-error">*</span>
+</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-area" type="text" value="Anna Nagar / University Gate"/>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Editorial Sidebar (4 Cols) — Summary & Action Hub -->
+<div class="lg:col-span-4 lg:sticky lg:top-28 space-y-space-md">
+<!-- Archival Repository Card Preview -->
+<div class="bg-surface-container p-space-lg rounded-xl border border-outline-variant/40 shadow-sm space-y-space-md">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">receipt_long</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold text-primary">Offer Ledger</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold tracking-widest uppercase">
+            Reuse
+          </span>
+</div>
+<!-- Material Card Mini Digest -->
+<div class="space-y-space-sm">
+<div>
+<span class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider block">Material Title</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold leading-snug">Engineering Mathematics Notes</h3>
+</div>
+<div class="grid grid-cols-2 gap-space-xs text-left py-2 border-y border-outline-variant/20">
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Category</span>
+<span class="font-label-md text-label-md text-primary font-medium">Study Notes</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Discipline</span>
+<span class="font-label-md text-label-md text-primary font-medium">Mathematics</span>
+</div>
+<div class="mt-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Quantity</span>
+<span class="font-label-md text-label-md text-primary font-medium">5 Units</span>
+</div>
+<div class="mt-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Condition</span>
+<span class="font-label-md text-label-md text-primary font-medium">Partially Used</span>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Location</span>
+<span class="font-body-sm text-body-sm text-on-surface flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+              Madurai, Anna Nagar / Univ Gate
+            </span>
+</div>
+</div>
+<!-- Archival Principles Assurance -->
+<div class="p-space-sm rounded-lg bg-surface-container-high text-on-surface-variant text-[12px] leading-relaxed">
+<span class="font-semibold text-primary block mb-0.5">Non-Commercial Commitment:</span>
+          Materials listed on BookCycle remain 100% free. No handling fees, token exchanges, or cash transactions permitted.
+        </div>
+<!-- Execution Action Controls -->
+<div class="space-y-space-sm pt-space-xs">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-3 px-space-md rounded-lg font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs transition-all shadow-md active:scale-[0.99]" id="publish-btn" type="button">
+<span class="">Publish Material</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-high text-on-surface py-2.5 px-space-md rounded-lg border border-outline-variant/60 font-label-md text-label-md transition-colors" type="button">
+            Cancel and Discard
+          </button>
+</div>
+</div>
+<!-- Verified Success State Drawer (Simulated preview & interactive feedback) -->
+<div class="p-space-md rounded-xl bg-surface-container-low border border-outline-variant/30 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">Post-Publish View</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface font-mono text-[10px]">PREVIEW</span>
+</div>
+<div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/20">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary font-semibold">Material Listed Successfully</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant leading-snug mt-0.5">
+              Your material is cataloged and available on BookCycle. Status: <strong class="text-primary font-semibold">Available</strong>.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Validation Micro-script -->
+
+</div></main><footer class="w-full bg-surface-container border-t border-outline-variant/30 mt-space-xl"><div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-outline-variant/20"><div class="md:col-span-6 space-y-space-sm"><div class="flex items-center gap-space-sm"><img alt="BookCycle Logo" class="h-8 w-auto block" src="/stitch/bookcycle_logo_original.png"/></div><p class="font-body-md text-body-md text-on-surface-variant max-w-md">A community platform for Donate, Reuse and Recycle. Non-commercial academic stewardship dedicated to preserving educational literature, notebooks, and research materials through collective campus sharing.</p></div><div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter"><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Material Categories</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Books</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Study Notes</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Notebooks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Loose Papers</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Xerox / Printouts</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">My Workspace</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-listings" href="#">My Listings</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-requests" href="#">My Requests</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#">Notifications</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="#">Community Profile</a></div><div class="flex flex-col space-y-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Exchange</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="offer-material" href="#">Offer Material</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Search Repository</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a></div></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant"><p class="font-body-sm text-body-sm">&copy; 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p><span class="font-label-sm text-label-sm tracking-wider uppercase text-outline">Academic Stewardship &bull; Open Exchange</span></div></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Auth Guard: Only logged-in users can access/use Offer Material
+  function checkAuth() {
+    const isLoggedIn = localStorage.getItem('bookcycleLoggedIn') === 'true';
+    const currentUserRaw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+    if (!isLoggedIn || !currentUserRaw) {
+      window.location.href = '/stitch/login.html';
+      return false;
+    }
+    return true;
+  }
+
+  if (!checkAuth()) {
+    return;
+  }
+
+  function updateHeaderUserInfo() {
+    let user = null;
+    try {
+      const raw = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (raw) user = JSON.parse(raw);
+    } catch (e) { user = null; }
+    if (!user) return;
+
+    const fullName = user.fullName || '';
+    const role = user.role || '';
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    const initials = parts.length === 0 ? '' : parts.length === 1 ? parts[0].substring(0, 2).toUpperCase() : (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+
+    const headerChip = document.querySelector('header a[data-path="profile"]');
+    if (headerChip) {
+      if (fullName && role) {
+        headerChip.setAttribute('title', fullName + ' (' + role + ')');
+      } else if (fullName) {
+        headerChip.setAttribute('title', fullName);
+      }
+      if (initials) {
+        const headerAvatar = headerChip.querySelector('.w-8.h-8');
+        if (headerAvatar) headerAvatar.textContent = initials;
+      }
+      if (fullName) {
+        const headerName = headerChip.querySelector('.hidden.lg\\:flex span:first-child');
+        if (headerName) headerName.textContent = fullName;
+      }
+      if (role) {
+        const headerRole = headerChip.querySelector('.hidden.lg\\:flex span:last-child');
+        if (headerRole) headerRole.textContent = role;
+      }
+    }
+
+    // Update header notification badge count
+    const notifBadge = document.querySelector('header a[data-path="notifications"] span.absolute, a[data-path="notifications"] span.rounded-full');
+    if (notifBadge) {
+      let notifs = [];
+      try {
+        notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+        if (!Array.isArray(notifs)) notifs = [];
+      } catch (e) { notifs = []; }
+
+      const userEmail = (user.email || '').trim().toLowerCase();
+      const isDemoUser = (userEmail === 'arun.r@tce.edu');
+      let unreadCount = notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail && !n.read).length;
+
+      if (isDemoUser && notifs.filter(n => n && (n.recipientEmail || '').trim().toLowerCase() === userEmail).length === 0) {
+        unreadCount = 2;
+      }
+
+      if (unreadCount > 0) {
+        notifBadge.textContent = String(unreadCount);
+        notifBadge.style.display = 'flex';
+      } else {
+        notifBadge.style.display = 'none';
+      }
+    }
+  }
+
+  updateHeaderUserInfo();
+
+  const purposeCards = document.querySelectorAll('#purpose-selector > label');
+  const purposeInputs = document.querySelectorAll('input[name="material_purpose"]');
+
+  function updatePurposeUI() {
+    const selected = document.querySelector('input[name="material_purpose"]:checked');
+    const value = selected ? selected.value : 'Reuse';
+
+    purposeCards.forEach(card => {
+      const input = card.querySelector('input[name="material_purpose"]');
+      const radioOuter = card.querySelector('div > span.w-4');
+      const radioDot = radioOuter ? radioOuter.querySelector('span.w-2') : null;
+
+      card.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant/40', 'hover:bg-surface-container', 'hover:border-outline-variant');
+      card.classList.remove('bg-surface-container', 'border-2', 'border-primary', 'shadow-sm');
+
+      if (input && input.checked) {
+        card.classList.add('bg-surface-container', 'border-2', 'border-primary', 'shadow-sm');
+        if (radioOuter) {
+          radioOuter.classList.remove('border-outline-variant/60');
+          radioOuter.classList.add('border-primary');
+        }
+        if (radioDot) {
+          radioDot.classList.remove('hidden');
+          radioDot.classList.add('block');
+        }
+      } else {
+        card.classList.add('bg-surface-container-low', 'border', 'border-outline-variant/40', 'hover:bg-surface-container', 'hover:border-outline-variant');
+        if (radioOuter) {
+          radioOuter.classList.remove('border-primary');
+          radioOuter.classList.add('border-outline-variant/60');
+        }
+        if (radioDot) {
+          radioDot.classList.remove('block');
+          radioDot.classList.add('hidden');
+        }
+      }
+    });
+
+    updateLedger(value);
+  }
+
+  function getValue(selector, fallback) {
+    const el = document.querySelector(selector);
+    if (!el) return fallback;
+    if (el.tagName === 'SELECT') return el.value || fallback;
+    return (el.value || '').trim() || fallback;
+  }
+
+  function updateLedger(purpose) {
+    const title = getValue('#material-title', 'Engineering Mathematics Notes');
+    const category = document.querySelector('input[name="material_category"]:checked')?.value || 'Study Notes';
+    const condition = document.querySelector('input[name="material_condition"]:checked')?.value || 'Partially Used';
+    const quantity = getValue('#material-quantity', '5');
+    const subject = getValue('#material-subject', 'Mathematics');
+    const city = getValue('#material-city', 'Madurai');
+    const area = getValue('#material-area', 'Anna Nagar / Univ Gate');
+
+    // Find the actual Offer Ledger card by its visible heading text.
+    const ledgerLabel = Array.from(document.querySelectorAll('span')).find(
+      el => el.textContent.trim() === 'Offer Ledger'
+    );
+    if (!ledgerLabel) return;
+
+    const ledger = ledgerLabel.closest('.bg-surface-container');
+    if (!ledger) return;
+
+    // Purpose badge in the ledger header.
+    const headerBadge = ledger.querySelector('.flex.items-center.justify-between > span.inline-flex');
+    if (headerBadge) {
+      headerBadge.textContent = purpose;
+      headerBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-[10px] font-bold tracking-widest uppercase';
+      if (purpose === 'Donate') {
+        headerBadge.classList.add('bg-surface-container-highest', 'text-on-surface');
+      } else if (purpose === 'Recycle') {
+        headerBadge.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+      } else {
+        headerBadge.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed');
+      }
+    }
+
+    // Material title.
+    const ledgerTitle = ledger.querySelector('h3');
+    if (ledgerTitle) ledgerTitle.textContent = title;
+
+    // Category, Discipline, Quantity and Condition.
+    const infoBoxes = ledger.querySelectorAll('.grid.grid-cols-2 > div');
+    infoBoxes.forEach(box => {
+      const labels = box.querySelectorAll('span');
+      if (!labels.length) return;
+
+      const label = labels[0].textContent.trim();
+      const valueEl = labels[1];
+      if (!valueEl) return;
+
+      if (label === 'Category') valueEl.textContent = category;
+      else if (label === 'Discipline') valueEl.textContent = subject;
+      else if (label === 'Quantity') valueEl.textContent = `${quantity} Units`;
+      else if (label === 'Condition') valueEl.textContent = condition;
+    });
+
+    // Location: preserve the location icon and update only its text node.
+    const locationValue = ledger.querySelector('span.font-body-sm.flex');
+    if (locationValue) {
+      const textNode = Array.from(locationValue.childNodes).find(
+        node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== ''
+      );
+      if (textNode) textNode.textContent = ` ${city}, ${area}`;
+    }
+  }
+
+  purposeInputs.forEach(input => {
+    input.addEventListener('change', updatePurposeUI);
+    input.addEventListener('input', updatePurposeUI);
+  });
+  ['#material-title', '#material-quantity', '#material-city', '#material-area', '#material-subject'].forEach(selector => {
+    document.querySelector(selector)?.addEventListener('input', () => {
+      updateLedger(document.querySelector('input[name="material_purpose"]:checked')?.value || 'Reuse');
+    });
+  });
+  document.querySelectorAll('input[name="material_category"], input[name="material_condition"]').forEach(el => {
+    el.addEventListener('change', () => updateLedger(document.querySelector('input[name="material_purpose"]:checked')?.value || 'Reuse'));
+  });
+
+  let editingMaterial = null;
+  try {
+    editingMaterial = JSON.parse(localStorage.getItem('bookcycleEditMaterial') || 'null');
+    if (editingMaterial && editingMaterial.title) {
+      if (editingMaterial.purpose) {
+        const r = document.querySelector(`input[name="material_purpose"][value="${editingMaterial.purpose}"]`);
+        if (r) r.checked = true;
+      }
+      if (editingMaterial.category) {
+        const r = document.querySelector(`input[name="material_category"][value="${editingMaterial.category}"]`);
+        if (r) r.checked = true;
+      }
+      if (editingMaterial.condition) {
+        const r = document.querySelector(`input[name="material_condition"][value="${editingMaterial.condition}"]`);
+        if (r) r.checked = true;
+      }
+      const setVal = (id, val) => { if (val !== undefined) { const el = document.getElementById(id); if (el) el.value = val; } };
+      setVal('material-title', editingMaterial.title);
+      setVal('material-description', editingMaterial.description);
+      setVal('material-subject', editingMaterial.subject);
+      setVal('material-quantity', editingMaterial.quantity);
+      setVal('material-city', editingMaterial.city);
+      setVal('material-area', editingMaterial.area);
+      setVal('material-instructions', editingMaterial.instructions);
+
+      const pBtnSpan = document.querySelector('#publish-btn span:first-child');
+      if (pBtnSpan) pBtnSpan.textContent = 'Save Changes';
+    } else {
+      editingMaterial = null;
+    }
+  } catch (e) {
+    editingMaterial = null;
+  }
+
+  if (!editingMaterial) {
+    let currentUser = null;
+    try {
+      const rawUser = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+      if (rawUser) currentUser = JSON.parse(rawUser);
+    } catch (e) {}
+    if (currentUser) {
+      if (currentUser.city) {
+        const cityEl = document.getElementById('material-city');
+        if (cityEl) cityEl.value = currentUser.city;
+      }
+      if (currentUser.area) {
+        const areaEl = document.getElementById('material-area');
+        if (areaEl) areaEl.value = currentUser.area;
+      }
+    }
+  }
+
+  updatePurposeUI();
+
+  Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Cancel and Discard')?.addEventListener('click', () => {
+    localStorage.removeItem('bookcycleEditMaterial');
+    window.location.href = '/stitch/my-listings.html';
+  });
+
+  const publishBtn = document.getElementById('publish-btn');
+  if (publishBtn) {
+    publishBtn.addEventListener('click', () => {
+      if (!checkAuth()) {
+        return;
+      }
+
+      // Validate radio selections
+      const purpose = document.querySelector('input[name="material_purpose"]:checked')?.value;
+      if (!purpose) {
+        alert('Please select a material purpose (Donate, Reuse, or Recycle).');
+        return;
+      }
+
+      const category = document.querySelector('input[name="material_category"]:checked')?.value;
+      if (!category) {
+        alert('Please select a material type / category.');
+        return;
+      }
+
+      const condition = document.querySelector('input[name="material_condition"]:checked')?.value;
+      if (!condition) {
+        alert('Please select the physical condition of the material.');
+        return;
+      }
+
+      // Validate text and numeric inputs
+      const titleInput = document.getElementById('material-title');
+      const title = titleInput ? titleInput.value.trim() : '';
+      if (!title) {
+        alert('Please enter a material title.');
+        if (titleInput) titleInput.focus();
+        return;
+      }
+
+      const descInput = document.getElementById('material-description');
+      const description = descInput ? descInput.value.trim() : '';
+      if (!description) {
+        alert('Please enter a description for the material.');
+        if (descInput) descInput.focus();
+        return;
+      }
+
+      const qtyInput = document.getElementById('material-quantity');
+      const qtyVal = qtyInput ? qtyInput.value.trim() : '';
+      const qtyNum = parseInt(qtyVal, 10);
+      if (!qtyVal || isNaN(qtyNum) || qtyNum < 1 || qtyNum > 100) {
+        alert('Please enter a valid item quantity between 1 and 100.');
+        if (qtyInput) qtyInput.focus();
+        return;
+      }
+
+      const subjectInput = document.getElementById('material-subject');
+      const subject = subjectInput ? subjectInput.value.trim() : '';
+      if (!subject) {
+        alert('Please enter a subject.');
+        if (subjectInput) subjectInput.focus();
+        return;
+      }
+
+      const cityInput = document.getElementById('material-city');
+      const city = cityInput ? cityInput.value.trim() : '';
+      if (!city) {
+        alert('Please enter the city for material handover.');
+        if (cityInput) cityInput.focus();
+        return;
+      }
+
+      const areaInput = document.getElementById('material-area');
+      const area = areaInput ? areaInput.value.trim() : '';
+      if (!area) {
+        alert('Please enter the campus area or locality.');
+        if (areaInput) areaInput.focus();
+        return;
+      }
+
+      const instructionsInput = document.getElementById('material-instructions');
+      const instructions = instructionsInput ? instructionsInput.value.trim() : '';
+
+      // BookCycle does not use material photos anywhere
+      const image = '';
+
+      // Owner information from localStorage
+      let owner = null;
+      try {
+        const rawUserData = localStorage.getItem('bookcycleCurrentUser') || localStorage.getItem('bookcycleUserData');
+        if (rawUserData) {
+          const user = JSON.parse(rawUserData);
+          if (user && typeof user === 'object' && user.fullName) {
+            owner = {
+              name: user.fullName || '',
+              email: user.email || '',
+              role: user.role || '',
+              city: user.city || '',
+              area: user.area || ''
+            };
+          }
+        }
+      } catch (e) {
+        owner = null;
+      }
+
+      const now = new Date();
+      const date = now.toISOString().slice(0, 10);
+      const dateLabel = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const createdAt = now.toISOString();
+      const materialId = 'MAT-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+
+      const material = {
+        id: materialId,
+        title: title,
+        purpose: purpose,
+        category: category,
+        condition: condition,
+        quantity: String(qtyNum),
+        subject: subject,
+        city: city,
+        area: area,
+        description: description,
+        instructions: instructions,
+        image: '',
+        status: 'Available',
+        requests: 0,
+        owner: owner,
+        date: date,
+        dateLabel: dateLabel,
+        createdAt: createdAt
+      };
+
+      if (editingMaterial) {
+        try {
+          const publishedMaterials = JSON.parse(
+            localStorage.getItem('bookcyclePublishedMaterials') || '[]'
+          );
+          const list = Array.isArray(publishedMaterials) ? publishedMaterials : [];
+          const idx = list.findIndex(m => m && (
+            (editingMaterial.id && m.id && String(m.id) === String(editingMaterial.id)) ||
+            (m.createdAt && editingMaterial.createdAt && m.createdAt === editingMaterial.createdAt)
+          ));
+          if (idx === -1) {
+            alert('Listing not found for editing.');
+            return;
+          }
+
+          const existingItem = list[idx];
+          const updatedItem = {
+            ...existingItem,
+            id: existingItem.id || editingMaterial.id || materialId,
+            title: title,
+            purpose: purpose,
+            category: category,
+            condition: condition,
+            quantity: String(qtyNum),
+            subject: subject,
+            city: city,
+            area: area,
+            description: description,
+            instructions: instructions,
+            image: '',
+            createdAt: existingItem.createdAt,
+            status: existingItem.status,
+            requests: existingItem.requests,
+            owner: existingItem.owner,
+            date: existingItem.date,
+            dateLabel: existingItem.dateLabel
+          };
+
+          list[idx] = updatedItem;
+
+          localStorage.setItem('bookcyclePublishedMaterials', JSON.stringify(list.slice(0, 20)));
+          localStorage.setItem('bookcyclePublishedMaterial', JSON.stringify(updatedItem));
+          localStorage.removeItem('bookcycleEditMaterial');
+        } catch (err) {
+          console.error('Storage error:', err);
+        }
+      } else {
+        try {
+          localStorage.setItem('bookcyclePublishedMaterial', JSON.stringify(material));
+
+          const publishedMaterials = JSON.parse(
+            localStorage.getItem('bookcyclePublishedMaterials') || '[]'
+          );
+          const list = Array.isArray(publishedMaterials) ? publishedMaterials : [];
+          list.unshift(material);
+          localStorage.setItem(
+            'bookcyclePublishedMaterials',
+            JSON.stringify(list.slice(0, 20))
+          );
+        } catch (err) {
+          console.error('Storage error:', err);
+        }
+        // Sync new listing to backend MySQL
+        try {
+          const authToken = localStorage.getItem('bookcycleAuthToken');
+          const headers = { "Content-Type": "application/json" };
+          if (authToken) {
+            headers["Authorization"] = `Bearer ${authToken}`;
+          }
+          fetch("/api/materials", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({
+              title: title,
+              purpose: purpose,
+              category: category,
+              condition: condition,
+              quantity: String(qtyNum),
+              subject: subject,
+              city: city,
+              area: area,
+              description: description,
+              instructions: instructions,
+              ownerEmail: owner ? owner.email : ""
+            })
+          }).then(function (r) { return r.json(); }).then(function (data) {
+            if (data && data.material && data.material.id) {
+              material.dbId = data.material.id;
+            }
+          }).catch(function (e) {
+            console.warn("Material backend sync:", e);
+          });
+        } catch (syncErr) {
+          console.warn("Material backend sync error:", syncErr);
+        }
+      }
+
+      publishBtn.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span><span>Archiving Material...</span>`;
+      publishBtn.classList.add('opacity-80', 'cursor-wait');
+      publishBtn.disabled = true;
+
+      setTimeout(() => {
+        publishBtn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Cataloged Successfully</span>`;
+        publishBtn.classList.remove('bg-primary', 'hover:bg-primary-container', 'opacity-80', 'cursor-wait');
+        publishBtn.classList.add('bg-primary-container', 'text-on-primary');
+        setTimeout(() => { window.location.href = '/stitch/my-listings.html?v=' + Date.now(); }, 500);
+      }, 600);
+    });
+  }
+
+  document.querySelectorAll('[data-path]').forEach(link => {
+    const path = link.getAttribute('data-path');
+    const routes = {
+      home: '/stitch/home.html',
+      'find-material': '/stitch/find-material.html',
+      'offer-material': '/stitch/offer-material.html',
+      'my-listings': '/stitch/my-listings.html',
+      'my-requests': '/stitch/my-requests.html',
+      'material-details': '/stitch/material-details.html',
+      'request-material': '/stitch/request-material.html',
+      notifications: '/stitch/notifications.html',
+      profile: '/stitch/profile.html'
+    };
+    if (routes[path]) link.setAttribute('href', routes[path]);
+  });
+});
+</script>
+</body></html>

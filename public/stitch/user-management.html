@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#fcf9f2",
+          "error": "#ba1a1a",
+          "on-secondary-fixed-variant": "#693b1b",
+          "on-tertiary-container": "#789787",
+          "on-primary": "#ffffff",
+          "primary": "#161411",
+          "on-secondary-fixed": "#311300",
+          "outline": "#7d766f",
+          "surface": "#fcf9f2",
+          "tertiary-container": "#112e22",
+          "surface-container": "#f1eee7",
+          "surface-container-high": "#ebe8e1",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#4a4643",
+          "on-surface": "#1c1c18",
+          "inverse-on-surface": "#f3f0e9",
+          "on-error-container": "#93000a",
+          "primary-container": "#2b2825",
+          "surface-container-lowest": "#ffffff",
+          "on-tertiary-fixed-variant": "#304d3f",
+          "surface-container-highest": "#e5e2db",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#31312c",
+          "surface-tint": "#625e5a",
+          "tertiary-fixed-dim": "#aecebc",
+          "secondary": "#855230",
+          "on-tertiary-fixed": "#032015",
+          "on-primary-fixed": "#1e1b18",
+          "on-secondary-container": "#794827",
+          "surface-variant": "#e5e2db",
+          "background": "#fcf9f2",
+          "on-background": "#1c1c18",
+          "on-primary-container": "#948f8a",
+          "tertiary": "#00190f",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed-dim": "#fbb88e",
+          "primary-fixed-dim": "#ccc5c1",
+          "primary-fixed": "#e8e1dc",
+          "outline-variant": "#cec5bd",
+          "tertiary-fixed": "#c9ead8",
+          "inverse-primary": "#ccc5c1",
+          "surface-container-low": "#f6f3ec",
+          "secondary-container": "#febb90",
+          "surface-dim": "#dcdad3",
+          "secondary-fixed": "#ffdbc7",
+          "on-surface-variant": "#4c463f",
+          "on-error": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "Public Sans"
+          ],
+          "headline-sm": [
+            "Newsreader"
+          ],
+          "display-lg-mobile": [
+            "Newsreader"
+          ],
+          "label-sm": [
+            "Public Sans"
+          ],
+          "headline-md": [
+            "Newsreader"
+          ],
+          "headline-lg": [
+            "Newsreader"
+          ],
+          "display-lg": [
+            "Newsreader"
+          ],
+          "body-md": [
+            "Public Sans"
+          ],
+          "body-sm": [
+            "Public Sans"
+          ],
+          "label-lg": [
+            "Public Sans"
+          ],
+          "label-md": [
+            "Public Sans"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script><script>
+  (function checkAdminAuth() {
+    if (localStorage.getItem('bookcycleAdminLoggedIn') !== 'true') {
+      window.location.replace('/stitch/admin-login.html');
+    }
+  })();
+</script>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,40,37,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><a href="/stitch/admin-dashboard.html" class="flex items-center"><img alt="BookCycle" class="h-8 w-auto object-contain" src="/stitch/bookcycle_logo_original.png"/></a></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary rounded"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="dashboard" href="/stitch/admin-dashboard.html">Dashboard</a><a aria-current="page" class="font-label-md px-space-sm py-space-xs transition-colors bg-primary text-on-primary rounded" data-path="users" href="/stitch/user-management.html">Users</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="materials" href="/stitch/material-management.html">Materials</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="recycler-verification" href="/stitch/recycler-verification.html">Recyclers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="requests" href="/stitch/request-management.html">Requests</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="reports" href="/stitch/reports-complaints.html">Reports</a></nav></div><div class="flex items-center"><a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface px-space-xs py-space-xs transition-colors" data-path="admin-login" href="/stitch/admin-login.html">Logout</a></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1280px] w-full mx-auto px-margin-mobile lg:px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- Page Masthead -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg pb-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">User Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            View and manage registered BookCycle users.
+          </p>
+</div>
+<div class="hidden">
+<span id="metricActiveCustodians">0</span>
+<span id="metricAcademicVerified">0%</span>
+</div>
+</section>
+<!-- Search & Filters Control Bar -->
+<section class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<!-- Top Search Row -->
+<div class="flex flex-col lg:flex-row gap-space-md items-stretch lg:items-center justify-between">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input id="userSearchInput" class="w-full bg-surface-bright text-primary placeholder-outline font-body-md text-body-md pl-11 pr-4 py-2.5 rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search users by name, email, or mobile number..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm self-end lg:self-auto">
+<button id="exportUserLedgerBtn" class="flex items-center gap-space-xs px-space-md py-2.5 bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md rounded-lg transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Users</span>
+</button>
+</div>
+</div>
+<!-- Filter Clusters -->
+<div class="flex flex-wrap items-center gap-space-lg pt-space-xs">
+<!-- User Type Filter -->
+<div class="flex flex-wrap items-center gap-space-xs" id="userTypeFilterGroup">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mr-1">User Type:</span>
+<button class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm transition-all shadow-sm" data-type="all">All</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors" data-type="student">Student</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors" data-type="faculty">Faculty / Teacher</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors" data-type="xerox">Xerox / Printing Shop</button>
+</div>
+<div class="hidden xl:block w-px h-6 bg-surface-container-highest"></div>
+<!-- Status Filter -->
+<div class="flex items-center gap-space-xs" id="statusFilterGroup">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mr-1">Status:</span>
+<button class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm" data-status="all">All</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors" data-status="active">Active</button>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors" data-status="blocked">Blocked</button>
+</div>
+<div class="hidden xl:block w-px h-6 bg-surface-container-highest"></div>
+<!-- City Filter Dropdown -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mr-1">City:</span>
+<div class="relative inline-block">
+<select id="cityFilterSelect" class="appearance-none bg-surface-bright text-on-surface font-label-md text-label-md pl-3 pr-8 py-1 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option value="All" selected>All Regions</option>
+<option value="Madurai">Madurai</option>
+<option value="Trichy">Trichy</option>
+<option value="Coimbatore">Coimbatore</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Layout: Editorial Table and Visual Ledger Summary -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- Primary Responsive Data Table -->
+<div class="xl:col-span-12 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl shadow-md overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md min-w-[980px]">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-lg">User</th>
+<th class="py-space-md px-space-md">Type</th>
+<th class="py-space-md px-space-md">Contact</th>
+<th class="py-space-md px-space-md">City</th>
+<th class="py-space-md px-space-md text-right">Listings</th>
+<th class="py-space-md px-space-md text-right">Requests</th>
+<th class="py-space-md px-space-md text-center">Status</th>
+<th class="py-space-md px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="usersTableBody" class="divide-y-0">
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Bar -->
+<div class="bg-surface-container px-space-lg py-space-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="tablePaginationInfo">
+Showing <strong class="font-semibold text-primary">0</strong> of <strong class="font-semibold text-primary">0</strong> registered users
+</span>
+<div class="flex items-center gap-1" id="paginationControls">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SLIDE-OVER DRAWER: User Details Panel -->
+<aside class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-bright shadow-2xl transition-transform duration-300 transform translate-x-full flex flex-col" id="userDrawer">
+<!-- Drawer Header -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">badge</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">User Details</h2>
+</div>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors" onclick="document.getElementById('userDrawer').classList.add('translate-x-full')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Content Body -->
+<div class="p-space-lg flex-1 overflow-y-auto space-y-space-lg">
+<!-- Primary Profile Identity Card -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex items-start gap-space-md">
+<div class="w-16 h-16 rounded-xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-headline-md text-headline-md shadow-sm" id="drawerAvatar">
+          AK
+        </div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold" id="drawerName">Arun Kumar</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed" id="drawerStatusBadge">
+              Active
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="drawerId">User ID: BC-MDU-8902</p>
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface uppercase tracking-wider" id="drawerRole">
+            Student
+          </span>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="space-y-space-sm">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Account Information</p>
+<div class="bg-surface-container-low rounded-xl p-space-md space-y-space-md shadow-sm">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Registered Email</span>
+<span class="font-medium text-primary" id="drawerEmail">arun.k@tce.edu</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Mobile Contact</span>
+<span class="font-medium text-primary" id="drawerMobile">+91 98765 43210</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Affiliated College</span>
+<span class="font-medium text-primary text-right" id="drawerCollege">Thiagarajar College of Engineering</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">City &amp; Local Area</span>
+<span class="font-medium text-primary" id="drawerLocation">Madurai (Anna Nagar)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<span class="text-on-surface-variant">Registration Date</span>
+<span class="font-medium text-primary" id="drawerRegDate">Oct 12, 2024</span>
+</div>
+</div>
+</div>
+<!-- Activity Counter Cards -->
+<div class="space-y-space-sm">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">User Activity</p>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container p-space-md rounded-lg shadow-sm">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Materials</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary mt-1" id="drawerListingsCount">0</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Shared Listings</p>
+</div>
+<div class="bg-surface-container p-space-md rounded-lg shadow-sm">
+<div class="flex items-center gap-1.5 text-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Transfers</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary mt-1" id="drawerRequestsCount">0</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total User Requests</p>
+</div>
+</div>
+</div>
+<!-- Recent Circulation Activity -->
+<div class="space-y-space-sm">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Recent Contributions</p>
+<div class="space-y-2" id="drawerContributionsList">
+<p class="text-on-surface-variant text-body-sm py-2">No contributions recorded.</p>
+</div>
+</div>
+</div>
+<!-- Drawer Action Footer -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between gap-space-sm">
+<button id="drawerSuspendBtn" class="w-full py-2.5 bg-error-container text-on-error-container hover:bg-error/20 font-label-md text-label-md font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">block</span>
+<span id="drawerSuspendBtnText">Block User</span>
+</button>
+<button class="px-space-md py-2.5 bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md rounded-lg transition-colors" onclick="document.getElementById('userDrawer').classList.add('translate-x-full')">
+        Close
+      </button>
+</div>
+</aside>
+<!-- CONFIRMATION MODAL: Block User -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm hidden p-4" id="blockModal">
+<div class="w-full max-w-md bg-surface-bright rounded-xl shadow-2xl p-space-xl space-y-space-md">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-error mb-2">
+<span class="material-symbols-outlined text-[24px]">block</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-md text-headline-md text-primary">Block this user?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          The user will not be able to use BookCycle until the account is unblocked. Any pending book requests from this user will be placed on administrative hold.
+        </p>
+</div>
+<div class="bg-surface-container p-space-sm rounded-lg flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm font-semibold" id="blockModalAvatar">
+          AK
+        </div>
+<div class="text-left font-body-sm text-body-sm min-w-0">
+<p class="font-label-sm text-label-sm font-semibold text-primary" id="blockModalName">Arun Kumar</p>
+<p class="text-on-surface-variant truncate" id="blockModalEmail">arun.k@tce.edu</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-space-md py-2.5 bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md rounded-lg transition-colors" onclick="document.getElementById('blockModal').classList.add('hidden')">
+          Cancel
+        </button>
+<button id="confirmBlockBtn" class="px-space-lg py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-sm transition-colors">
+          Block User
+        </button>
+</div>
+</div>
+</div>
+<!-- CONFIRMATION MODAL: Unblock User -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm hidden p-4" id="unblockModal">
+<div class="w-full max-w-md bg-surface-bright rounded-xl shadow-2xl p-space-xl space-y-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[24px]">lock_open</span>
+</div>
+<div class="space-y-space-xs">
+<h3 class="font-headline-md text-headline-md text-primary">Unblock this user?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Access will be restored immediately. The user will regain permission to browse local study notes, make listings, and claim academic textbooks.
+        </p>
+</div>
+<div class="bg-surface-container p-space-sm rounded-lg flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-semibold" id="unblockModalAvatar">
+          DM
+        </div>
+<div class="text-left font-body-sm text-body-sm min-w-0">
+<p class="font-label-sm text-label-sm font-semibold text-primary" id="unblockModalName">Dinesh M.</p>
+<p class="text-on-surface-variant truncate" id="unblockModalEmail">dinesh.m@gmail.com</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-space-md py-2.5 bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md rounded-lg transition-colors" onclick="document.getElementById('unblockModal').classList.add('hidden')">
+          Cancel
+        </button>
+<button id="confirmUnblockBtn" class="px-space-lg py-2.5 bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-label-md text-label-md rounded-lg shadow-sm transition-colors">
+          Unblock User
+        </button>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  const USERS_STORAGE_KEY = 'bookcycleUsers';
+  const MATERIALS_STORAGE_KEY = 'bookcyclePublishedMaterials';
+  const REQUESTS_STORAGE_KEY = 'bookcycleRequests';
+
+  let currentSearchQuery = '';
+  let currentTypeFilter = 'all';
+  let currentStatusFilter = 'all';
+  let currentCityFilter = 'All';
+  let currentPage = 1;
+  const PAGE_SIZE = 10;
+
+  let activeModalUser = null;
+  let activeDrawerUser = null;
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getStoredUsers() {
+    let users = [];
+    const raw = localStorage.getItem(USERS_STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          users = parsed;
+        } else if (parsed && typeof parsed === 'object') {
+          users = [parsed];
+        }
+      } catch (e) {
+        console.error('Error parsing bookcycleUsers:', e);
+        users = [];
+      }
+    }
+    // Also safely check fallback single user only if bookcycleUsers was completely absent
+    if (users.length === 0 && raw === null) {
+      try {
+        const rawOld = localStorage.getItem('bookcycleUserData') || localStorage.getItem('bookcycleCurrentUser');
+        if (rawOld) {
+          const oldUser = JSON.parse(rawOld);
+          if (oldUser && typeof oldUser === 'object' && oldUser.email) {
+            users = [oldUser];
+          }
+        }
+      } catch (e) {}
+    }
+    return users.filter(u => u && typeof u === 'object');
+  }
+
+  function saveStoredUsers(users) {
+    try {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    } catch (e) {
+      console.error('Error saving bookcycleUsers:', e);
+    }
+  }
+
+  function getStoredMaterials() {
+    try {
+      const raw = localStorage.getItem(MATERIALS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function getStoredRequests() {
+    try {
+      const raw = localStorage.getItem(REQUESTS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function getInitials(name) {
+    if (!name || name === '—') return '—';
+    const clean = name.replace(/^Prof\.?\s+|^Dr\.?\s+/i, '').trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '—';
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function formatRegistrationDate(val) {
+    if (!val) return '—';
+    try {
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (e) {
+      return String(val) || '—';
+    }
+  }
+
+  function getUserListings(user, allMaterials) {
+    const email = (user.email || '').trim().toLowerCase();
+    const id = user.id || user.userId || '';
+    if (!email && !id) return [];
+    return allMaterials.filter(m => {
+      if (!m) return false;
+      if (m.owner && m.owner.email && m.owner.email.trim().toLowerCase() === email) return true;
+      if (m.donorEmail && m.donorEmail.trim().toLowerCase() === email) return true;
+      if (id && ((m.donorId && m.donorId === id) || (m.owner && m.owner.id === id))) return true;
+      return false;
+    });
+  }
+
+  function getUserRequests(user, allRequests) {
+    const email = (user.email || '').trim().toLowerCase();
+    const id = user.id || user.userId || '';
+    if (!email && !id) return [];
+    return allRequests.filter(r => {
+      if (!r) return false;
+      if (r.requester && r.requester.email && r.requester.email.trim().toLowerCase() === email) return true;
+      if (r.userEmail && r.userEmail.trim().toLowerCase() === email) return true;
+      if (id && ((r.requester && r.requester.id === id) || (r.userId && r.userId === id))) return true;
+      return false;
+    });
+  }
+
+  function isUserBlocked(user) {
+    const st = (user.status || user.accountStatus || '').toLowerCase();
+    return st === 'blocked' || st === 'suspended';
+  }
+
+  function filterUsers(allUsers) {
+    const q = currentSearchQuery.trim().toLowerCase();
+    const tf = currentTypeFilter.toLowerCase();
+    const sf = currentStatusFilter.toLowerCase();
+    const cf = currentCityFilter.trim().toLowerCase();
+
+    return allUsers.filter(u => {
+      if (!u) return false;
+
+      // Search match
+      if (q) {
+        const name = (u.fullName || u.name || '').toLowerCase();
+        const email = (u.email || '').toLowerCase();
+        const city = (u.city || '').toLowerCase();
+        const area = (u.area || '').toLowerCase();
+        const role = (u.role || '').toLowerCase();
+        const phone = (u.phone || u.mobile || '').toLowerCase();
+        const id = (u.id || u.userId || '').toLowerCase();
+        const matches = name.includes(q) || email.includes(q) || city.includes(q) || area.includes(q) || role.includes(q) || phone.includes(q) || id.includes(q);
+        if (!matches) return false;
+      }
+
+      // Type filter match
+      if (tf !== 'all') {
+        const role = (u.role || '').toLowerCase();
+        if (tf === 'student' && !role.includes('student')) return false;
+        if (tf === 'faculty' && !(role.includes('faculty') || role.includes('teacher'))) return false;
+        if (tf === 'xerox' && !(role.includes('xerox') || role.includes('print') || role.includes('shop'))) return false;
+      }
+
+      // Status filter match
+      if (sf !== 'all') {
+        const blocked = isUserBlocked(u);
+        if (sf === 'active' && blocked) return false;
+        if (sf === 'blocked' && !blocked) return false;
+      }
+
+      // City filter match
+      if (cf !== 'all' && cf !== 'all regions') {
+        const userCity = (u.city || '').trim().toLowerCase();
+        if (userCity !== cf) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function updateMetrics(allUsers) {
+    const elActive = document.getElementById('metricActiveCustodians');
+    if (elActive) {
+      elActive.textContent = allUsers.length.toLocaleString();
+    }
+
+    const elVerified = document.getElementById('metricAcademicVerified');
+    if (elVerified) {
+      if (allUsers.length === 0) {
+        elVerified.textContent = '0%';
+      } else {
+        const count = allUsers.filter(u => {
+          if (!u) return false;
+          if (u.verified === true) return true;
+          const email = (u.email || '').toLowerCase();
+          if (email.endsWith('.edu') || email.includes('.edu.')) return true;
+          const role = (u.role || '').toLowerCase();
+          return role.includes('student') || role.includes('faculty') || role.includes('institution');
+        }).length;
+        const pct = Math.round((count / allUsers.length) * 100);
+        elVerified.textContent = `${pct}%`;
+      }
+    }
+  }
+
+  function syncCityOptions(allUsers) {
+    const sel = document.getElementById('cityFilterSelect');
+    if (!sel) return;
+    const knownValues = new Set();
+    Array.from(sel.options).forEach(opt => knownValues.add(opt.value.toLowerCase()));
+
+    allUsers.forEach(u => {
+      if (u && u.city && typeof u.city === 'string' && u.city.trim()) {
+        const cityTrimmed = u.city.trim();
+        if (!knownValues.has(cityTrimmed.toLowerCase())) {
+          knownValues.add(cityTrimmed.toLowerCase());
+          const newOpt = document.createElement('option');
+          newOpt.value = cityTrimmed;
+          newOpt.textContent = cityTrimmed;
+          sel.appendChild(newOpt);
+        }
+      }
+    });
+  }
+
+  function renderStatusCell(user) {
+    const statusVal = user.status || user.accountStatus;
+    if (!statusVal) {
+      return '<span class="text-on-surface-variant font-body-sm">—</span>';
+    }
+    const clean = String(statusVal).trim();
+    const lower = clean.toLowerCase();
+    if (lower === 'blocked' || lower === 'suspended') {
+      return `
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container shadow-sm font-semibold">
+          <span class="material-symbols-outlined text-[13px]">block</span>
+          Blocked
+        </span>
+      `;
+    }
+    if (lower === 'active') {
+      return `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+          <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          Active
+        </span>
+      `;
+    }
+    return `
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">
+        ${escapeHtml(clean)}
+      </span>
+    `;
+  }
+
+  function renderDrawerStatusBadge(user) {
+    const statusVal = user.status || user.accountStatus;
+    if (!statusVal) {
+      return '<span class="text-on-surface-variant font-body-sm">—</span>';
+    }
+    const clean = String(statusVal).trim();
+    const lower = clean.toLowerCase();
+    if (lower === 'blocked' || lower === 'suspended') {
+      return `
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-semibold">
+          Blocked
+        </span>
+      `;
+    }
+    if (lower === 'active') {
+      return `
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed">
+          Active
+        </span>
+      `;
+    }
+    return `
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface uppercase tracking-wider">
+        ${escapeHtml(clean)}
+      </span>
+    `;
+  }
+
+  const AVATAR_PALETTES = [
+    'bg-secondary-fixed text-on-secondary-fixed',
+    'bg-primary text-on-primary',
+    'bg-surface-container-highest text-primary',
+    'bg-secondary text-on-secondary'
+  ];
+
+  function renderTable(filteredUsers, allMaterials, allRequests) {
+    const tbody = document.getElementById('usersTableBody');
+    if (!tbody) return;
+
+    if (filteredUsers.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" class="py-12 px-space-md text-center bg-surface-bright">
+            <div class="flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-space-sm">
+                <span class="material-symbols-outlined text-[24px]">group_off</span>
+              </div>
+              <p class="font-headline-sm text-headline-sm text-on-surface text-base">No registered users</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-xs">
+                No user records found matching the current search or filter.
+              </p>
+            </div>
+          </td>
+        </tr>
+      `;
+      renderPagination(0, 0, 0);
+      return;
+    }
+
+    const totalPages = Math.ceil(filteredUsers.length / PAGE_SIZE) || 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIndex = (currentPage - 1) * PAGE_SIZE;
+    const endIndex = Math.min(startIndex + PAGE_SIZE, filteredUsers.length);
+    const pageUsers = filteredUsers.slice(startIndex, endIndex);
+
+    renderPagination(filteredUsers.length, startIndex, endIndex);
+
+    let html = '';
+    pageUsers.forEach((user, idx) => {
+      const globalIdx = startIndex + idx;
+      const isBlocked = isUserBlocked(user);
+      const name = user.fullName || user.name || '—';
+      const email = user.email || '—';
+      const role = user.role || '—';
+      const city = user.city || '—';
+      const area = user.area || '';
+      const idStr = user.id ? (user.id.startsWith('ID:') ? user.id : 'ID: ' + user.id) : (user.userId ? 'ID: ' + user.userId : '—');
+      const initials = getInitials(name);
+      const avatarClass = isBlocked
+        ? 'bg-surface-dim text-on-surface-variant'
+        : AVATAR_PALETTES[globalIdx % AVATAR_PALETTES.length];
+
+      const listingsCount = user.listings !== undefined
+        ? Number(user.listings)
+        : getUserListings(user, allMaterials).length;
+
+      const requestsCount = user.requests !== undefined
+        ? Number(user.requests)
+        : getUserRequests(user, allRequests).length;
+
+      const rowBg = isBlocked
+        ? 'bg-error-container/10 hover:bg-error-container/20 transition-colors'
+        : (idx % 2 === 0
+          ? 'bg-surface-bright hover:bg-surface-container-low transition-colors group'
+          : 'bg-surface-container-low/60 hover:bg-surface-container-low transition-colors group');
+
+      const nameHtml = isBlocked
+        ? `<p class="font-label-lg text-label-lg text-primary font-semibold truncate line-through opacity-75">${escapeHtml(name)}</p>
+           <p class="font-body-sm text-body-sm text-error truncate">Suspension Enforced</p>`
+        : `<p class="font-label-lg text-label-lg text-primary font-semibold truncate">${escapeHtml(name)}</p>
+           <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${escapeHtml(idStr)}</p>`;
+
+      const roleBadge = role !== '—'
+        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">${escapeHtml(role)}</span>`
+        : `<span class="text-on-surface-variant font-body-sm">—</span>`;
+
+      const contactHtml = email !== '—' || user.phone || user.mobile
+        ? `<div class="flex flex-col">
+             <span class="text-primary font-body-sm text-body-sm font-medium truncate">${escapeHtml(email)}</span>
+             ${user.phone || user.mobile ? `<span class="text-on-surface-variant font-body-sm text-body-sm">${escapeHtml(user.phone || user.mobile)}</span>` : ''}
+           </div>`
+        : `<span class="text-on-surface-variant font-body-sm">—</span>`;
+
+      const cityHtml = city !== '—' || area
+        ? `<span class="font-medium text-primary">${escapeHtml(city)}</span>
+           ${area ? `<span class="block text-on-surface-variant text-[11px]">${escapeHtml(area)}</span>` : ''}`
+        : `<span class="text-on-surface-variant font-body-sm">—</span>`;
+
+      const actionBtn = isBlocked
+        ? `<button class="unblock-user-btn px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md hover:bg-secondary-container transition-colors shadow-sm cursor-pointer" data-idx="${globalIdx}">Unblock User</button>`
+        : `<button class="block-user-btn px-space-sm py-1 rounded text-error hover:bg-error-container/30 font-label-md text-label-md transition-colors cursor-pointer" data-idx="${globalIdx}">Block User</button>`;
+
+      html += `
+        <tr class="${rowBg}">
+          <td class="py-space-md px-space-lg">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-10 h-10 rounded-full ${avatarClass} font-headline-sm text-headline-sm flex items-center justify-center flex-shrink-0 shadow-sm">
+                ${escapeHtml(initials)}
+              </div>
+              <div class="min-w-0">
+                ${nameHtml}
+              </div>
+            </div>
+          </td>
+          <td class="py-space-md px-space-md">
+            ${roleBadge}
+          </td>
+          <td class="py-space-md px-space-md">
+            ${contactHtml}
+          </td>
+          <td class="py-space-md px-space-md text-on-surface font-body-sm text-body-sm">
+            ${cityHtml}
+          </td>
+          <td class="py-space-md px-space-md text-right">
+            <span class="font-label-md text-label-md text-primary font-semibold">${listingsCount}</span>
+            <span class="text-on-surface-variant font-body-sm text-body-sm ml-1">${listingsCount === 1 ? 'item' : 'items'}</span>
+          </td>
+          <td class="py-space-md px-space-md text-right">
+            <span class="font-label-md text-label-md text-primary font-semibold">${requestsCount}</span>
+            <span class="text-on-surface-variant font-body-sm text-body-sm ml-1">${requestsCount === 1 ? 'order' : 'orders'}</span>
+          </td>
+          <td class="py-space-md px-space-md text-center">
+            ${renderStatusCell(user)}
+          </td>
+          <td class="py-space-md px-space-lg text-right">
+            <div class="inline-flex items-center gap-space-xs">
+              <button class="view-user-btn px-space-sm py-1 rounded text-primary hover:bg-surface-container-high font-label-md text-label-md transition-colors cursor-pointer" data-idx="${globalIdx}">
+                View
+              </button>
+              ${actionBtn}
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    tbody.innerHTML = html;
+
+    // Attach row button events
+    tbody.querySelectorAll('.view-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (filteredUsers[idx]) openDrawer(filteredUsers[idx], allMaterials, allRequests);
+      });
+    });
+
+    tbody.querySelectorAll('.block-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (filteredUsers[idx]) openBlockModal(filteredUsers[idx]);
+      });
+    });
+
+    tbody.querySelectorAll('.unblock-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (filteredUsers[idx]) openUnblockModal(filteredUsers[idx]);
+      });
+    });
+  }
+
+  function renderPagination(totalCount, startIndex, endIndex) {
+    const infoEl = document.getElementById('tablePaginationInfo');
+    const controlsEl = document.getElementById('paginationControls');
+
+    if (infoEl) {
+      if (totalCount === 0) {
+        infoEl.innerHTML = 'Showing <strong class="font-semibold text-primary">0</strong> of <strong class="font-semibold text-primary">0</strong> registered users';
+      } else {
+        const start = startIndex + 1;
+        const end = endIndex;
+        infoEl.innerHTML = `Showing <strong class="font-semibold text-primary">${start} - ${end}</strong> of <strong class="font-semibold text-primary">${totalCount.toLocaleString()}</strong> registered users`;
+      }
+    }
+
+    if (controlsEl) {
+      if (totalCount === 0) {
+        controlsEl.innerHTML = '';
+        return;
+      }
+      const totalPages = Math.ceil(totalCount / PAGE_SIZE) || 1;
+      let html = '';
+
+      // Prev button
+      const prevDisabled = currentPage <= 1 ? 'disabled opacity-40 cursor-not-allowed' : 'hover:bg-surface-bright cursor-pointer';
+      html += `
+        <button id="paginationPrevBtn" class="p-1.5 rounded text-on-surface-variant ${prevDisabled}" ${currentPage <= 1 ? 'disabled' : ''}>
+          <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+        </button>
+      `;
+
+      // Page numbers
+      for (let p = 1; p <= totalPages; p++) {
+        if (totalPages > 5 && p > 3 && p < totalPages) {
+          if (p === 4) {
+            html += `<span class="px-1 text-on-surface-variant font-label-sm text-label-sm">...</span>`;
+          }
+          continue;
+        }
+        if (p === currentPage) {
+          html += `<button class="w-7 h-7 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold shadow-sm">${p}</button>`;
+        } else {
+          html += `<button class="pagination-page-btn w-7 h-7 rounded hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" data-page="${p}">${p}</button>`;
+        }
+      }
+
+      // Next button
+      const nextDisabled = currentPage >= totalPages ? 'disabled opacity-40 cursor-not-allowed' : 'hover:bg-surface-bright cursor-pointer';
+      html += `
+        <button id="paginationNextBtn" class="p-1.5 rounded text-on-surface-variant ${nextDisabled}" ${currentPage >= totalPages ? 'disabled' : ''}>
+          <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+        </button>
+      `;
+
+      controlsEl.innerHTML = html;
+
+      // Event handlers for pagination
+      const prevBtn = document.getElementById('paginationPrevBtn');
+      if (prevBtn && currentPage > 1) {
+        prevBtn.addEventListener('click', () => {
+          currentPage--;
+          render();
+        });
+      }
+      const nextBtn = document.getElementById('paginationNextBtn');
+      if (nextBtn && currentPage < totalPages) {
+        nextBtn.addEventListener('click', () => {
+          currentPage++;
+          render();
+        });
+      }
+      controlsEl.querySelectorAll('.pagination-page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPage = Number(btn.getAttribute('data-page'));
+          render();
+        });
+      });
+    }
+  }
+
+  function openDrawer(user, allMaterials, allRequests) {
+    activeDrawerUser = user;
+    const isBlocked = isUserBlocked(user);
+    const name = user.fullName || user.name || '—';
+    const email = user.email || '—';
+    const role = user.role || '—';
+    const city = user.city || '—';
+    const area = user.area || '';
+    const idStr = user.id ? (user.id.startsWith('ID:') ? user.id : 'Institutional ID: ' + user.id) : (user.userId ? 'Institutional ID: ' + user.userId : 'Institutional ID: —');
+    const initials = getInitials(name);
+
+    const elAvatar = document.getElementById('drawerAvatar');
+    if (elAvatar) elAvatar.textContent = initials;
+
+    const elName = document.getElementById('drawerName');
+    if (elName) elName.textContent = name;
+
+    const elBadge = document.getElementById('drawerStatusBadge');
+    if (elBadge) {
+      elBadge.innerHTML = renderDrawerStatusBadge(user);
+    }
+
+    const elId = document.getElementById('drawerId');
+    if (elId) elId.textContent = idStr;
+
+    const elRole = document.getElementById('drawerRole');
+    if (elRole) elRole.textContent = role;
+
+    const elEmail = document.getElementById('drawerEmail');
+    if (elEmail) elEmail.textContent = email;
+
+    const elMobile = document.getElementById('drawerMobile');
+    if (elMobile) elMobile.textContent = user.phone || user.mobile || '—';
+
+    const elCollege = document.getElementById('drawerCollege');
+    if (elCollege) elCollege.textContent = user.college || user.institution || user.affiliatedCollege || '—';
+
+    const elLocation = document.getElementById('drawerLocation');
+    if (elLocation) {
+      if (city !== '—' && area) elLocation.textContent = `${city} (${area})`;
+      else if (city !== '—') elLocation.textContent = city;
+      else if (area) elLocation.textContent = area;
+      else elLocation.textContent = '—';
+    }
+
+    const elRegDate = document.getElementById('drawerRegDate');
+    if (elRegDate) {
+      elRegDate.textContent = formatRegistrationDate(user.registrationDate || user.registeredAt || user.createdAt || user.date);
+    }
+
+    const userListings = getUserListings(user, allMaterials);
+    const userRequests = getUserRequests(user, allRequests);
+
+    const elListingsCount = document.getElementById('drawerListingsCount');
+    if (elListingsCount) {
+      elListingsCount.textContent = user.listings !== undefined ? String(user.listings) : String(userListings.length);
+    }
+
+    const elRequestsCount = document.getElementById('drawerRequestsCount');
+    if (elRequestsCount) {
+      elRequestsCount.textContent = user.requests !== undefined ? String(user.requests) : String(userRequests.length);
+    }
+
+    const elContribList = document.getElementById('drawerContributionsList');
+    if (elContribList) {
+      if (userListings.length === 0) {
+        elContribList.innerHTML = '<p class="text-on-surface-variant text-body-sm py-2">No contributions recorded.</p>';
+      } else {
+        elContribList.innerHTML = userListings.slice(0, 5).map(item => `
+          <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0">menu_book</span>
+              <div class="min-w-0">
+                <p class="font-label-md text-label-md text-primary truncate">${escapeHtml(item.title || 'Untitled Material')}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${escapeHtml(item.condition || 'Good')} • ${escapeHtml(item.category || item.subject || 'Material')}</p>
+              </div>
+            </div>
+            <span class="font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant shrink-0 ml-2">${escapeHtml(item.status || 'Listed')}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    const suspendBtn = document.getElementById('drawerSuspendBtn');
+    const suspendBtnText = document.getElementById('drawerSuspendBtnText');
+    if (suspendBtn && suspendBtnText) {
+      if (isBlocked) {
+        suspendBtnText.textContent = 'Unblock User';
+        suspendBtn.className = 'w-full py-2.5 bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-container font-label-md text-label-md font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer';
+      } else {
+        suspendBtnText.textContent = 'Block User';
+        suspendBtn.className = 'w-full py-2.5 bg-error-container text-on-error-container hover:bg-error/20 font-label-md text-label-md font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer';
+      }
+    }
+
+    const drawer = document.getElementById('userDrawer');
+    if (drawer) drawer.classList.remove('translate-x-full');
+  }
+
+  function openBlockModal(user) {
+    activeModalUser = user;
+    const name = user.fullName || user.name || '—';
+    const email = user.email || '—';
+    const initials = getInitials(name);
+
+    const elAvatar = document.getElementById('blockModalAvatar');
+    if (elAvatar) elAvatar.textContent = initials;
+    const elName = document.getElementById('blockModalName');
+    if (elName) elName.textContent = name;
+    const elEmail = document.getElementById('blockModalEmail');
+    if (elEmail) elEmail.textContent = email;
+
+    const modal = document.getElementById('blockModal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function openUnblockModal(user) {
+    activeModalUser = user;
+    const name = user.fullName || user.name || '—';
+    const email = user.email || '—';
+    const initials = getInitials(name);
+
+    const elAvatar = document.getElementById('unblockModalAvatar');
+    if (elAvatar) elAvatar.textContent = initials;
+    const elName = document.getElementById('unblockModalName');
+    if (elName) elName.textContent = name;
+    const elEmail = document.getElementById('unblockModalEmail');
+    if (elEmail) elEmail.textContent = email;
+
+    const modal = document.getElementById('unblockModal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function handleBlockConfirm() {
+    if (!activeModalUser) return;
+    const allUsers = getStoredUsers();
+    const targetEmail = (activeModalUser.email || '').trim().toLowerCase();
+    const targetId = activeModalUser.id || activeModalUser.userId;
+
+    const idx = allUsers.findIndex(u => {
+      if (targetId && (u.id === targetId || u.userId === targetId)) return true;
+      if (targetEmail && u.email && u.email.trim().toLowerCase() === targetEmail) return true;
+      return false;
+    });
+
+    if (idx !== -1) {
+      allUsers[idx].status = 'Blocked';
+      saveStoredUsers(allUsers);
+    }
+
+    const modal = document.getElementById('blockModal');
+    if (modal) modal.classList.add('hidden');
+    const drawer = document.getElementById('userDrawer');
+    if (drawer) drawer.classList.add('translate-x-full');
+
+    render();
+  }
+
+  function handleUnblockConfirm() {
+    if (!activeModalUser) return;
+    const allUsers = getStoredUsers();
+    const targetEmail = (activeModalUser.email || '').trim().toLowerCase();
+    const targetId = activeModalUser.id || activeModalUser.userId;
+
+    const idx = allUsers.findIndex(u => {
+      if (targetId && (u.id === targetId || u.userId === targetId)) return true;
+      if (targetEmail && u.email && u.email.trim().toLowerCase() === targetEmail) return true;
+      return false;
+    });
+
+    if (idx !== -1) {
+      allUsers[idx].status = 'Active';
+      saveStoredUsers(allUsers);
+    }
+
+    const modal = document.getElementById('unblockModal');
+    if (modal) modal.classList.add('hidden');
+    const drawer = document.getElementById('userDrawer');
+    if (drawer) drawer.classList.add('translate-x-full');
+
+    render();
+  }
+
+  function render() {
+    const allUsers = getStoredUsers();
+    const allMaterials = getStoredMaterials();
+    const allRequests = getStoredRequests();
+
+    updateMetrics(allUsers);
+    syncCityOptions(allUsers);
+
+    const filtered = filterUsers(allUsers);
+    renderTable(filtered, allMaterials, allRequests);
+  }
+
+  // Setup event listeners
+  const searchInput = document.getElementById('userSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      currentSearchQuery = searchInput.value;
+      currentPage = 1;
+      render();
+    });
+  }
+
+  const typeFilterGroup = document.getElementById('userTypeFilterGroup');
+  if (typeFilterGroup) {
+    typeFilterGroup.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        typeFilterGroup.querySelectorAll('button').forEach(b => {
+          b.className = 'bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors cursor-pointer';
+        });
+        btn.className = 'bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm transition-all shadow-sm cursor-pointer';
+        currentTypeFilter = btn.getAttribute('data-type') || 'all';
+        currentPage = 1;
+        render();
+      });
+    });
+  }
+
+  const statusFilterGroup = document.getElementById('statusFilterGroup');
+  if (statusFilterGroup) {
+    statusFilterGroup.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        statusFilterGroup.querySelectorAll('button').forEach(b => {
+          b.className = 'bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm transition-colors cursor-pointer';
+        });
+        btn.className = 'bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm cursor-pointer';
+        currentStatusFilter = btn.getAttribute('data-status') || 'all';
+        currentPage = 1;
+        render();
+      });
+    });
+  }
+
+  const citySelect = document.getElementById('cityFilterSelect');
+  if (citySelect) {
+    citySelect.addEventListener('change', () => {
+      currentCityFilter = citySelect.value;
+      currentPage = 1;
+      render();
+    });
+  }
+
+  const drawerSuspendBtn = document.getElementById('drawerSuspendBtn');
+  if (drawerSuspendBtn) {
+    drawerSuspendBtn.addEventListener('click', () => {
+      if (!activeDrawerUser) return;
+      const drawer = document.getElementById('userDrawer');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (isUserBlocked(activeDrawerUser)) {
+        openUnblockModal(activeDrawerUser);
+      } else {
+        openBlockModal(activeDrawerUser);
+      }
+    });
+  }
+
+  const confirmBlockBtn = document.getElementById('confirmBlockBtn');
+  if (confirmBlockBtn) {
+    confirmBlockBtn.addEventListener('click', handleBlockConfirm);
+  }
+
+  const confirmUnblockBtn = document.getElementById('confirmUnblockBtn');
+  if (confirmUnblockBtn) {
+    confirmUnblockBtn.addEventListener('click', handleUnblockConfirm);
+  }
+
+  const exportBtn = document.getElementById('exportUserLedgerBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const allUsers = getStoredUsers();
+      const filtered = filterUsers(allUsers);
+      const safeData = filtered.map(u => {
+        const copy = Object.assign({}, u);
+        delete copy.password;
+        return copy;
+      });
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(safeData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', `bookcycle-users-${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    });
+  }
+
+  function bindRoutes() {
+    const routes = {
+      dashboard: '/stitch/admin-dashboard.html',
+      users: '/stitch/user-management.html',
+      materials: '/stitch/material-management.html',
+      'recycler-verification': '/stitch/recycler-verification.html',
+      requests: '/stitch/request-management.html',
+      reports: '/stitch/reports-complaints.html',
+      'admin-login': '/stitch/admin-login.html'
+    };
+    document.querySelectorAll('a[data-path]').forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (routes[path]) {
+        link.setAttribute('href', routes[path]);
+        link.removeAttribute('target');
+      }
+    });
+
+    const adminLogoutLink = document.querySelector('a[data-path="admin-login"]');
+    if (adminLogoutLink) {
+      adminLogoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('bookcycleAdminLoggedIn');
+        localStorage.removeItem('bookcycleAdminUser');
+        window.location.href = '/stitch/admin-login.html';
+      });
+    }
+  }
+
+  // Keyboard Escape handler
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const drawer = document.getElementById('userDrawer');
+      const blockModal = document.getElementById('blockModal');
+      const unblockModal = document.getElementById('unblockModal');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (blockModal) blockModal.classList.add('hidden');
+      if (unblockModal) unblockModal.classList.add('hidden');
+    }
+  });
+
+  // Storage listener for synchronization
+  window.addEventListener('storage', (e) => {
+    if (e.key === USERS_STORAGE_KEY || e.key === MATERIALS_STORAGE_KEY || e.key === REQUESTS_STORAGE_KEY) {
+      render();
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindRoutes();
+      render();
+    });
+  } else {
+    bindRoutes();
+    render();
+  }
+})();
+</script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl shadow-[0_-1px_8px_rgba(43,40,37,0.03)]"><div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin text-center text-on-surface-variant font-body-sm text-body-sm">© 2025 BookCycle. All rights reserved.</div></footer></body></html>

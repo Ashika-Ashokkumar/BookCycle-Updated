@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#311300", "secondary": "#855230", "inverse-on-surface": "#f3f0e9", "primary-fixed": "#e8e1dc", "on-secondary": "#ffffff", "outline": "#7d766f", "outline-variant": "#cec5bd", "primary": "#161411", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#304d3f", "error": "#ba1a1a", "surface-container-highest": "#e5e2db", "on-error": "#ffffff", "surface-bright": "#fcf9f2", "background": "#fcf9f2", "surface-variant": "#e5e2db", "surface": "#fcf9f2", "on-surface": "#1c1c18", "tertiary-fixed": "#c9ead8", "on-error-container": "#93000a", "tertiary-container": "#112e22", "surface-container-high": "#ebe8e1", "secondary-fixed": "#ffdbc7", "inverse-primary": "#ccc5c1", "on-primary": "#ffffff", "inverse-surface": "#31312c", "on-surface-variant": "#4c463f", "primary-container": "#2b2825", "on-tertiary-fixed": "#032015", "on-secondary-fixed-variant": "#693b1b", "surface-tint": "#625e5a", "on-background": "#1c1c18", "surface-container-low": "#f6f3ec", "on-primary-fixed-variant": "#4a4643", "on-secondary-container": "#794827", "tertiary": "#00190f", "secondary-container": "#febb90", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#aecebc", "error-container": "#ffdad6", "secondary-fixed-dim": "#fbb88e", "surface-dim": "#dcdad3", "primary-fixed-dim": "#ccc5c1", "surface-container": "#f1eee7", "on-tertiary-container": "#789787", "on-primary-container": "#948f8a", "on-primary-fixed": "#1e1b18" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "3rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-sm": [ "Newsreader" ], "label-lg": [ "Public Sans" ], "headline-md": [ "Newsreader" ], "label-md": [ "Public Sans" ], "body-lg": [ "Public Sans" ], "body-md": [ "Public Sans" ], "display-lg-mobile": [ "Newsreader" ], "label-sm": [ "Public Sans" ], "display-lg": [ "Newsreader" ], "headline-lg": [ "Newsreader" ], "body-sm": [ "Public Sans" ] }, "fontSize": { "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ] } } } };</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Public+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="w-full bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto object-contain"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span></div><nav class="flex items-center gap-space-md font-label-lg text-label-lg"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Back to Home</a><a class="hidden sm:inline-block text-on-surface-variant hover:text-on-surface transition-colors" data-path="institutional-access" href="#">Institutional Access</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="need-help" href="#">Need Help?</a></nav></div></header><main class="flex-1 w-full bg-surface"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-xl">
+<!-- Top Ledger Breadcrumb Strip -->
+<div class="flex items-center justify-between pb-space-lg mb-space-xl border-b border-outline-variant/30">
+<div class="flex items-center gap-space-sm font-label-md text-label-md uppercase tracking-widest text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>Institutional Onboarding</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">Civic Material Stewardship</span>
+</div>
+<div class="hidden sm:flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-md py-space-xs rounded-full">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Registry Standard Rev. 2025.4</span>
+</div>
+</div>
+<!-- Main Asymmetric 2-Column Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Editorial Manifesto & Covenant Charter -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div>
+<span class="inline-block font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold mb-space-xs">
+            Recycler Registration
+          </span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
+            Become a Verified Recycler
+          </h1>
+<p class="mt-space-md font-body-lg text-body-lg text-on-surface-variant">
+            Connect with BookCycle users and help give unwanted educational materials a responsible new cycle.
+          </p>
+</div>
+<!-- Archival Image Vignette -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container shadow-sm group">
+<img class="w-full h-48 object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" data-alt="Monochromatic fine art still life of stacked archival rag paper reams, linen ledger book bindings, and clean geometric sorting trays on a warm weathered oak table in soft morning academic library light. Neutral oat, soot charcoal, and raw parchment tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuHTLDvX-hZcCaT4s7OH6ilbbJFi1ziTmlLQe9onb9z7I8fmAuAZe9rcDF6xfYV5xvaFDeOrjmAsGNRuOZkakgoxdjocz5G7P-gGLrk8tVVZiy_UkCsT2umCT3XFsjwEGFepRcr6Bm0UdNU4lIZFAWWU3GGDsIWcDFzT9VxzFHEtjQf7uU8Vt5vCKivLWtEAztACTt6L6k0oU7MjoqfjFUbRAx5CtZItovsjkDHB3obQa3g4YSC34VgA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent flex items-end p-space-md">
+<p class="font-body-sm text-body-sm text-on-primary font-medium tracking-wide">
+              Closed-loop academic paper reclamation for regional pulp reprocessing.
+            </p>
+</div>
+</div>
+<!-- Recycler Verification Covenant Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface text-[20px]">assignment_turned_in</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recycler Covenant</h2>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-highest text-on-surface-variant px-space-sm py-0.5 rounded">
+              Charter
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Your recycler account will be reviewed by a BookCycle administrator before collection features are enabled. We maintain an uncompromising non-commercial network:
+          </p>
+<div class="flex flex-col gap-space-sm text-on-surface-variant">
+<div class="flex items-start gap-space-sm bg-surface-bright p-space-sm rounded">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">block</span>
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wide text-on-surface block">Zero Monetary Transactions</span>
+<span class="font-body-sm text-body-sm">No buying, no selling, and zero collection fees. Materials transfer strictly as civic contributions.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm bg-surface-bright p-space-sm rounded">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-[20px] shrink-0 mt-0.5">recycling</span>
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wide text-on-surface block">Certified Mill Routing</span>
+<span class="font-body-sm text-body-sm">Non-reusable matter must be delivered to authenticated regional hydropulp paper mills.</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm bg-surface-bright p-space-sm rounded">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">inventory_2</span>
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wide text-on-surface block">Count-Based Manifests</span>
+<span class="font-body-sm text-body-sm">Volumes tracked exclusively by volume count, folio stacks, and item bundle units.</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between bg-surface-container px-space-md py-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Initial Status</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">
+              Verification Pending after submission
+            </span>
+</div>
+</div>
+<!-- Metric Accent Bar -->
+<div class="grid grid-cols-2 gap-space-md p-space-md bg-surface-container rounded-lg">
+<div>
+<span class="block font-headline-md text-headline-md text-on-surface">14,280+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Bundles Reprocessed</span>
+</div>
+<div>
+<span class="block font-headline-md text-headline-md text-on-surface">62 Towns</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Civic Depots Active</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Registration Form Container -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-low rounded-xl p-space-lg md:p-space-xl shadow-md">
+<div class="flex items-center justify-between mb-space-lg pb-space-md border-b border-outline-variant/30">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Step 01 / Formal Intake</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Register Recycling Facility</h2>
+</div>
+<span class="material-symbols-outlined text-outline text-[28px]">domain_add</span>
+</div>
+<form class="flex flex-col gap-space-lg" id="recyclerForm" onsubmit="event.preventDefault(); submitRegistration();">
+<!-- Section 1: Business Information -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">01</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Business Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface" for="bizName">
+                    Business / Facility Name <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="bizName" placeholder="e.g. Cauvery Paper Reclamation &amp; Print" required="" type="text" value="Cauvery Paper Reclamation &amp; Print"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="contactPerson">
+                    Authorized Contact Person <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="contactPerson" placeholder="e.g. Sundaram K." required="" type="text" value="Sundaram K."/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="mobileNumber">
+                    Mobile Number <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="mobileNumber" placeholder="+91 98421 77321" required="" type="tel" value="+91 98421 77321"/>
+</div>
+<div class="flex flex-col gap-space-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface" for="bizEmail">
+                    Official Registry Email <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="bizEmail" placeholder="business@cauverypaper.org" required="" type="email" value="business@cauverypaper.org"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Facility Classification -->
+<div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">02</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Facility Classification <span class="text-error">*</span></h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<!-- Option 1 -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="businessType" type="radio" value="paper_mill"/>
+<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="material-symbols-outlined text-on-surface text-[22px]">newspaper</span>
+<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:bg-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Paper Recycling Shop</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dedicated hydropulp &amp; cellulose sortation facility.</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="businessType" type="radio" value="scrap_facility"/>
+<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="material-symbols-outlined text-on-surface text-[22px]">auto_stories</span>
+<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Scrap / Recycling Shop</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Mixed salvage yard with partitioned paper wing.</span>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="cursor-pointer">
+<input class="peer sr-only" name="businessType" type="radio" value="print_press"/>
+<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="material-symbols-outlined text-on-surface text-[22px]">print</span>
+<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Xerox / Printing Shop</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Campus reprographics drop-point and bindery scrap.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Section 3: Geographic Logistics -->
+<div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">03</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Physical Location</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="city">
+                    Municipality / City <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="city" placeholder="e.g. Madurai" required="" type="text" value="Madurai"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="area">
+                    Ward / Sector / Area <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="area" placeholder="e.g. Anna Nagar" required="" type="text" value="Anna Nagar"/>
+</div>
+<div class="flex flex-col gap-space-xs md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface" for="address">
+                    Precise Depot Address <span class="text-error">*</span>
+</label>
+<input class="bg-surface-bright text-on-surface placeholder:text-outline font-body-md text-body-md px-space-md py-space-sm rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="address" placeholder="e.g. Plot 14, Industrial Estate Road, Madurai 625020" required="" type="text" value="Plot 14, Industrial Estate Road, Madurai 625020"/>
+</div>
+</div>
+</div>
+<!-- Section 4: Authentication Credentials -->
+<div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">04</span>
+<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Account Credentials</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="pwd">
+                    Password <span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-bright text-on-surface font-body-md text-body-md px-space-md py-space-sm pr-10 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="pwd" required="" type="password" value=""/>
+<button class="absolute right-2.5 text-on-surface-variant hover:text-on-surface p-1 transition-colors" onclick="togglePasswordVisibility('pwd', this)" title="Toggle password view" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="confirmPwd">
+                    Confirm Password <span class="text-error">*</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-bright text-on-surface font-body-md text-body-md px-space-md py-space-sm pr-10 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20" id="confirmPwd" required="" type="password" value=""/>
+<button class="absolute right-2.5 text-on-surface-variant hover:text-on-surface p-1 transition-colors" onclick="togglePasswordVisibility('confirmPwd', this)" title="Toggle password view" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Terms & Compliance Statement -->
+<div class="pt-space-sm border-t border-outline-variant/30 flex flex-col gap-space-sm">
+<label class="flex items-start gap-space-sm cursor-pointer select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" id="agreeTerms" required="" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  I solemnly pledge compliance with the <a class="underline text-on-surface hover:text-secondary font-medium" href="#">BookCycle Terms &amp; Conditions</a> and <a class="underline text-on-surface hover:text-secondary font-medium" href="#">Recycler Guidelines</a>. I confirm our operation handles all salvage free of commerce and guarantees pulp conversion.
+                </span>
+</label>
+</div>
+<!-- Actions Row -->
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<button class="w-full sm:w-auto bg-primary text-on-primary hover:bg-on-surface font-label-lg text-label-lg px-space-xl py-space-md rounded-lg shadow-md transition-all flex items-center justify-center gap-space-xs" type="submit">
+<span>Submit for Verification</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-space-xs" data-path="recycler-login" href="/stitch/recycler-login.html">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Back to Login</span>
+</a>
+</div>
+</form>
+</div>
+<!-- Success/Submitted Preview State Card -->
+<div class="mt-space-xl bg-surface-container rounded-xl p-space-lg shadow-sm border-l-4 border-secondary transition-all" id="successCard">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Status Manifest</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Registration Submitted</h4>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Pending Verification
+            </span>
+</div>
+<p class="mt-space-md font-body-md text-body-md text-on-surface-variant">
+            Your recycler account is pending verification. Collection features and bulk folio intake manifests will become accessible immediately following institutional sign-off.
+          </p>
+<div class="mt-space-md pt-space-md border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Estimated review window: 24–48 hours</span>
+</div>
+<a class="bg-surface-bright hover:bg-surface-container-highest text-on-surface font-label-md text-label-md px-space-md py-space-xs rounded shadow-sm transition-colors" data-path="recycler-login" href="/stitch/recycler-login.html">
+              Back to Login
+            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Supplementary Regional Processing Ledger -->
+<div class="mt-space-xl pt-space-lg border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Authorized Paper Processing Standards</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">All BookCycle vetted depots adhere to environmental cellulose reclamation protocols.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 bg-surface-container rounded text-on-surface-variant">Zero Chemical Bleaching</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 bg-surface-container rounded text-on-surface-variant">Mechanical De-inking</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-sm py-1 bg-surface-container rounded text-on-surface-variant">Count Audited</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function togglePasswordVisibility(fieldId, triggerBtn) {
+    const input = document.getElementById(fieldId);
+    const icon = triggerBtn.querySelector('.material-symbols-outlined');
+    if (!input || !icon) return;
+    
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function submitRegistration() {
+    const form = document.getElementById('recyclerForm');
+    if (form && !form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const pwd = document.getElementById('pwd') ? document.getElementById('pwd').value : '';
+    const confirmPwd = document.getElementById('confirmPwd') ? document.getElementById('confirmPwd').value : '';
+    if (pwd !== confirmPwd) {
+      alert('Passwords do not match.');
+      return;
+    }
+
+    const agreeTerms = document.getElementById('agreeTerms');
+    if (!agreeTerms || !agreeTerms.checked) {
+      alert('Please accept the Terms & Compliance Agreement.');
+      return;
+    }
+
+    const bizName = document.getElementById('bizName') ? document.getElementById('bizName').value.trim() : '';
+    const contactPerson = document.getElementById('contactPerson') ? document.getElementById('contactPerson').value.trim() : '';
+    const mobileNumber = document.getElementById('mobileNumber') ? document.getElementById('mobileNumber').value.trim() : '';
+    const bizEmail = document.getElementById('bizEmail') ? document.getElementById('bizEmail').value.trim() : '';
+    const selectedType = document.querySelector('input[name="businessType"]:checked');
+    const businessType = selectedType ? selectedType.value : '';
+    const city = document.getElementById('city') ? document.getElementById('city').value.trim() : '';
+    const area = document.getElementById('area') ? document.getElementById('area').value.trim() : '';
+    const address = document.getElementById('address') ? document.getElementById('address').value.trim() : '';
+
+    let recyclers = [];
+    try {
+      const stored = localStorage.getItem('bookcycle_recyclers');
+      if (stored) {
+        recyclers = JSON.parse(stored);
+        if (!Array.isArray(recyclers)) {
+          recyclers = [];
+        }
+      }
+    } catch (e) {
+      recyclers = [];
+    }
+
+    const emailLower = bizEmail.toLowerCase();
+    const alreadyExists = recyclers.some(function(account) {
+      return account.email && account.email.toLowerCase() === emailLower;
+    });
+
+    if (alreadyExists) {
+      alert('A recycler account with this email already exists.');
+      return;
+    }
+
+    // Sanitize any legacy passwords from recycler records
+    recyclers = recyclers.map(r => {
+      if (r && typeof r === 'object' && r.password) {
+        const clean = { ...r };
+        delete clean.password;
+        return clean;
+      }
+      return r;
+    });
+
+    const newAccount = {
+      id: 'rec_' + Date.now(),
+      bizName: bizName,
+      contactPerson: contactPerson,
+      mobileNumber: mobileNumber,
+      email: bizEmail,
+      businessType: businessType,
+      city: city,
+      area: area,
+      address: address,
+      status: 'Pending Verification',
+      registeredAt: new Date().toISOString()
+    };
+
+    recyclers.push(newAccount);
+    localStorage.setItem('bookcycle_recyclers', JSON.stringify(recyclers));
+
+    const successCard = document.getElementById('successCard');
+    if (successCard) {
+      successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      successCard.classList.add('ring-2', 'ring-secondary');
+      setTimeout(() => {
+        successCard.classList.remove('ring-2', 'ring-secondary');
+      }, 1600);
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-[1280px] mx-auto px-margin py-space-lg"><div class="flex flex-col md:flex-row items-center justify-between gap-space-md text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p><div class="flex flex-wrap justify-center gap-space-md font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" data-path="recycler-guidelines" href="#">Recycler Guidelines</a><a class="hover:text-on-surface transition-colors" data-path="academic-covenant" href="#">Academic Covenant</a></div></div></div></footer></body></html>

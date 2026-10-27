@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>BookCycle — Admin Dashboard</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#fcf9f2",
+          "error": "#ba1a1a",
+          "on-secondary-fixed-variant": "#693b1b",
+          "on-tertiary-container": "#789787",
+          "on-primary": "#ffffff",
+          "primary": "#161411",
+          "on-secondary-fixed": "#311300",
+          "outline": "#7d766f",
+          "surface": "#fcf9f2",
+          "tertiary-container": "#112e22",
+          "surface-container": "#f1eee7",
+          "surface-container-high": "#ebe8e1",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#4a4643",
+          "on-surface": "#1c1c18",
+          "inverse-on-surface": "#f3f0e9",
+          "on-error-container": "#93000a",
+          "primary-container": "#2b2825",
+          "surface-container-lowest": "#ffffff",
+          "on-tertiary-fixed-variant": "#304d3f",
+          "surface-container-highest": "#e5e2db",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#31312c",
+          "surface-tint": "#625e5a",
+          "tertiary-fixed-dim": "#aecebc",
+          "secondary": "#855230",
+          "on-tertiary-fixed": "#032015",
+          "on-primary-fixed": "#1e1b18",
+          "on-secondary-container": "#794827",
+          "surface-variant": "#e5e2db",
+          "background": "#fcf9f2",
+          "on-background": "#1c1c18",
+          "on-primary-container": "#948f8a",
+          "tertiary": "#00190f",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed-dim": "#fbb88e",
+          "primary-fixed-dim": "#ccc5c1",
+          "primary-fixed": "#e8e1dc",
+          "outline-variant": "#cec5bd",
+          "tertiary-fixed": "#c9ead8",
+          "inverse-primary": "#ccc5c1",
+          "surface-container-low": "#f6f3ec",
+          "secondary-container": "#febb90",
+          "surface-dim": "#dcdad3",
+          "secondary-fixed": "#ffdbc7",
+          "on-surface-variant": "#4c463f",
+          "on-error": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "Public Sans"
+          ],
+          "headline-sm": [
+            "Newsreader"
+          ],
+          "display-lg-mobile": [
+            "Newsreader"
+          ],
+          "label-sm": [
+            "Public Sans"
+          ],
+          "headline-md": [
+            "Newsreader"
+          ],
+          "headline-lg": [
+            "Newsreader"
+          ],
+          "display-lg": [
+            "Newsreader"
+          ],
+          "body-md": [
+            "Public Sans"
+          ],
+          "body-sm": [
+            "Public Sans"
+          ],
+          "label-lg": [
+            "Public Sans"
+          ],
+          "label-md": [
+            "Public Sans"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      }
+    }
+  }</script><script>
+  (function checkAdminAuth() {
+    if (localStorage.getItem('bookcycleAdminLoggedIn') !== 'true') {
+      window.location.replace('/stitch/admin-login.html');
+    }
+  })();
+</script>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,40,37,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><a href="/stitch/admin-dashboard.html" class="flex items-center"><img alt="BookCycle" class="h-8 w-auto object-contain" src="/stitch/bookcycle_logo_original.png"/></a></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary rounded"><a aria-current="page" class="font-label-md px-space-sm py-space-xs transition-colors bg-primary text-on-primary rounded" data-path="dashboard" href="/stitch/admin-dashboard.html">Dashboard</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="users" href="/stitch/user-management.html">Users</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="materials" href="/stitch/material-management.html">Materials</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="recycler-verification" href="/stitch/recycler-verification.html">Recyclers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="requests" href="/stitch/request-management.html">Requests</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="reports" href="/stitch/reports-complaints.html">Reports</a></nav></div><div class="flex items-center"><a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface px-space-xs py-space-xs transition-colors" data-path="admin-login" href="/stitch/admin-login.html">Logout</a></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1280px] mx-auto px-margin-mobile lg:px-margin py-space-xl space-y-space-xl">
+<!-- Top Header -->
+<div class="flex flex-col gap-space-xs pb-space-lg">
+<h1 class="font-headline-lg text-headline-lg lg:font-display-lg lg:text-display-lg text-on-surface tracking-tight">Admin Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitor users, materials, recyclers, requests, and reports across BookCycle.</p>
+</div>
+<!-- Primary Metric Grid (6 Blocks) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Metric 1: Users -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Registered Accounts</span>
+<div id="metricTotalUsers" class="font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm bg-surface-container-lowest/60 px-space-sm py-space-xs rounded">
+<span><strong id="metricStudentsCount" class="text-on-surface font-label-md text-label-md">0</strong> Students</span>
+<span class="text-outline-variant">•</span>
+<span><strong id="metricFacultyCount" class="text-on-surface font-label-md text-label-md">0</strong> Faculty</span>
+<span class="text-outline-variant">•</span>
+<span><strong id="metricOthersCount" class="text-on-surface font-label-md text-label-md">0</strong> Others</span>
+</div>
+</div>
+<!-- Metric 2: Materials -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Listed Materials</span>
+<div id="metricTotalMaterials" class="font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between font-label-sm text-label-sm">
+<span class="bg-surface-container-highest text-on-surface px-space-sm py-0.5 rounded uppercase tracking-wider">Donate <span id="metricDonateCount">0</span></span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-space-sm py-0.5 rounded uppercase tracking-wider">Reuse <span id="metricReuseCount">0</span></span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-space-sm py-0.5 rounded uppercase tracking-wider">Recycle <span id="metricRecycleCount">0</span></span>
+</div>
+</div>
+<!-- Metric 3: Active Requests -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Active Requests</span>
+<div id="metricTotalRequests" class="font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">local_shipping</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span><span id="metricMaterialRequestsCount">0</span> Material Requests</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span><span id="metricCollectionRequestsCount">0</span> Collection Requests</span>
+</div>
+</div>
+</div>
+<!-- Metric 4: Recycler Verification -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span id="metricRecyclerTitle" class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Pending Verification</span>
+<div id="metricPendingRecyclers" class="font-headline-lg text-headline-lg font-headline-lg text-error mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">domain_verification</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span id="metricRecyclerSubtext" class="flex items-center gap-1 text-error font-semibold font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Action required
+          </span>
+<span class="text-on-surface font-label-sm text-label-sm uppercase tracking-wider">Recycler registrations</span>
+</div>
+</div>
+<!-- Metric 5: Completed Handovers -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Completed Handovers</span>
+<div id="metricCompletedRequests" class="font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">handshake</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Completed exchanges &amp; collections</span>
+</div>
+</div>
+<!-- Metric 6: Open Reports -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Open Reports</span>
+<div id="metricOpenReports" class="font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1">0</div>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span id="metricReportsSubtext" class="text-error font-label-sm text-label-sm uppercase tracking-wider font-semibold">Urgent triage needed</span>
+<span>Requires administrative review</span>
+</div>
+</div>
+</div>
+<!-- High Priority Attention & Platform Summary Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Pending Actions Panel (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pending Actions Panel</h2>
+<span id="pendingBadge" class="bg-error-container text-on-error-container font-label-sm text-label-sm px-space-sm py-0.5 rounded font-semibold uppercase">High Priority</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Immediate action items requiring administrative review.</p>
+<div class="space-y-space-sm">
+<!-- Action Item 1: Recycler Verification -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Recycler Verification</h4>
+<p id="pendingRecyclersDesc" class="font-body-sm text-body-sm text-on-surface-variant">0 Pending registrations</p>
+</div>
+</div>
+<button onclick="window.location.href='/stitch/recycler-verification.html'" class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded font-label-md text-label-md transition-colors shrink-0 shadow-sm cursor-pointer">Review</button>
+</div>
+<!-- Action Item 2: Reports -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high text-on-surface flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Reports</h4>
+<p id="pendingReportsDesc" class="font-body-sm text-body-sm text-on-surface-variant">0 Open user complaints</p>
+</div>
+</div>
+<button onclick="window.location.href='/stitch/reports-complaints.html'" class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded font-label-md text-label-md transition-colors shrink-0 shadow-sm cursor-pointer">Review</button>
+</div>
+<!-- Action Item 3: Material Requests -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Material Requests</h4>
+<p id="pendingRequestsDesc" class="font-body-sm text-body-sm text-on-surface-variant">0 Pending requests</p>
+</div>
+</div>
+<button onclick="window.location.href='/stitch/request-management.html'" class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded font-label-md text-label-md transition-colors shrink-0 shadow-sm cursor-pointer">Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin Summary & Visual Analytics (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Admin Summary</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Summary of registered users and listed materials.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-md">
+<!-- Summary 1: User Typology -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">User Distribution</div>
+<div class="space-y-2 mt-space-sm">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>Students</span>
+<span id="pctStudents">0%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barStudents" class="h-full bg-primary" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>Faculty</span>
+<span id="pctFaculty">0%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barFaculty" class="h-full bg-secondary" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>Others</span>
+<span id="pctOthers">0%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barOthers" class="h-full bg-outline" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary 2: Material Stream -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Material Stream</div>
+<div class="space-y-2 mt-space-sm">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>DONATE</span>
+<span id="countDonate">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barDonate" class="h-full bg-primary" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>REUSE</span>
+<span id="countReuse">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barReuse" class="h-full bg-secondary" style="width: 0%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface mb-0.5">
+<span>RECYCLE</span>
+<span id="countRecycle">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div id="barRecycle" class="h-full bg-tertiary-container" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Platform Activity Feed (Audited List Table) -->
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Platform Activity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recent user registrations, material listings, and activity.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Live Feed</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<div id="recentActivityList" class="min-w-[760px] space-y-space-xs">
+<!-- Dynamic real activity items or empty state rendered here -->
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span id="activityCountFooter">Displaying latest 0 activities</span>
+<a class="text-primary hover:text-secondary font-semibold uppercase tracking-wider flex items-center gap-1 cursor-pointer" data-path="requests" href="/stitch/request-management.html">
+          View all requests <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function parseArray(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.filter(item => item && typeof item === 'object');
+      if (parsed && typeof parsed === 'object') return [parsed];
+      return [];
+    } catch (e) {
+      console.error(`Error parsing ${key}:`, e);
+      return [];
+    }
+  }
+
+  function formatRelativeTime(val) {
+    if (!val) return 'Recently';
+    try {
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      const now = new Date();
+      const diffMs = now - d;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
+      if (diffHours < 24) return `${diffHours}h ago`;
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 7) return `${diffDays}d ago`;
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    } catch (e) {
+      return String(val);
+    }
+  }
+
+  function renderDashboard() {
+    const users = parseArray('bookcycleUsers');
+    const materials = parseArray('bookcyclePublishedMaterials');
+    const requests = parseArray('bookcycleRequests');
+    const collectionRequests = parseArray('bookcycleCollectionRequests');
+    const recyclers = parseArray('bookcycle_recyclers');
+    const reports = parseArray('bookcycleReports');
+    const complaints = parseArray('bookcycleComplaints');
+
+    // 1. Metric 1: Users
+    const elTotalUsers = document.getElementById('metricTotalUsers');
+    const elStudents = document.getElementById('metricStudentsCount');
+    const elFaculty = document.getElementById('metricFacultyCount');
+    const elOthers = document.getElementById('metricOthersCount');
+
+    let studentsCount = 0;
+    let facultyCount = 0;
+    let othersCount = 0;
+
+    users.forEach(u => {
+      const r = (u.role || '').toLowerCase();
+      if (r.includes('student') || r.includes('scholar')) studentsCount++;
+      else if (r.includes('faculty') || r.includes('teacher') || r.includes('prof')) facultyCount++;
+      else othersCount++;
+    });
+
+    if (elTotalUsers) elTotalUsers.textContent = users.length.toLocaleString();
+    if (elStudents) elStudents.textContent = studentsCount;
+    if (elFaculty) elFaculty.textContent = facultyCount;
+    if (elOthers) elOthers.textContent = othersCount;
+
+    // User Archetypes Progress Bars
+    const totalU = users.length || 1;
+    const pctS = users.length > 0 ? Math.round((studentsCount / totalU) * 100) : 0;
+    const pctF = users.length > 0 ? Math.round((facultyCount / totalU) * 100) : 0;
+    const pctO = users.length > 0 ? Math.round((othersCount / totalU) * 100) : 0;
+
+    const elPctS = document.getElementById('pctStudents');
+    const elPctF = document.getElementById('pctFaculty');
+    const elPctO = document.getElementById('pctOthers');
+    const elBarS = document.getElementById('barStudents');
+    const elBarF = document.getElementById('barFaculty');
+    const elBarO = document.getElementById('barOthers');
+
+    if (elPctS) elPctS.textContent = `${pctS}%`;
+    if (elPctF) elPctF.textContent = `${pctF}%`;
+    if (elPctO) elPctO.textContent = `${pctO}%`;
+    if (elBarS) elBarS.style.width = `${pctS}%`;
+    if (elBarF) elBarF.style.width = `${pctF}%`;
+    if (elBarO) elBarO.style.width = `${pctO}%`;
+
+    // 2. Metric 2: Materials
+    const elTotalMaterials = document.getElementById('metricTotalMaterials');
+    const elDonate = document.getElementById('metricDonateCount');
+    const elReuse = document.getElementById('metricReuseCount');
+    const elRecycle = document.getElementById('metricRecycleCount');
+
+    let donateCount = 0;
+    let reuseCount = 0;
+    let recycleCount = 0;
+
+    materials.forEach(m => {
+      const p = (m.purpose || '').toUpperCase();
+      if (p === 'DONATE') donateCount++;
+      else if (p === 'RECYCLE') recycleCount++;
+      else reuseCount++;
+    });
+
+    if (elTotalMaterials) elTotalMaterials.textContent = materials.length.toLocaleString();
+    if (elDonate) elDonate.textContent = donateCount;
+    if (elReuse) elReuse.textContent = reuseCount;
+    if (elRecycle) elRecycle.textContent = recycleCount;
+
+    // Material Stream Bars
+    const totalM = materials.length || 1;
+    const pctDonate = materials.length > 0 ? Math.round((donateCount / totalM) * 100) : 0;
+    const pctReuse = materials.length > 0 ? Math.round((reuseCount / totalM) * 100) : 0;
+    const pctRecycle = materials.length > 0 ? Math.round((recycleCount / totalM) * 100) : 0;
+
+    const elCountD = document.getElementById('countDonate');
+    const elCountR = document.getElementById('countReuse');
+    const elCountRec = document.getElementById('countRecycle');
+    const elBarD = document.getElementById('barDonate');
+    const elBarR = document.getElementById('barReuse');
+    const elBarRec = document.getElementById('barRecycle');
+
+    if (elCountD) elCountD.textContent = donateCount;
+    if (elCountR) elCountR.textContent = reuseCount;
+    if (elCountRec) elCountRec.textContent = recycleCount;
+    if (elBarD) elBarD.style.width = `${pctDonate}%`;
+    if (elBarR) elBarR.style.width = `${pctReuse}%`;
+    if (elBarRec) elBarRec.style.width = `${pctRecycle}%`;
+
+    // 3. Metric 3: Active Requests
+    const elTotalRequests = document.getElementById('metricTotalRequests');
+    const elMatRequests = document.getElementById('metricMaterialRequestsCount');
+    const elColRequests = document.getElementById('metricCollectionRequestsCount');
+
+    const totalReqs = requests.length + collectionRequests.length;
+    if (elTotalRequests) elTotalRequests.textContent = totalReqs.toLocaleString();
+    if (elMatRequests) elMatRequests.textContent = requests.length;
+    if (elColRequests) elColRequests.textContent = collectionRequests.length;
+
+    // 4. Metric 4: Recycler Verification
+    const elPendingRecyclers = document.getElementById('metricPendingRecyclers');
+    const elRecyclerTitle = document.getElementById('metricRecyclerTitle');
+    const elRecyclerSubtext = document.getElementById('metricRecyclerSubtext');
+
+    let pendingRecyclers = 0;
+    recyclers.forEach(r => {
+      const s = (r.status || 'pending').toLowerCase();
+      if (s === 'pending') pendingRecyclers++;
+    });
+
+    if (elPendingRecyclers) {
+      elPendingRecyclers.textContent = pendingRecyclers;
+      if (pendingRecyclers === 0) {
+        elPendingRecyclers.className = 'font-headline-lg text-headline-lg font-headline-lg text-tertiary mt-1';
+      } else {
+        elPendingRecyclers.className = 'font-headline-lg text-headline-lg font-headline-lg text-error mt-1';
+      }
+    }
+
+    if (elRecyclerTitle) {
+      elRecyclerTitle.className = pendingRecyclers === 0
+        ? 'font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-semibold'
+        : 'font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold';
+    }
+
+    if (elRecyclerSubtext) {
+      if (pendingRecyclers === 0) {
+        elRecyclerSubtext.innerHTML = '<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span> Queue clear';
+        elRecyclerSubtext.className = 'flex items-center gap-1 text-tertiary font-semibold font-label-sm text-label-sm';
+      } else {
+        elRecyclerSubtext.innerHTML = '<span class="material-symbols-outlined text-[16px]">priority_high</span> Action required';
+        elRecyclerSubtext.className = 'flex items-center gap-1 text-error font-semibold font-label-sm text-label-sm';
+      }
+    }
+
+    // 5. Metric 5: Completed Handovers
+    const elCompleted = document.getElementById('metricCompletedRequests');
+    let completedCount = 0;
+    requests.forEach(r => {
+      if ((r.status || '').toLowerCase() === 'completed') completedCount++;
+    });
+    collectionRequests.forEach(r => {
+      if ((r.status || '').toLowerCase() === 'completed') completedCount++;
+    });
+    if (elCompleted) elCompleted.textContent = completedCount.toLocaleString();
+
+    // 6. Metric 6: Open Reports
+    const elOpenReports = document.getElementById('metricOpenReports');
+    const elReportsSubtext = document.getElementById('metricReportsSubtext');
+
+    let openReportsCount = 0;
+    reports.forEach(r => {
+      const s = (r.status || 'open').toLowerCase();
+      if (s === 'open' || s.includes('review')) openReportsCount++;
+    });
+    complaints.forEach(r => {
+      const s = (r.status || 'open').toLowerCase();
+      if (s === 'open' || s.includes('review')) openReportsCount++;
+    });
+
+    if (elOpenReports) {
+      elOpenReports.textContent = openReportsCount;
+      elOpenReports.className = openReportsCount === 0
+        ? 'font-headline-lg text-headline-lg font-headline-lg text-on-surface mt-1'
+        : 'font-headline-lg text-headline-lg font-headline-lg text-error mt-1';
+    }
+
+    if (elReportsSubtext) {
+      if (openReportsCount === 0) {
+        elReportsSubtext.textContent = 'Queue clear';
+        elReportsSubtext.className = 'text-tertiary font-label-sm text-label-sm uppercase tracking-wider font-semibold';
+      } else {
+        elReportsSubtext.textContent = 'Urgent triage needed';
+        elReportsSubtext.className = 'text-error font-label-sm text-label-sm uppercase tracking-wider font-semibold';
+      }
+    }
+
+    // Pending Actions Panel Descriptions
+    const descRec = document.getElementById('pendingRecyclersDesc');
+    if (descRec) {
+      descRec.textContent = pendingRecyclers > 0
+        ? `${pendingRecyclers} Pending registration${pendingRecyclers === 1 ? '' : 's'} awaiting audit`
+        : 'All recycler applications audited. Queue clear.';
+    }
+
+    const descRep = document.getElementById('pendingReportsDesc');
+    if (descRep) {
+      descRep.textContent = openReportsCount > 0
+        ? `${openReportsCount} Open user complaint${openReportsCount === 1 ? '' : 's'}`
+        : 'No open complaints.';
+    }
+
+    let pendingReqsCount = 0;
+    requests.forEach(r => {
+      if ((r.status || 'pending').toLowerCase() === 'pending') pendingReqsCount++;
+    });
+    const descReq = document.getElementById('pendingRequestsDesc');
+    if (descReq) {
+      descReq.textContent = pendingReqsCount > 0
+        ? `${pendingReqsCount} Pending request${pendingReqsCount === 1 ? '' : 's'}`
+        : 'No pending requests.';
+    }
+
+    const pendingBadge = document.getElementById('pendingBadge');
+    if (pendingBadge) {
+      const totalUrgent = pendingRecyclers + openReportsCount + pendingReqsCount;
+      if (totalUrgent === 0) {
+        pendingBadge.textContent = 'Nominal';
+        pendingBadge.className = 'bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-space-sm py-0.5 rounded font-semibold uppercase';
+      } else {
+        pendingBadge.textContent = 'Action Required';
+        pendingBadge.className = 'bg-error-container text-on-error-container font-label-sm text-label-sm px-space-sm py-0.5 rounded font-semibold uppercase';
+      }
+    }
+
+    // Geographic Node Identification
+    const cityCounts = {};
+    materials.forEach(m => {
+      const c = (m.city || (m.owner && m.owner.city) || '').trim();
+      if (c) cityCounts[c] = (cityCounts[c] || 0) + 1;
+    });
+    users.forEach(u => {
+      const c = (u.city || '').trim();
+      if (c) cityCounts[c] = (cityCounts[c] || 0) + 1;
+    });
+    const sortedCities = Object.keys(cityCounts).sort((a, b) => cityCounts[b] - cityCounts[a]);
+    const topCity = sortedCities.length > 0 ? sortedCities[0] : 'Madurai Central';
+
+    const elGeoName = document.getElementById('geoClusterName');
+    if (elGeoName) elGeoName.textContent = topCity;
+
+    // 7. Recent Activity Feed (Gather from real events)
+    const events = [];
+
+    // User events
+    users.forEach(u => {
+      const d = u.createdAt || u.registeredAt || u.date;
+      events.push({
+        type: 'user',
+        icon: 'person_add',
+        iconBg: 'bg-surface-container-high text-on-surface',
+        title: `New user registered — <strong class="font-semibold">${escapeHtml(u.name || 'Member')}</strong> (${escapeHtml(u.role || 'User')})`,
+        subtitle: u.city ? `Location: ${escapeHtml(u.city)}` : 'Registered user account',
+        timestamp: d,
+        badge: u.status || 'Active',
+        badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+      });
+    });
+
+    // Material events
+    materials.forEach(m => {
+      const d = m.createdAt || m.dateLabel || m.date;
+      const cat = m.category || 'Material';
+      const p = m.purpose || 'Reuse';
+      events.push({
+        type: 'material',
+        icon: 'post_add',
+        iconBg: 'bg-secondary-fixed text-on-secondary-fixed-variant',
+        title: `New material listing created — <strong class="font-semibold">${escapeHtml(m.title || 'Untitled')}</strong>`,
+        subtitle: `Purpose: ${escapeHtml(p)} • Category: ${escapeHtml(cat)}`,
+        timestamp: d,
+        badge: m.status || 'Available',
+        badgeClass: 'bg-surface-container-highest text-on-surface'
+      });
+    });
+
+    // Recycler events
+    recyclers.forEach(r => {
+      const d = r.registeredAt || r.createdAt;
+      const biz = r.bizName || r.name || 'Recycler Hub';
+      const isPending = (r.status || 'pending').toLowerCase() === 'pending';
+      events.push({
+        type: 'recycler',
+        icon: 'domain',
+        iconBg: isPending ? 'bg-error-container text-on-error-container' : 'bg-tertiary-fixed text-on-tertiary-fixed',
+        title: `Recycler registration — <strong class="font-semibold">${escapeHtml(biz)}</strong> (${escapeHtml(r.city || 'Tamil Nadu')})`,
+        subtitle: r.businessType ? `Type: ${escapeHtml(r.businessType)}` : 'Recycler registration',
+        timestamp: d,
+        badge: isPending ? 'Pending Verification' : 'Verified',
+        badgeClass: isPending ? 'bg-error-container text-on-error-container' : 'bg-tertiary-fixed text-on-tertiary-fixed'
+      });
+    });
+
+    // Request events
+    requests.forEach(req => {
+      const d = req.requestDate || req.createdAt || req.date;
+      events.push({
+        type: 'request',
+        icon: 'swap_horiz',
+        iconBg: 'bg-surface-container-high text-secondary',
+        title: `Material request — <strong class="font-semibold">${escapeHtml(req.materialTitle || req.title || 'Material')}</strong>`,
+        subtitle: `Requester: ${escapeHtml(req.requesterName || 'Member')} • Purpose: ${escapeHtml(req.purpose || 'REUSE')}`,
+        timestamp: d,
+        badge: req.status || 'Pending',
+        badgeClass: (req.status || '').toLowerCase() === 'accepted' ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant' : 'bg-secondary-fixed text-on-secondary-fixed-variant'
+      });
+    });
+
+    // Collection Request events
+    collectionRequests.forEach(col => {
+      const d = col.requestDate || col.createdAt || col.date;
+      events.push({
+        type: 'collection',
+        icon: 'recycling',
+        iconBg: 'bg-tertiary-container text-on-tertiary-container',
+        title: `Collection request — <strong class="font-semibold">${escapeHtml(col.materialTitle || col.title || 'Bulk Paper')}</strong>`,
+        subtitle: `Recycler: ${escapeHtml(col.requesterName || 'Hub')} • Status: ${escapeHtml(col.status || 'Scheduled')}`,
+        timestamp: d,
+        badge: col.status || 'Scheduled',
+        badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+      });
+    });
+
+    // Report events
+    reports.forEach(rep => {
+      const d = rep.createdAt || rep.date;
+      events.push({
+        type: 'report',
+        icon: 'flag',
+        iconBg: 'bg-surface-container-highest text-on-surface',
+        title: `Incident report filed — <strong class="font-semibold">${escapeHtml(rep.subject || rep.title || 'Notice')}</strong>`,
+        subtitle: `Category: ${escapeHtml(rep.category || 'Discrepancy')} • Logged by community member`,
+        timestamp: d,
+        badge: rep.status || 'Open',
+        badgeClass: (rep.status || 'open').toLowerCase() === 'resolved' ? 'bg-tertiary-fixed text-on-tertiary-fixed' : 'bg-surface-container-high text-error'
+      });
+    });
+
+    // Sort by timestamp descending
+    events.sort((a, b) => {
+      const timeA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+      const timeB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+      return timeB - timeA;
+    });
+
+    const recentActivityContainer = document.getElementById('recentActivityList');
+    const footerCount = document.getElementById('activityCountFooter');
+
+    if (recentActivityContainer) {
+      if (events.length === 0) {
+        recentActivityContainer.innerHTML = `
+          <div class="py-12 px-space-md text-center bg-surface-container-lowest rounded-lg shadow-sm flex flex-col items-center justify-center">
+            <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-space-sm">
+              <span class="material-symbols-outlined text-[24px]">history</span>
+            </div>
+            <p class="font-headline-sm text-headline-sm text-on-surface text-base">No recent platform activity</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-xs">
+              Recent platform activities will appear here as users register and exchange materials.
+            </p>
+          </div>
+        `;
+        if (footerCount) footerCount.textContent = 'Displaying 0 activities';
+      } else {
+        const topEvents = events.slice(0, 5);
+        let html = '';
+        topEvents.forEach(ev => {
+          const timeLabel = formatRelativeTime(ev.timestamp);
+          html += `
+            <div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors">
+              <div class="flex items-center gap-space-md min-w-0">
+                <div class="w-9 h-9 rounded ${ev.iconBg} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">${ev.icon}</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-body-md text-body-md text-on-surface font-medium truncate">${ev.title}</p>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant truncate">${ev.subtitle}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-space-lg shrink-0 ml- space-md">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${escapeHtml(timeLabel)}</span>
+                <span class="${ev.badgeClass} font-label-sm text-label-sm px-space-sm py-0.5 rounded font-semibold uppercase tracking-wider">${escapeHtml(ev.badge)}</span>
+              </div>
+            </div>
+          `;
+        });
+        recentActivityContainer.innerHTML = html;
+        if (footerCount) footerCount.textContent = `Displaying latest ${topEvents.length} of ${events.length} activities`;
+      }
+    }
+  }
+
+  function bindRoutes() {
+    const routes = {
+      dashboard: '/stitch/admin-dashboard.html',
+      users: '/stitch/user-management.html',
+      materials: '/stitch/material-management.html',
+      'recycler-verification': '/stitch/recycler-verification.html',
+      'admin-login': '/stitch/admin-login.html',
+      requests: '/stitch/request-management.html',
+      reports: '/stitch/reports-complaints.html'
+    };
+    document.querySelectorAll('a[data-path]').forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (routes[path]) {
+        link.setAttribute('href', routes[path]);
+        link.removeAttribute('target');
+      }
+    });
+
+    const adminLogoutLink = document.querySelector('a[data-path="admin-login"]');
+    if (adminLogoutLink) {
+      adminLogoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('bookcycleAdminLoggedIn');
+        localStorage.removeItem('bookcycleAdminUser');
+        window.location.href = '/stitch/admin-login.html';
+      });
+    }
+  }
+
+  // Storage listener for live multi-tab synchronization
+  window.addEventListener('storage', () => {
+    renderDashboard();
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindRoutes();
+      renderDashboard();
+    });
+  } else {
+    bindRoutes();
+    renderDashboard();
+  }
+})();
+</script></div></main><footer class="w-full bg-surface-container-low py-space-xl shadow-[0_-1px_8px_rgba(43,40,37,0.03)]"><div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin text-center text-on-surface-variant font-body-sm text-body-sm">© 2025 BookCycle. All rights reserved.</div></footer></body></html>

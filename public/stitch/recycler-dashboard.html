@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#311300", "secondary": "#855230", "inverse-on-surface": "#f3f0e9", "primary-fixed": "#e8e1dc", "on-secondary": "#ffffff", "outline": "#7d766f", "outline-variant": "#cec5bd", "primary": "#161411", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#304d3f", "error": "#ba1a1a", "surface-container-highest": "#e5e2db", "on-error": "#ffffff", "surface-bright": "#fcf9f2", "background": "#fcf9f2", "surface-variant": "#e5e2db", "surface": "#fcf9f2", "on-surface": "#1c1c18", "tertiary-fixed": "#c9ead8", "on-error-container": "#93000a", "tertiary-container": "#112e22", "surface-container-high": "#ebe8e1", "secondary-fixed": "#ffdbc7", "inverse-primary": "#ccc5c1", "on-primary": "#ffffff", "inverse-surface": "#31312c", "on-surface-variant": "#4c463f", "primary-container": "#2b2825", "on-tertiary-fixed": "#032015", "on-secondary-fixed-variant": "#693b1b", "surface-tint": "#625e5a", "on-background": "#1c1c18", "surface-container-low": "#f6f3ec", "on-primary-fixed-variant": "#4a4643", "on-secondary-container": "#794827", "tertiary": "#00190f", "secondary-container": "#febb90", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#aecebc", "error-container": "#ffdad6", "secondary-fixed-dim": "#fbb88e", "surface-dim": "#dcdad3", "primary-fixed-dim": "#ccc5c1", "surface-container": "#f1eee7", "on-tertiary-container": "#789787", "on-primary-container": "#948f8a", "on-primary-fixed": "#1e1b18" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "3rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-sm": [ "Newsreader" ], "label-lg": [ "Public Sans" ], "headline-md": [ "Newsreader" ], "label-md": [ "Public Sans" ], "body-lg": [ "Public Sans" ], "body-md": [ "Public Sans" ], "display-lg-mobile": [ "Newsreader" ], "label-sm": [ "Public Sans" ], "display-lg": [ "Newsreader" ], "headline-lg": [ "Newsreader" ], "body-sm": [ "Public Sans" ] }, "fontSize": { "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ] } } } };</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Public+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script>
+  (function() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUser = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUser) {
+      window.location.replace("/stitch/recycler-login.html");
+    }
+  })();
+</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto object-contain"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span><span class="hidden sm:inline-block h-4 w-px bg-outline-variant mx-space-xs"></span><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recycler Portal</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-surface-container-high text-on-surface font-bold"><a aria-current="page" class="px-space-sm py-1.5 rounded-lg transition-colors bg-surface-container-high text-on-surface font-bold" data-path="recycler-dashboard" href="#">Dashboard</a><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="collection-requests" href="/stitch/collection-requests.html">Collection Requests</a><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="completed-collections" href="/stitch/completed-collections.html">Completed Collections</a></nav><div class="flex items-center gap-space-md"><div id="headerStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-[14px]">verified</span><span id="headerStatusText">Verified Recycler</span></div><div class="relative group"><button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-space-xs p-1 rounded-full hover:bg-surface-container-high transition-colors focus:outline-none" type="button"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button><div class="absolute right-0 mt-2 w-48 py-space-xs bg-surface-container-lowest rounded-lg shadow-[0_8px_24px_-4px_rgba(43,40,37,0.08)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50"><div class="px-space-md py-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Certified Partner</div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recycler-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Profile</a><div class="h-px bg-outline-variant my-space-xs"></div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors cursor-pointer" href="/stitch/recycler-login.html" id="recyclerLogoutBtn" onclick="handleRecyclerLogout(event)"><span class="material-symbols-outlined text-[18px]">logout</span>Logout</a></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin pt-space-lg pb-space-xl">
+<!-- Editorial Header Section -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg mb-space-xl">
+<div class="max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
+          Recycler Dashboard
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">
+          Manage recyclable academic materials, log intake volumes, and coordinate civic collection schedules.
+        </p>
+</div>
+<!-- Quick Actions Group -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-space-lg py-2.5 rounded hover:bg-primary-container transition-all shadow-sm font-label-lg text-label-lg" data-path="collection-requests" href="/stitch/collection-requests.html">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+<span>Collection Requests</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-surface-container text-on-surface px-space-md py-2.5 rounded hover:bg-surface-container-highest transition-colors shadow-sm font-label-lg text-label-lg" data-path="completed-collections" href="/stitch/completed-collections.html">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+<span>Completed Collections</span>
+</a>
+</div>
+</div>
+<!-- 3 Primary Metric Ledger Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-gutter mb-space-xl">
+<!-- Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Collection Requests</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">pending_actions</span>
+</div>
+<div class="font-headline-lg text-display-lg text-on-surface tracking-tight my-space-xs" id="statCollectionRequests">
+            0
+          </div>
+</div>
+<div class="pt-space-sm bg-surface-container/40 -mx-space-lg -mb-space-lg px-space-lg py-space-xs rounded-b-xl">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Pending owner review or timeslot confirmation
+          </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Scheduled Handover</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">event_available</span>
+</div>
+<div class="font-headline-lg text-display-lg text-on-surface tracking-tight my-space-xs" id="statScheduledHandover">
+            0
+          </div>
+</div>
+<div class="pt-space-sm bg-surface-container/40 -mx-space-lg -mb-space-lg px-space-lg py-space-xs rounded-b-xl">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Handover appointments confirmed on campus
+          </p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col justify-between hover:bg-surface-container transition-colors">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Completed Collections</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">task_alt</span>
+</div>
+<div class="font-headline-lg text-display-lg text-on-surface tracking-tight my-space-xs" id="statCompletedCollections">
+            0
+          </div>
+</div>
+<div class="pt-space-sm bg-surface-container/40 -mx-space-lg -mb-space-lg px-space-lg py-space-xs rounded-b-xl">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Successfully routed to accredited recycling mills
+          </p>
+</div>
+</div>
+</div>
+<!-- Bento Main Layout Grid: Ledger + Profile Manifest -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Activity Ledger (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Header Strip for Ledger -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+                Recent Collection Activity
+              </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Archival tracking register of active and fulfilled campus reclamation parcels.
+              </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant bg-surface-container px-2 py-1 rounded">
+                Live Ledger
+              </span>
+</div>
+</div>
+<!-- Ledger Table Frame -->
+<div class="overflow-x-auto">
+<div class="min-w-[620px]">
+<!-- Ledger Header -->
+<div class="grid grid-cols-12 gap-2 px-space-md py-2.5 bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider rounded-lg mb-space-xs">
+<span class="col-span-4">Item Catalog</span>
+<span class="col-span-3">Drop/Desk Node</span>
+<span class="col-span-3">Status</span>
+<span class="col-span-2 text-right">Action</span>
+</div>
+<!-- Empty State -->
+<div class="py-12 px-space-md text-center bg-surface-container-lowest rounded-lg shadow-sm flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[32px] mb-2">inbox</span>
+<p class="font-body-md text-body-md text-on-surface-variant">No recent collection activity</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Recycler Facility Profile Card (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Recycler Manifest Module -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<!-- Header badge -->
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+              Facility Profile
+            </span>
+<span id="facilityStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span id="facilityStatusText">Approved</span>
+</span>
+</div>
+<!-- Hub Title & Type -->
+<div class="mb-space-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="facilityBizName">
+              Cauvery Paper Reclamation Hub
+            </h2>
+<div class="inline-block mt-1 px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" id="facilityBizType">
+              Paper Recycling Shop
+            </div>
+</div>
+<!-- Data Grid / Specification rows -->
+<div class="flex flex-col gap-space-sm">
+<div class="p-space-sm rounded bg-surface-container-lowest shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">
+                Contact Person
+              </span>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-0.5 block" id="facilityContactPerson">
+                Sundaram K.
+              </span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">
+                Location &amp; Address
+              </span>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-0.5 block" id="facilityLocationPrimary">
+                Industrial Estate, K.Pudur
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="facilityLocationSecondary">
+                Madurai • Tamil Nadu
+              </span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">
+                Registered Contact
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium mt-0.5 block" id="facilityEmail">
+                sundaram@cauverypaper.org
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="facilityPhone">
+                +91 98421 00000
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] mt-space-xl"><div class="max-w-[1280px] mx-auto px-margin py-space-xl"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg pb-space-lg"><div class="flex items-center gap-space-sm"><img alt="Minimal and professional BookCycle brand mark: an open book icon in the center enclosed by a clean circular cycle arrow representing continuous reuse and academic sharing, followed by the BookCycle wordmark. Monochrome dark style (#1C1A18).. Brand logo. - Primary color: #2b2825 - Font: newsreader - Mode: light - Roundness: rounded-sm" class="h-6 w-auto opacity-70 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1V4CKTnwRteP02AEUCO2QRHVVs8qD062OiWuLcMip7pFxly03JhhorQdlF903ojJdu5opT0PqjizCbRjfvTBvyxbnkSimXOJD4Z9JyYcBu3wC4ztaD_6ntzIlxmpC_8OujMquERhSg14yzx5Nix-mgEM3hZ21UyTVgO0DD6ptQwpWlvCRl5TxPew8zFbsCxpWhh3OD4AwkbFrzDdsu7doxXeyZrRsh7cnL2j8Wm-F_kAhU4a-6rODpln50c"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span></div><div class="flex flex-wrap justify-center gap-space-lg font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="recycler-guidelines" href="#">Recycler Guidelines</a><a class="hover:text-on-surface transition-colors" data-path="academic-covenant" href="#">Academic Covenant</a><a class="hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></div></div><div class="pt-space-md text-center md:text-left font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p></div></div></footer>
+<script>
+  (function initRecyclerDashboard() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUserJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUserJson) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    let recycler = null;
+    try {
+      recycler = JSON.parse(currentUserJson);
+    } catch (e) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    if (!recycler || typeof recycler !== "object") {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    // Populate Facility Identity Information
+    const bizNameEl = document.getElementById("facilityBizName");
+    if (bizNameEl && recycler.bizName) {
+      bizNameEl.textContent = recycler.bizName;
+    }
+
+    const bizTypeEl = document.getElementById("facilityBizType");
+    if (bizTypeEl && recycler.businessType) {
+      bizTypeEl.textContent = recycler.businessType;
+    }
+
+    const contactPersonEl = document.getElementById("facilityContactPerson");
+    if (contactPersonEl && (recycler.contactPerson || recycler.contact)) {
+      contactPersonEl.textContent = recycler.contactPerson || recycler.contact;
+    }
+
+    const locPrimaryEl = document.getElementById("facilityLocationPrimary");
+    if (locPrimaryEl) {
+      locPrimaryEl.textContent = recycler.address || recycler.area || "Facility Address";
+    }
+
+    const locSecondaryEl = document.getElementById("facilityLocationSecondary");
+    if (locSecondaryEl) {
+      const parts = [recycler.area, recycler.city].filter(Boolean);
+      locSecondaryEl.textContent = parts.length > 0 ? parts.join(" • ") : "Tamil Nadu";
+    }
+
+    const emailEl = document.getElementById("facilityEmail");
+    if (emailEl && recycler.email) {
+      emailEl.textContent = recycler.email;
+    }
+
+    const phoneEl = document.getElementById("facilityPhone");
+    if (phoneEl && (recycler.mobileNumber || recycler.phone)) {
+      phoneEl.textContent = recycler.mobileNumber || recycler.phone;
+    }
+
+    // Verification Status Badge
+    const status = recycler.status || "Approved";
+    const statusTextEl = document.getElementById("facilityStatusText");
+    const statusBadgeEl = document.getElementById("facilityStatusBadge");
+    const headerStatusText = document.getElementById("headerStatusText");
+
+    if (statusTextEl) {
+      statusTextEl.textContent = status;
+    }
+    if (statusBadgeEl) {
+      if (status.toLowerCase() === "approved") {
+        statusBadgeEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      } else if (status.toLowerCase() === "rejected") {
+        statusBadgeEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wider";
+      } else {
+        statusBadgeEl.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      }
+    }
+
+    if (headerStatusText) {
+      headerStatusText.textContent = status === "Approved" ? "Verified Recycler" : status;
+    }
+
+    // Populate Dynamic Metrics from Collection Requests
+    try {
+      const rawRequests = localStorage.getItem("bookcycleCollectionRequests");
+      const collectionRequests = rawRequests ? JSON.parse(rawRequests) : [];
+      if (Array.isArray(collectionRequests)) {
+        const recyclerEmail = String(recycler.email || "").trim().toLowerCase();
+        const myRequests = collectionRequests.filter(r => {
+          if (!r || typeof r !== "object") return false;
+          const rEmail = (r.recycler && r.recycler.email) ? String(r.recycler.email).trim().toLowerCase() : "";
+          return rEmail === recyclerEmail;
+        });
+
+        const pendingCount = myRequests.filter(r => (r.status || "pending").toLowerCase() === "pending").length;
+        const scheduledCount = myRequests.filter(r => {
+          const s = (r.status || "").toLowerCase();
+          return s === "scheduled" || s === "accepted";
+        }).length;
+        const completedCount = myRequests.filter(r => (r.status || "").toLowerCase() === "completed").length;
+
+        const crEl = document.getElementById("statCollectionRequests");
+        if (crEl) crEl.textContent = String(pendingCount);
+
+        const shEl = document.getElementById("statScheduledHandover");
+        if (shEl) shEl.textContent = String(scheduledCount);
+
+        const ccEl = document.getElementById("statCompletedCollections");
+        if (ccEl) ccEl.textContent = String(completedCount);
+      }
+    } catch (e) {
+      console.error("Error updating collection metrics on dashboard:", e);
+    }
+  })();
+
+  function handleRecyclerLogout(event) {
+    if (event) {
+      event.preventDefault();
+      if (typeof event.stopPropagation === 'function') {
+        event.stopPropagation();
+      }
+      if (typeof event.stopImmediatePropagation === 'function') {
+        event.stopImmediatePropagation();
+      }
+    }
+    try {
+      localStorage.removeItem("bookcycleRecyclerLoggedIn");
+      localStorage.removeItem("bookcycleRecyclerCurrentUser");
+    } catch (e) {
+      console.error("Logout error:", e);
+    }
+    window.location.replace("/stitch/recycler-login.html");
+  }
+
+  const logoutBtn = document.getElementById("recyclerLogoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", handleRecyclerLogout);
+  }
+</script>
+</body></html>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#fcf9f2",
+          "error": "#ba1a1a",
+          "on-secondary-fixed-variant": "#693b1b",
+          "on-tertiary-container": "#789787",
+          "on-primary": "#ffffff",
+          "primary": "#161411",
+          "on-secondary-fixed": "#311300",
+          "outline": "#7d766f",
+          "surface": "#fcf9f2",
+          "tertiary-container": "#112e22",
+          "surface-container": "#f1eee7",
+          "surface-container-high": "#ebe8e1",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#4a4643",
+          "on-surface": "#1c1c18",
+          "inverse-on-surface": "#f3f0e9",
+          "on-error-container": "#93000a",
+          "primary-container": "#2b2825",
+          "surface-container-lowest": "#ffffff",
+          "on-tertiary-fixed-variant": "#304d3f",
+          "surface-container-highest": "#e5e2db",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#31312c",
+          "surface-tint": "#625e5a",
+          "tertiary-fixed-dim": "#aecebc",
+          "secondary": "#855230",
+          "on-tertiary-fixed": "#032015",
+          "on-primary-fixed": "#1e1b18",
+          "on-secondary-container": "#794827",
+          "surface-variant": "#e5e2db",
+          "background": "#fcf9f2",
+          "on-background": "#1c1c18",
+          "on-primary-container": "#948f8a",
+          "tertiary": "#00190f",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed-dim": "#fbb88e",
+          "primary-fixed-dim": "#ccc5c1",
+          "primary-fixed": "#e8e1dc",
+          "outline-variant": "#cec5bd",
+          "tertiary-fixed": "#c9ead8",
+          "inverse-primary": "#ccc5c1",
+          "surface-container-low": "#f6f3ec",
+          "secondary-container": "#febb90",
+          "surface-dim": "#dcdad3",
+          "secondary-fixed": "#ffdbc7",
+          "on-surface-variant": "#4c463f",
+          "on-error": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "Public Sans"
+          ],
+          "headline-sm": [
+            "Newsreader"
+          ],
+          "display-lg-mobile": [
+            "Newsreader"
+          ],
+          "label-sm": [
+            "Public Sans"
+          ],
+          "headline-md": [
+            "Newsreader"
+          ],
+          "headline-lg": [
+            "Newsreader"
+          ],
+          "display-lg": [
+            "Newsreader"
+          ],
+          "body-md": [
+            "Public Sans"
+          ],
+          "body-sm": [
+            "Public Sans"
+          ],
+          "label-lg": [
+            "Public Sans"
+          ],
+          "label-md": [
+            "Public Sans"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script><script>
+  (function checkAdminAuth() {
+    if (localStorage.getItem('bookcycleAdminLoggedIn') !== 'true') {
+      window.location.replace('/stitch/admin-login.html');
+    }
+  })();
+</script>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,40,37,0.05)]"><div class="h-20 max-w-[1280px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><a href="/stitch/admin-dashboard.html" class="flex items-center"><img alt="BookCycle" class="h-8 w-auto object-contain" src="/stitch/bookcycle_logo_original.png"/></a></div><nav class="flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary rounded"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="dashboard" href="/stitch/admin-dashboard.html">Dashboard</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="users" href="/stitch/user-management.html">Users</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="materials" href="/stitch/material-management.html">Materials</a><a aria-current="page" class="font-label-md px-space-sm py-space-xs transition-colors bg-primary text-on-primary rounded" data-path="recycler-verification" href="/stitch/recycler-verification.html">Recyclers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="requests" href="/stitch/request-management.html">Requests</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="reports" href="/stitch/reports-complaints.html">Reports</a></nav></div><div class="flex items-center"><a class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface px-space-xs py-space-xs transition-colors" data-path="admin-login" href="/stitch/admin-login.html">Logout</a></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Content Canvas Container -->
+<div class="max-w-[1280px] w-full mx-auto px-margin-mobile lg:px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="space-y-space-xs">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-serif">
+          Recyclers
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Review and manage registered recyclers.
+        </p>
+</div>
+<div class="hidden">
+<span id="queueDepthCount">0 Audits Due</span>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-sm shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- Status Tabs -->
+<div class="flex flex-wrap items-center gap-space-xs" id="status-filter-group">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-space-xs">Status:</span>
+<button class="px-space-sm py-1 rounded font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-colors" data-filter="all" type="button">
+            All <span class="ml-1 opacity-70" id="countAll">(0)</span>
+</button>
+<button class="px-space-sm py-1 rounded font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" data-filter="pending" type="button">
+            Pending <span class="ml-1 text-secondary font-semibold" id="countPending">(0)</span>
+</button>
+<button class="px-space-sm py-1 rounded font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" data-filter="approved" type="button">
+            Approved <span class="ml-1 opacity-70" id="countApproved">(0)</span>
+</button>
+<button class="px-space-sm py-1 rounded font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" data-filter="rejected" type="button">
+            Rejected <span class="ml-1 opacity-70" id="countRejected">(0)</span>
+</button>
+</div>
+<!-- Location Dropdown Pill -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">City:</span>
+<div class="flex items-center bg-surface-container-high rounded px-space-sm py-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant mr-1">location_on</span>
+<select id="cityFilterSelect" class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs">
+<option value="all">All Cities</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Business Classification Secondary Filter -->
+<div class="pt-space-xs flex flex-wrap items-center gap-space-xs" id="classification-filter-group">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-space-xs">Classification:</span>
+<button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-primary text-on-primary font-semibold shadow-sm cursor-pointer" data-type="all" type="button">
+          All Types
+        </button>
+<button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" data-type="paper" type="button">
+          Paper Recycling Shop
+        </button>
+<button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" data-type="scrap" type="button">
+          Scrap / Recycling Shop
+        </button>
+<button class="px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer" data-type="print" type="button">
+          Xerox / Printing Shop
+        </button>
+</div>
+</div>
+<!-- Split-View Management Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Side: List of Recycler Applicants (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant" id="queueHeaderCount">Recyclers</span>
+</div>
+<!-- List Items -->
+<div class="space-y-space-sm" id="recyclerListContainer"></div>
+</div>
+<!-- Right Side: Active Recycler Verification Review File (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Main Review Dossier Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<!-- Dossier Header -->
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-sm pb-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold" id="dossierStatusBadge">
+                  Pending Verification
+                </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase" id="dossierId">Recycler ID: #REC-2025-089</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-serif pt-1" id="dossierBizName">
+                Green Paper Recovery
+              </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="dossierMeta">
+                Registered on 24 October 2025
+              </p>
+</div>
+</div>
+<!-- Account & Facility Information Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Contact Person</span>
+<p class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">badge</span>
+                <span id="dossierContact">Raj Kumar</span>
+              </p>
+</div>
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Business Type</span>
+<p class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">category</span>
+                <span id="dossierBusinessType">Paper Recycling Shop</span>
+              </p>
+</div>
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Email</span>
+<p class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span>
+                <span id="dossierEmail">contact@greenpaperrecovery.org</span>
+              </p>
+</div>
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Phone Number</span>
+<p class="font-body-md text-body-md text-on-surface font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">call</span>
+                <span id="dossierMobile">+91 98421 98765</span>
+              </p>
+</div>
+<div class="space-y-space-xs md:col-span-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Address</span>
+<p class="font-body-md text-body-md text-on-surface" id="dossierAddress">
+                Plot 18B, Sector 4, Industrial Estate Road, Madurai 625007 (K.Pudur Industrial Estate)
+              </p>
+</div>
+</div>
+<!-- Verification Action Controls -->
+<div class="flex flex-col sm:flex-row items-center justify-end gap-space-md pt-space-md bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<!-- Secondary Action: Reject -->
+<button id="btnOpenReject" class="flex-1 sm:flex-initial px-space-md py-space-sm rounded bg-surface-container text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg font-semibold flex items-center justify-center gap-1" onclick="openRejectDialog()" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                Reject
+              </button>
+<!-- Primary Action: Approve Recycler -->
+<button id="btnOpenApprove" class="flex-1 sm:flex-initial px-space-lg py-space-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-lg text-label-lg font-semibold shadow-sm flex items-center justify-center gap-1" onclick="openApproveDialog()" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                Approve Recycler
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Real Interactive Modal Layer: Approve Dialog -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-space-md bg-primary/40 backdrop-blur-sm" id="approve-dialog">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-lg shadow-xl space-y-space-md animate-in fade-in zoom-in-95 duration-150">
+<div class="flex items-start gap-space-md">
+<div class="p-space-xs bg-tertiary-fixed text-on-tertiary-fixed rounded">
+<span class="material-symbols-outlined text-[28px] leading-none">task_alt</span>
+</div>
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Confirmation Required</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-serif">Approve this recycler?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            After approval, this recycler can access recyclable materials and send collection requests.
+          </p>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded text-body-sm text-on-surface-variant">
+<strong>Selected Applicant:</strong> <span id="approveDialogName">Green Paper Recovery (Madurai, K.Pudur Industrial Estate)</span>
+      </div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md font-medium transition-colors" onclick="document.getElementById('approve-dialog').classList.add('hidden')" type="button">
+          Cancel
+        </button>
+<button id="btnConfirmApprove" class="px-space-lg py-space-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md font-semibold transition-colors" onclick="handleConfirmApprove()" type="button">
+          Approve Recycler
+        </button>
+</div>
+</div>
+</div>
+<!-- Real Interactive Modal Layer: Reject Dialog -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-space-md bg-primary/40 backdrop-blur-sm" id="reject-dialog">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-lg shadow-xl space-y-space-md animate-in fade-in zoom-in-95 duration-150">
+<div class="flex items-start gap-space-md">
+<div class="p-space-xs bg-error-container text-on-error-container rounded">
+<span class="material-symbols-outlined text-[28px] leading-none">warning</span>
+</div>
+<div class="space-y-1">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Reject Recycler</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-serif">Reject this recycler?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Specify the reason for rejection below.
+          </p>
+</div>
+</div>
+<div class="space-y-space-xs">
+<label class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold">
+          Reason for rejection
+        </label>
+<textarea id="rejectReasonTextarea" class="w-full bg-surface-container-low px-space-md py-2 rounded text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Reason for rejection (e.g. Non-accredited recycling shop, Unverifiable business address)" rows="3"></textarea>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded bg-surface-container text-on-surface hover:bg-surface-container-highest font-label-md text-label-md font-medium transition-colors" onclick="document.getElementById('reject-dialog').classList.add('hidden')" type="button">
+          Cancel
+        </button>
+<button id="btnConfirmReject" class="px-space-lg py-space-sm rounded bg-error text-on-error hover:opacity-90 font-label-md text-label-md font-semibold transition-opacity" onclick="handleConfirmReject()" type="button">
+          Reject Recycler
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  const STORAGE_KEY = 'bookcycle_recyclers';
+  let currentFilter = 'all';
+  let currentCityFilter = 'all';
+  let currentTypeFilter = 'all';
+  let selectedId = null;
+  let selectedEmail = null;
+
+  function getRecyclers() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {
+      console.error('Error loading recyclers from localStorage:', e);
+    }
+    return [];
+  }
+
+  function saveRecyclers(recyclers) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recyclers));
+    } catch (e) {
+      console.error('Error saving recyclers to localStorage:', e);
+    }
+  }
+
+  function findRecyclerIndex(recyclers, id, email) {
+    if (!Array.isArray(recyclers)) return -1;
+    if (id) {
+      const idx = recyclers.findIndex(r => r && r.id && String(r.id) === String(id));
+      if (idx !== -1) return idx;
+    }
+    if (email) {
+      const emailLower = String(email).trim().toLowerCase();
+      return recyclers.findIndex(r => r && r.email && String(r.email).trim().toLowerCase() === emailLower);
+    }
+    return -1;
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function formatRelativeDate(isoString) {
+    if (!isoString) return 'Recent';
+    try {
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return String(isoString);
+      const now = new Date();
+      const diffMs = now - d;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins}m ago`;
+      if (diffHours < 24) return `${diffHours}h ago`;
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 7) return `${diffDays}d ago`;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+    } catch (e) {
+      return 'Recent';
+    }
+  }
+
+  function formatFullDate(isoString) {
+    if (!isoString) return '';
+    try {
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return String(isoString);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) {
+      return String(isoString);
+    }
+  }
+
+  function normalizeStatus(status) {
+    const s = String(status || '').trim().toLowerCase();
+    if (s === 'approved' || s === 'verified') return 'Approved';
+    if (s === 'rejected') return 'Rejected';
+    return 'Pending Verification';
+  }
+
+  function getStatusMeta(status) {
+    const norm = normalizeStatus(status);
+    if (norm === 'Approved') {
+      return {
+        badgeText: 'Approved',
+        badgeClass: 'bg-tertiary-fixed text-on-tertiary-fixed font-semibold',
+        dossierText: 'Approved',
+        dossierClass: 'bg-tertiary-fixed text-on-tertiary-fixed font-semibold'
+      };
+    }
+    if (norm === 'Rejected') {
+      return {
+        badgeText: 'Rejected',
+        badgeClass: 'bg-error-container text-on-error-container font-semibold',
+        dossierText: 'Rejected',
+        dossierClass: 'bg-error-container text-on-error-container font-semibold'
+      };
+    }
+    return {
+      badgeText: 'Pending',
+      badgeClass: 'bg-secondary-container text-on-secondary-container font-semibold',
+      dossierText: 'Pending Verification',
+      dossierClass: 'bg-secondary-container text-on-secondary-container font-semibold'
+    };
+  }
+
+  function formatBusinessType(type) {
+    if (!type) return 'Paper Recycling Shop';
+    const t = String(type).trim().toLowerCase();
+    if (t === 'paper_mill' || t.includes('paper')) return 'Paper Recycling Shop';
+    if (t === 'scrap_facility' || t.includes('scrap')) return 'Scrap / Recycling Shop';
+    if (t === 'print_press' || t.includes('print') || t.includes('xerox')) return 'Xerox / Printing Shop';
+    return type;
+  }
+
+  function getFilteredRecyclers(allRecyclers) {
+    return allRecyclers.filter(r => {
+      const norm = normalizeStatus(r.status);
+      if (currentFilter === 'pending' && norm !== 'Pending Verification') return false;
+      if (currentFilter === 'approved' && norm !== 'Approved') return false;
+      if (currentFilter === 'rejected' && norm !== 'Rejected') return false;
+
+      // City filter
+      if (currentCityFilter !== 'all') {
+        const rCity = String(r.city || '').trim().toLowerCase();
+        if (!rCity.includes(currentCityFilter.toLowerCase())) return false;
+      }
+
+      // Classification filter
+      if (currentTypeFilter !== 'all') {
+        const rawType = String(r.businessType || r.type || '').trim().toLowerCase();
+        if (currentTypeFilter === 'paper' && !rawType.includes('paper') && rawType !== '') return false;
+        if (currentTypeFilter === 'scrap' && !rawType.includes('scrap')) return false;
+        if (currentTypeFilter === 'print' && !rawType.includes('print') && !rawType.includes('xerox')) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function populateCityDropdown(allRecyclers) {
+    const citySelect = document.getElementById('cityFilterSelect');
+    if (!citySelect) return;
+    const cities = new Set();
+    allRecyclers.forEach(r => {
+      const c = (r.city || '').trim();
+      if (c) cities.add(c);
+    });
+    const currentVal = citySelect.value || 'all';
+    let optionsHtml = '<option value="all">All Cities</option>';
+    Array.from(cities).sort().forEach(c => {
+      optionsHtml += `<option value="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</option>`;
+    });
+    citySelect.innerHTML = optionsHtml;
+    if (cities.has(currentVal) || currentVal === 'all') {
+      citySelect.value = currentVal;
+    }
+  }
+
+  function updateCounts(allRecyclers) {
+    let pendingCount = 0;
+    let approvedCount = 0;
+    let rejectedCount = 0;
+
+    allRecyclers.forEach(r => {
+      const norm = normalizeStatus(r.status);
+      if (norm === 'Pending Verification') pendingCount++;
+      else if (norm === 'Approved') approvedCount++;
+      else if (norm === 'Rejected') rejectedCount++;
+    });
+
+    const elQueueDepth = document.getElementById('queueDepthCount');
+    if (elQueueDepth) {
+      elQueueDepth.textContent = `${String(pendingCount).padStart(2, '0')} Audits Due`;
+    }
+
+    const elCountAll = document.getElementById('countAll');
+    if (elCountAll) elCountAll.textContent = `(${allRecyclers.length})`;
+
+    const elCountPending = document.getElementById('countPending');
+    if (elCountPending) elCountPending.textContent = `(${pendingCount})`;
+
+    const elCountApproved = document.getElementById('countApproved');
+    if (elCountApproved) elCountApproved.textContent = `(${approvedCount})`;
+
+    const elCountRejected = document.getElementById('countRejected');
+    if (elCountRejected) elCountRejected.textContent = `(${rejectedCount})`;
+  }
+
+  function renderQueue(filteredRecyclers) {
+    const container = document.getElementById('recyclerListContainer');
+    const headerCount = document.getElementById('queueHeaderCount');
+
+    if (headerCount) {
+      headerCount.textContent = `Recyclers (${filteredRecyclers.length})`;
+    }
+
+    if (!container) return;
+
+    if (filteredRecyclers.length === 0) {
+      container.innerHTML = `
+        <div class="py-12 px-space-md text-center bg-surface-container-low rounded-xl shadow-sm flex flex-col items-center justify-center">
+          <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-space-sm">
+            <span class="material-symbols-outlined text-[24px]">verified</span>
+          </div>
+          <p class="font-headline-sm text-headline-sm text-on-surface text-base">No registered recyclers</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-xs">
+            No recycler records found matching the current filter.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = '';
+
+    filteredRecyclers.forEach(r => {
+      const isSelected = (selectedId && r.id && String(r.id) === String(selectedId)) ||
+        (selectedEmail && r.email && String(r.email).trim().toLowerCase() === String(selectedEmail).trim().toLowerCase());
+      const meta = getStatusMeta(r.status);
+      const dateStr = formatRelativeDate(r.registeredAt || r.createdAt);
+      const bizName = r.bizName || r.facilityName || r.name || 'Registered Recycler';
+      const contact = r.contactPerson || r.contact || r.name || 'N/A';
+      const bType = formatBusinessType(r.businessType);
+      const city = r.city || r.area || 'Madurai';
+
+      const card = document.createElement('div');
+      if (isSelected) {
+        card.className = 'p-space-md rounded-xl bg-surface-container-lowest shadow-md transition-all cursor-pointer relative overflow-hidden group';
+        card.innerHTML = `
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+          <div class="flex items-start justify-between gap-space-sm">
+            <div class="space-y-1">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded ${meta.badgeClass}">
+                  ${meta.badgeText}
+                </span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${dateStr}</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">
+                ${escapeHtml(bizName)}
+              </h3>
+              <div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">person</span>
+                <span>${escapeHtml(contact)}</span>
+              </div>
+            </div>
+            <div class="p-1 rounded bg-surface-container-high text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+            </div>
+          </div>
+          <div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+            <span class="bg-surface-container-low px-space-xs py-0.5 rounded">${escapeHtml(bType)}</span>
+            <span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">location_on</span>${escapeHtml(city)}</span>
+          </div>
+        `;
+      } else {
+        card.className = 'p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-space-sm">
+            <div class="space-y-1">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded ${meta.badgeClass}">
+                  ${meta.badgeText}
+                </span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${dateStr}</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">
+                ${escapeHtml(bizName)}
+              </h3>
+              <div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">person</span>
+                <span>${escapeHtml(contact)}</span>
+              </div>
+            </div>
+            <div class="p-1 rounded text-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+            </div>
+          </div>
+          <div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+            <span class="bg-surface-container-high px-space-xs py-0.5 rounded">${escapeHtml(bType)}</span>
+            <span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">location_on</span>${escapeHtml(city)}</span>
+          </div>
+        `;
+      }
+
+      card.addEventListener('click', () => {
+        selectedId = r.id || null;
+        selectedEmail = r.email || null;
+        render();
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  function renderDossier(allRecyclers) {
+    const elStatusBadge = document.getElementById('dossierStatusBadge');
+    const elId = document.getElementById('dossierId');
+    const elBizName = document.getElementById('dossierBizName');
+    const elMeta = document.getElementById('dossierMeta');
+    const elContact = document.getElementById('dossierContact');
+    const elBusinessType = document.getElementById('dossierBusinessType');
+    const elEmail = document.getElementById('dossierEmail');
+    const elMobile = document.getElementById('dossierMobile');
+    const elAddress = document.getElementById('dossierAddress');
+    const btnApprove = document.getElementById('btnOpenApprove');
+    const btnReject = document.getElementById('btnOpenReject');
+
+    const idx = (selectedId || selectedEmail)
+      ? findRecyclerIndex(allRecyclers, selectedId, selectedEmail)
+      : -1;
+    const selectedRecycler = idx !== -1 ? allRecyclers[idx] : null;
+
+    if (!selectedRecycler) {
+      if (elStatusBadge) {
+        elStatusBadge.textContent = 'No Selection';
+        elStatusBadge.className = 'font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold';
+      }
+      if (elId) elId.textContent = 'Dossier #---';
+      if (elBizName) elBizName.textContent = 'No Recycler Selected';
+      if (elMeta) elMeta.textContent = 'Select a recycler from the queue to review verification documents.';
+      if (elContact) elContact.textContent = '—';
+      if (elBusinessType) elBusinessType.textContent = '—';
+      if (elEmail) elEmail.textContent = '—';
+      if (elMobile) elMobile.textContent = '—';
+      if (elAddress) elAddress.textContent = '—';
+      if (btnApprove) {
+        btnApprove.classList.remove('hidden');
+        btnApprove.classList.add('opacity-50', 'pointer-events-none');
+      }
+      if (btnReject) {
+        btnReject.classList.remove('hidden');
+        btnReject.classList.add('opacity-50', 'pointer-events-none');
+      }
+      return;
+    }
+
+    const norm = normalizeStatus(selectedRecycler.status);
+    const meta = getStatusMeta(selectedRecycler.status);
+
+    if (elStatusBadge) {
+      elStatusBadge.textContent = meta.dossierText;
+      elStatusBadge.className = `font-label-sm text-label-sm uppercase tracking-wider px-space-xs py-0.5 rounded ${meta.dossierClass}`;
+    }
+
+    if (elId) {
+      const rawId = selectedRecycler.id || '';
+      const displayId = rawId
+        ? (rawId.startsWith('rec_') ? 'REC-' + rawId.replace('rec_', '') : rawId)
+        : 'REC-2025';
+      elId.textContent = `Recycler ID: #${displayId}`;
+    }
+
+    if (elBizName) {
+      elBizName.textContent = selectedRecycler.bizName || selectedRecycler.facilityName || selectedRecycler.name || 'Registered Recycler';
+    }
+
+    if (elMeta) {
+      const regDate = formatFullDate(selectedRecycler.registeredAt || selectedRecycler.createdAt);
+      if (regDate) {
+        elMeta.textContent = `Registered on ${regDate}`;
+      } else {
+        elMeta.textContent = '';
+      }
+    }
+
+    if (elContact) {
+      elContact.textContent = selectedRecycler.contactPerson || selectedRecycler.contact || selectedRecycler.name || 'N/A';
+    }
+
+    if (elBusinessType) {
+      elBusinessType.textContent = formatBusinessType(selectedRecycler.businessType);
+    }
+
+    if (elEmail) {
+      elEmail.textContent = selectedRecycler.email || 'N/A';
+    }
+
+    if (elMobile) {
+      elMobile.textContent = selectedRecycler.mobileNumber || selectedRecycler.phone || 'N/A';
+    }
+
+    if (elAddress) {
+      const parts = [selectedRecycler.address, selectedRecycler.area, selectedRecycler.city].filter(Boolean);
+      elAddress.textContent = parts.length > 0 ? parts.join(', ') : 'Not provided';
+    }
+
+    // Manage Approve & Reject action buttons based on verification status
+    if (norm === 'Pending Verification') {
+      if (btnApprove) {
+        btnApprove.classList.remove('hidden', 'opacity-50', 'pointer-events-none');
+      }
+      if (btnReject) {
+        btnReject.classList.remove('hidden', 'opacity-50', 'pointer-events-none');
+      }
+    } else {
+      // If already Approved or Rejected, do not show active pending actions to prevent duplicate operations
+      if (btnApprove) {
+        btnApprove.classList.add('hidden');
+      }
+      if (btnReject) {
+        btnReject.classList.add('hidden');
+      }
+    }
+  }
+
+  function render() {
+    const allRecyclers = getRecyclers();
+    populateCityDropdown(allRecyclers);
+    updateCounts(allRecyclers);
+    const filtered = getFilteredRecyclers(allRecyclers);
+
+    if (filtered.length > 0) {
+      const existsInFiltered = (selectedId || selectedEmail) && filtered.some(r => {
+        if (selectedId && r.id && String(r.id) === String(selectedId)) return true;
+        if (selectedEmail && r.email && String(r.email).trim().toLowerCase() === String(selectedEmail).trim().toLowerCase()) return true;
+        return false;
+      });
+      if (!existsInFiltered) {
+        selectedId = filtered[0].id || null;
+        selectedEmail = filtered[0].email || null;
+      }
+    } else {
+      selectedId = null;
+      selectedEmail = null;
+    }
+
+    renderQueue(filtered);
+    renderDossier(allRecyclers);
+  }
+
+  function openApproveDialog() {
+    if (!selectedId && !selectedEmail) return;
+    const allRecyclers = getRecyclers();
+    const idx = findRecyclerIndex(allRecyclers, selectedId, selectedEmail);
+    if (idx === -1) return;
+    const r = allRecyclers[idx];
+    if (normalizeStatus(r.status) !== 'Pending Verification') return;
+
+    const targetEl = document.getElementById('approveDialogName');
+    if (targetEl) {
+      const name = r.bizName || r.facilityName || r.name || 'Recycler';
+      const loc = [r.city, r.area].filter(Boolean).join(', ');
+      targetEl.textContent = `${name}${loc ? ' (' + loc + ')' : ''}`;
+    }
+    const dialog = document.getElementById('approve-dialog');
+    if (dialog) dialog.classList.remove('hidden');
+  }
+
+  function handleConfirmApprove() {
+    if (!selectedId && !selectedEmail) return;
+    // Re-read bookcycle_recyclers from localStorage immediately before modifying it
+    const allRecyclers = getRecyclers();
+    const idx = findRecyclerIndex(allRecyclers, selectedId, selectedEmail);
+    if (idx !== -1) {
+      if (normalizeStatus(allRecyclers[idx].status) === 'Pending Verification') {
+        allRecyclers[idx].status = 'Approved';
+        saveRecyclers(allRecyclers);
+      }
+    }
+    const dialog = document.getElementById('approve-dialog');
+    if (dialog) dialog.classList.add('hidden');
+    render();
+  }
+
+  function openRejectDialog() {
+    if (!selectedId && !selectedEmail) return;
+    const allRecyclers = getRecyclers();
+    const idx = findRecyclerIndex(allRecyclers, selectedId, selectedEmail);
+    if (idx === -1) return;
+    const r = allRecyclers[idx];
+    if (normalizeStatus(r.status) !== 'Pending Verification') return;
+
+    const textarea = document.getElementById('rejectReasonTextarea');
+    if (textarea) textarea.value = '';
+    const dialog = document.getElementById('reject-dialog');
+    if (dialog) dialog.classList.remove('hidden');
+  }
+
+  function handleConfirmReject() {
+    if (!selectedId && !selectedEmail) return;
+    // Re-read bookcycle_recyclers from localStorage immediately before modifying it
+    const allRecyclers = getRecyclers();
+    const idx = findRecyclerIndex(allRecyclers, selectedId, selectedEmail);
+    if (idx !== -1) {
+      if (normalizeStatus(allRecyclers[idx].status) === 'Pending Verification') {
+        allRecyclers[idx].status = 'Rejected';
+        const textarea = document.getElementById('rejectReasonTextarea');
+        if (textarea && textarea.value.trim()) {
+          allRecyclers[idx].rejectionReason = textarea.value.trim();
+        }
+        saveRecyclers(allRecyclers);
+      }
+    }
+    const dialog = document.getElementById('reject-dialog');
+    if (dialog) dialog.classList.add('hidden');
+    render();
+  }
+
+  // Setup status filter buttons
+  document.querySelectorAll('#status-filter-group button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('#status-filter-group button').forEach(btn => {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        btn.classList.add('bg-surface-container-high', 'text-on-surface');
+      });
+      button.classList.remove('bg-surface-container-high', 'text-on-surface');
+      button.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+      currentFilter = button.getAttribute('data-filter') || 'all';
+      render();
+    });
+  });
+
+  // Setup city filter select
+  const citySelect = document.getElementById('cityFilterSelect');
+  if (citySelect) {
+    citySelect.addEventListener('change', () => {
+      currentCityFilter = citySelect.value;
+      render();
+    });
+  }
+
+  // Setup classification filter buttons
+  const classGroup = document.getElementById('classification-filter-group');
+  if (classGroup) {
+    classGroup.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        classGroup.querySelectorAll('button').forEach(b => {
+          b.className = 'px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface hover:bg-surface-container-high transition-colors cursor-pointer';
+        });
+        btn.className = 'px-space-sm py-0.5 rounded font-label-sm text-label-sm bg-primary text-on-primary font-semibold shadow-sm cursor-pointer';
+        currentTypeFilter = btn.getAttribute('data-type') || 'all';
+        render();
+      });
+    });
+  }
+
+  // Bind route links for admin navigation
+  function bindRoutes() {
+    const routes = {
+      dashboard: '/stitch/admin-dashboard.html',
+      users: '/stitch/user-management.html',
+      materials: '/stitch/material-management.html',
+      'recycler-verification': '/stitch/recycler-verification.html',
+      requests: '/stitch/request-management.html',
+      reports: '/stitch/reports-complaints.html',
+      'admin-login': '/stitch/admin-login.html'
+    };
+    document.querySelectorAll('[data-path]').forEach(link => {
+      const path = link.getAttribute('data-path');
+      if (routes[path]) link.setAttribute('href', routes[path]);
+    });
+
+    const adminLogoutLink = document.querySelector('a[data-path="admin-login"]');
+    if (adminLogoutLink) {
+      adminLogoutLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('bookcycleAdminLoggedIn');
+        localStorage.removeItem('bookcycleAdminUser');
+        window.location.href = '/stitch/admin-login.html';
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindRoutes();
+      render();
+    });
+  } else {
+    bindRoutes();
+    render();
+  }
+</script></main><footer class="w-full bg-surface-container-low py-space-xl shadow-[0_-1px_8px_rgba(43,40,37,0.03)]"><div class="max-w-[1280px] mx-auto px-margin-mobile lg:px-margin text-center text-on-surface-variant font-body-sm text-body-sm">© 2025 BookCycle. All rights reserved.</div></footer></body></html>

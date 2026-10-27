@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_blank" name="shell-type">
+  <title>BookCycle — Log in / Sign up</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#161411",
+            "on-tertiary-fixed": "#032015",
+            "surface-bright": "#fcf9f2",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#31312c",
+            "on-tertiary-fixed-variant": "#304d3f",
+            "surface-container-low": "#f6f3ec",
+            "inverse-primary": "#ccc5c1",
+            "on-primary-container": "#948f8a",
+            "secondary-container": "#febb90",
+            "surface-dim": "#dcdad3",
+            "surface": "#fcf9f2",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#311300",
+            "secondary-fixed": "#ffdbc7",
+            "surface-container": "#f1eee7",
+            "on-primary-fixed-variant": "#4a4643",
+            "on-primary-fixed": "#1e1b18",
+            "error": "#ba1a1a",
+            "outline-variant": "#cec5bd",
+            "inverse-on-surface": "#f3f0e9",
+            "surface-variant": "#e5e2db",
+            "tertiary-fixed-dim": "#aecebc",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#4c463f",
+            "on-surface": "#1c1c18",
+            "outline": "#7d766f",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#789787",
+            "secondary": "#855230",
+            "on-secondary-fixed-variant": "#693b1b",
+            "tertiary-container": "#112e22",
+            "primary-container": "#2b2825",
+            "on-background": "#1c1c18",
+            "background": "#fcf9f2",
+            "primary-fixed-dim": "#ccc5c1",
+            "surface-container-highest": "#e5e2db",
+            "tertiary-fixed": "#c9ead8",
+            "tertiary": "#00190f",
+            "on-primary": "#ffffff",
+            "surface-tint": "#625e5a",
+            "on-secondary-container": "#794827",
+            "primary-fixed": "#e8e1dc",
+            "surface-container-high": "#ebe8e1",
+            "secondary-fixed-dim": "#fbb88e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "3rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Newsreader"],
+            "body-sm": ["Public Sans"],
+            "display-lg": ["Newsreader"],
+            "headline-sm": ["Newsreader"],
+            "body-lg": ["Public Sans"],
+            "body-md": ["Public Sans"],
+            "label-md": ["Public Sans"],
+            "label-lg": ["Public Sans"],
+            "headline-lg": ["Newsreader"],
+            "label-sm": ["Public Sans"],
+            "display-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.005em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="w-full bg-surface/95 backdrop-blur-md border-b border-outline-variant/40 sticky top-0 z-50">
+    <div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between">
+      <a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="/stitch/home.html">
+        <img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto block">
+      </a>
+      <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1.5" data-path="home" href="/stitch/home.html">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Top Archival Strip -->
+  <div class="w-full bg-surface-container-high py-2 px-margin-mobile md:px-gutter lg:px-margin">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+        <span>Academic Identity &amp; Access</span>
+        <span class="text-outline-variant">•</span>
+        <span class="text-on-surface font-medium">Gateway</span>
+      </div>
+      <div>
+        <span>Unified Account Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="w-full max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-12 md:py-16 flex-grow flex flex-col items-center justify-center">
+
+    <!-- Heading & Supporting text -->
+    <div class="text-center mb-10 max-w-xl">
+      <h1 class="font-headline-lg text-headline-lg text-on-surface font-medium tracking-tight mb-3">Log in / Sign up</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Choose your account type to continue.</p>
+    </div>
+
+    <!-- Role Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl items-stretch">
+
+      <!-- CARD 1 — USER -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 sm:p-8 flex flex-col items-center text-center shadow-sm hover:border-outline-variant transition-all">
+        <div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-5 text-primary">
+          <span class="material-symbols-outlined text-3xl">person</span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">User</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow leading-relaxed">Find, share and manage educational materials</p>
+        <div class="w-full flex flex-col gap-3 mt-auto">
+          <a class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors flex items-center justify-center shadow-sm" data-path="login" href="/stitch/login.html">
+            Log in
+          </a>
+          <a class="w-full bg-surface-container-lowest hover:bg-surface-container text-on-surface border border-outline-variant/80 font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors flex items-center justify-center" data-path="register" href="/stitch/register.html">
+            Sign up
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD 2 — RECYCLER -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 sm:p-8 flex flex-col items-center text-center shadow-sm hover:border-outline-variant transition-all">
+        <div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-5 text-primary">
+          <span class="material-symbols-outlined text-3xl">recycling</span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Recycler</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow leading-relaxed">Collect recyclable educational paper materials</p>
+        <div class="w-full flex flex-col gap-3 mt-auto">
+          <a class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors flex items-center justify-center shadow-sm" data-path="recycler-login" href="/stitch/recycler-login.html">
+            Log in
+          </a>
+          <a class="w-full bg-surface-container-lowest hover:bg-surface-container text-on-surface border border-outline-variant/80 font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors flex items-center justify-center" data-path="recycler-registration" href="/stitch/recycler-registration.html">
+            Sign up
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD 3 — ADMIN -->
+      <div class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-6 sm:p-8 flex flex-col items-center text-center shadow-sm hover:border-outline-variant transition-all">
+        <div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center mb-5 text-primary">
+          <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Admin</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow leading-relaxed">Manage users, materials and recycler verification</p>
+        <div class="w-full flex flex-col gap-3 mt-auto">
+          <a class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 px-4 rounded-lg transition-colors flex items-center justify-center shadow-sm" data-path="admin-login" href="/stitch/admin-login.html">
+            Admin Login
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-surface-container border-t border-outline-variant/30 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin text-center">
+      <p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const routes = {
+        home: "/stitch/home.html",
+        login: "/stitch/login.html",
+        register: "/stitch/register.html",
+        "recycler-login": "/stitch/recycler-login.html",
+        "recycler-registration": "/stitch/recycler-registration.html",
+        "admin-login": "/stitch/admin-login.html"
+      };
+
+      document.querySelectorAll("a[data-path]").forEach(function (link) {
+        const path = link.getAttribute("data-path");
+        if (routes[path]) {
+          link.setAttribute("href", routes[path]);
+          link.removeAttribute("target");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

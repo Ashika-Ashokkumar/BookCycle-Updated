@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#311300", "secondary": "#855230", "inverse-on-surface": "#f3f0e9", "primary-fixed": "#e8e1dc", "on-secondary": "#ffffff", "outline": "#7d766f", "outline-variant": "#cec5bd", "primary": "#161411", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#304d3f", "error": "#ba1a1a", "surface-container-highest": "#e5e2db", "on-error": "#ffffff", "surface-bright": "#fcf9f2", "background": "#fcf9f2", "surface-variant": "#e5e2db", "surface": "#fcf9f2", "on-surface": "#1c1c18", "tertiary-fixed": "#c9ead8", "on-error-container": "#93000a", "tertiary-container": "#112e22", "surface-container-high": "#ebe8e1", "secondary-fixed": "#ffdbc7", "inverse-primary": "#ccc5c1", "on-primary": "#ffffff", "inverse-surface": "#31312c", "on-surface-variant": "#4c463f", "primary-container": "#2b2825", "on-tertiary-fixed": "#032015", "on-secondary-fixed-variant": "#693b1b", "surface-tint": "#625e5a", "on-background": "#1c1c18", "surface-container-low": "#f6f3ec", "on-primary-fixed-variant": "#4a4643", "on-secondary-container": "#794827", "tertiary": "#00190f", "secondary-container": "#febb90", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#aecebc", "error-container": "#ffdad6", "secondary-fixed-dim": "#fbb88e", "surface-dim": "#dcdad3", "primary-fixed-dim": "#ccc5c1", "surface-container": "#f1eee7", "on-tertiary-container": "#789787", "on-primary-container": "#948f8a", "on-primary-fixed": "#1e1b18" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "3rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-sm": [ "Newsreader" ], "label-lg": [ "Public Sans" ], "headline-md": [ "Newsreader" ], "label-md": [ "Public Sans" ], "body-lg": [ "Public Sans" ], "body-md": [ "Public Sans" ], "display-lg-mobile": [ "Newsreader" ], "label-sm": [ "Public Sans" ], "display-lg": [ "Newsreader" ], "headline-lg": [ "Newsreader" ], "body-sm": [ "Public Sans" ] }, "fontSize": { "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.005em", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "display-lg": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "500" } ], "body-sm": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ] } } } };</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Public+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script>
+  (function() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUser = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUser) {
+      window.location.replace("/stitch/recycler-login.html");
+    }
+  })();
+</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto object-contain"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span><span class="hidden sm:inline-block h-4 w-px bg-outline-variant mx-space-xs"></span><span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recycler Portal</span></div><nav class="hidden lg:flex items-center gap-space-sm" data-active-classes="bg-surface-container-high text-on-surface font-bold"><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recycler-dashboard" href="/stitch/recycler-dashboard.html">Dashboard</a><a aria-current="page" class="px-space-sm py-1.5 rounded-lg transition-colors bg-surface-container-high text-on-surface font-bold" data-path="collection-requests" href="/stitch/collection-requests.html">Collection Requests</a><a class="px-space-sm py-1.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="completed-collections" href="/stitch/completed-collections.html">Completed Collections</a></nav><div class="flex items-center gap-space-md"><div id="headerStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider"><span class="material-symbols-outlined text-[14px]">verified</span><span id="headerStatusText">Verified Recycler</span></div><div class="relative group"><button aria-expanded="false" aria-haspopup="true" class="flex items-center gap-space-xs p-1 rounded-full hover:bg-surface-container-high transition-colors focus:outline-none" type="button"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span></button><div class="absolute right-0 mt-2 w-48 py-space-xs bg-surface-container-lowest rounded-lg shadow-[0_8px_24px_-4px_rgba(43,40,37,0.08)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50"><div class="px-space-md py-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Certified Partner</div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recycler-profile" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>Profile</a><div class="h-px bg-outline-variant my-space-xs"></div><a class="flex items-center gap-space-sm px-space-md py-space-sm font-label-lg text-label-lg text-error hover:bg-error-container hover:text-on-error-container transition-colors cursor-pointer" href="/stitch/recycler-login.html" id="recyclerLogoutBtn" onclick="handleRecyclerLogout(event)"><span class="material-symbols-outlined text-[18px]">logout</span>Logout</a></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive State Management Script -->
+<script>
+    function setWorkflowState(state) {
+      const states = ['initial', 'sent', 'accepted', 'rejected', 'scheduled'];
+      states.forEach(s => {
+        const el = document.getElementById('state-panel-' + s);
+        if (el) el.classList.add('hidden');
+      });
+      const activeEl = document.getElementById('state-panel-' + state);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      // Update Timeline Indicators
+      const stepNodes = document.querySelectorAll('[data-step-node]');
+      const stateMap = {
+        'initial': 0,
+        'sent': 1,
+        'rejected': 2,
+        'accepted': 2,
+        'scheduled': 3
+      };
+      const activeLevel = stateMap[state] || 0;
+
+      stepNodes.forEach((node, idx) => {
+        if (idx <= activeLevel) {
+          node.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          node.classList.add('bg-primary', 'text-on-primary');
+        } else {
+          node.classList.remove('bg-primary', 'text-on-primary');
+          node.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        }
+      });
+
+      if (window.currentRequestId && (state === 'accepted' || state === 'rejected')) {
+        try {
+          const raw = localStorage.getItem("bookcycleCollectionRequests");
+          if (raw) {
+            const list = JSON.parse(raw);
+            if (Array.isArray(list)) {
+              const req = list.find(r => r && String(r.id) === String(window.currentRequestId));
+              if (req) {
+                req.status = state === 'accepted' ? 'Accepted' : 'Rejected';
+                req.updatedAt = new Date().toISOString();
+                localStorage.setItem("bookcycleCollectionRequests", JSON.stringify(list));
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function selectMethod(method) {
+      const p = document.getElementById('pickup-radio');
+      const m = document.getElementById('meet-radio');
+      const pBox = document.getElementById('pickup-box');
+      const mBox = document.getElementById('meet-box');
+      const dtContainer = document.getElementById('schedDateTimeContainer');
+
+      const isPickup = method === 'pickup';
+
+      if (isPickup) {
+        if (p) p.checked = true;
+        if (pBox) {
+          pBox.classList.add('bg-surface-container-highest', 'text-on-surface');
+          pBox.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        }
+        if (mBox) {
+          mBox.classList.remove('bg-surface-container-highest', 'text-on-surface');
+          mBox.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+        if (dtContainer) {
+          dtContainer.classList.remove('hidden');
+          dtContainer.style.display = '';
+        }
+      } else {
+        if (m) m.checked = true;
+        if (mBox) {
+          mBox.classList.add('bg-surface-container-highest', 'text-on-surface');
+          mBox.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        }
+        if (pBox) {
+          pBox.classList.remove('bg-surface-container-highest', 'text-on-surface');
+          pBox.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+        if (dtContainer) {
+          dtContainer.classList.add('hidden');
+          dtContainer.style.display = 'none';
+        }
+      }
+    }
+    window.selectMethod = selectMethod;
+  </script>
+<!-- Top Archival Header Bar -->
+<section id="topArchivalHeader" class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin py-space-lg">
+<!-- Top Action / Nav Rail -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg border-b border-outline-variant/30">
+<div>
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors mb-space-sm group" data-path="recyclable-materials" href="/stitch/recyclable-materials.html">
+<span class="material-symbols-outlined text-[16px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Back to Recyclable Materials</span>
+</a>
+<div class="flex items-center gap-space-md mt-space-xs flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Collection Request</h1>
+<span class="inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider bg-tertiary-fixed text-on-tertiary-fixed font-bold">
+            RECYCLE
+          </span>
+<span id="catalogIdBadge" class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant bg-surface-container-high px-2.5 py-1 rounded-lg">
+            Catalog ID: BC-MDU-2025-884
+          </span>
+</div>
+</div>
+<!-- Recycler Entity Verification Pill -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-xl self-start md:self-auto shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">corporate_fare</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Requesting As</span>
+<span id="requestingAsName" class="font-label-lg text-label-lg text-on-surface font-semibold">Cauvery Paper Reclamation Hub</span>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed-variant text-[18px] ml-space-xs" title="Official Partner">verified</span>
+</div>
+</div>
+<!-- State Simulation Toolbar for Reviewers -->
+<div class="mt-space-md p-space-sm bg-surface-container-high rounded-lg flex items-center justify-between flex-wrap gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">tune</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold">Simulation States:</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="setWorkflowState('initial')">1. Initial</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="setWorkflowState('sent')">2. Request Sent (Pending)</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="setWorkflowState('accepted')">3. Accepted (Schedule)</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="setWorkflowState('rejected')">4. Rejected</button>
+<button class="px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary transition-colors" onclick="setWorkflowState('scheduled')">5. Scheduled</button>
+</div>
+</div>
+</section>
+<!-- Empty / Not-Found State Container -->
+<section id="emptyMaterialState" class="hidden w-full max-w-[800px] mx-auto px-margin-mobile md:px-margin py-space-xl text-center">
+  <div class="bg-surface-container-low rounded-2xl p-space-xl flex flex-col items-center gap-space-md shadow-sm border border-outline-variant/30">
+    <div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+      <span class="material-symbols-outlined text-[32px]">recycling</span>
+    </div>
+    <div class="space-y-space-xs">
+      <h2 id="emptyStateTitle" class="font-headline-md text-headline-md text-on-surface">No Recyclable Material Selected</h2>
+      <p id="emptyStateDesc" class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+        Please select a valid recyclable material from the catalog to initiate or view a collection request.
+      </p>
+    </div>
+    <a href="/stitch/recyclable-materials.html" class="inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+      <span>Browse Recyclable Materials</span>
+    </a>
+  </div>
+</section>
+<!-- Main Content Mosaic / Split Layout -->
+<main id="mainWorkflowContent" class="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin pb-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Material Specification & Owner Stewardship (7 Columns) -->
+<section class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Primary Catalog Card -->
+<article class="bg-surface-container-low rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm flex-wrap">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px] text-secondary">inventory_2</span>
+<span id="categoryLabel">Category: Scholarly Paper Ephemera</span>
+</div>
+<span id="materialBatchBadge" class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase font-semibold">
+                Single Batch
+              </span>
+</div>
+<h2 id="materialTitle" class="font-headline-md text-headline-md text-on-surface mt-space-xs tracking-tight">
+                  Old Xerox Printouts
+                </h2>
+<p id="materialDescription" class="font-body-md text-body-md text-on-surface-variant mt-space-sm leading-relaxed">
+                  Collection of semester revision study packs, course slide printouts, and mock test papers. All clean white paper, unlaminated, suitable for pulping and re-milling.
+                </p>
+</div>
+<!-- Quick Key Metrics Callouts -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Quantity Count</span>
+<span id="materialQuantity" class="font-headline-sm text-headline-sm text-secondary font-bold">40 Xerox / Printouts</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Target Purpose</span>
+<span id="targetPurpose" class="font-label-lg text-label-lg text-tertiary-container uppercase tracking-wider font-bold">RECYCLE ONLY</span>
+</div>
+</div>
+<!-- Archival Taxonomy Breakdown Table -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm mt-space-xs">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-space-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">description</span>
+              Archival Material Manifest
+            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-y-space-sm gap-x-space-lg text-body-sm">
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-2 rounded">
+<span class="text-on-surface-variant font-label-md text-label-md">Material Type</span>
+<span id="manifestCategory" class="font-label-lg text-label-lg text-on-surface font-semibold">Xerox / Printouts</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-2 rounded">
+<span class="text-on-surface-variant font-label-md text-label-md">Current Condition</span>
+<span id="manifestCondition" class="font-label-lg text-label-lg text-on-surface font-semibold">Used</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-2 rounded">
+<span class="text-on-surface-variant font-label-md text-label-md">Listed Date</span>
+<span id="manifestDate" class="font-label-lg text-label-lg text-on-surface font-semibold">October 24, 2025</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-2 rounded">
+<span class="text-on-surface-variant font-label-md text-label-md">Batch Status</span>
+<span id="manifestStatus" class="font-label-lg text-label-lg text-secondary font-semibold">Ready for Handover</span>
+</div>
+<div class="flex items-center justify-between py-1 bg-surface-container-low px-2 rounded sm:col-span-2">
+<span class="text-on-surface-variant font-label-md text-label-md">Location Sector</span>
+<span id="manifestLocation" class="font-label-lg text-label-lg text-on-surface font-semibold">Madurai — Anna Nagar Sector 3</span>
+</div>
+</div>
+</div>
+<!-- Environmental Preservation Spark Graphic (Pulping potential) -->
+<div class="bg-surface-container p-space-md rounded-lg flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]">water_drop</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Cellulose Reclamation Assessment</h4>
+<p id="celluloseAssessment" class="font-body-sm text-body-sm text-on-surface-variant leading-normal">
+                40 standard untreated course prints yield 100% clean post-consumer pulp fiber, avoiding de-inking solvent toxicity during regional reprocessing.
+              </p>
+</div>
+</div>
+</article>
+<!-- Material Owner & Privacy Covenant Card -->
+<article class="bg-surface-container-low rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">person_shield</span>
+<span>Owner &amp; Custody Information</span>
+</h3>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Protected
+            </span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div id="ownerAvatar" class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-on-surface font-bold">
+                CM
+              </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span id="ownerName" class="font-label-lg text-label-lg text-on-surface font-bold">Community Member</span>
+<span id="ownerRoleBadge" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-semibold tracking-wider">
+<span class="material-symbols-outlined text-[12px]">verified</span> <span id="ownerRoleText">Verified Campus Scholar</span>
+                  </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">pin_drop</span>
+                  <span id="ownerLocationText">Anna Nagar, Madurai (Near Central Library)</span>
+                </p>
+</div>
+</div>
+<div class="bg-surface-container px-space-sm py-1.5 rounded text-right self-stretch md:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Covenant Status</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Anonymized by Protocol</span>
+</div>
+</div>
+<!-- Academic Privacy Covenant Notice -->
+<div class="bg-secondary-fixed/40 p-space-md rounded-lg text-on-secondary-fixed flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">policy</span>
+<div class="text-body-sm">
+<p class="font-label-md text-label-md font-semibold text-on-secondary-fixed-variant uppercase tracking-wider mb-0.5">
+                Privacy Covenant Assurance
+              </p>
+<p class="text-on-secondary-fixed text-body-sm leading-relaxed">
+                In strict accordance with the BookCycle Academic Covenant, direct contact coordinates and exact doorstep room identifiers remain securely encrypted until the community owner expressly approves your collection request.
+              </p>
+</div>
+</div>
+</article>
+<!-- Static Regional Context Visual / Map Card -->
+<article class="bg-surface-container-low rounded-xl shadow-sm p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">General Pickup Region</span>
+<span id="regionHeaderLocation" class="font-label-sm text-label-sm text-on-surface font-semibold">Madurai District • Region 03</span>
+</div>
+<div class="w-full h-44 bg-cover bg-center rounded-lg relative overflow-hidden shadow-inner flex items-end p-space-sm" data-location="Anna Nagar, Madurai, Tamil Nadu, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHoHL5ftAb_2MLygeA0Xw_H7VYne0z8NEgoF2wCU7o7XHPhwyYxXwpJ48FatCM9LkbAJXV4yU63V55aEwg9bVSE51hF5Lv3rfm-wUxT5__aspuvvSMtGlLZgYRUA44BeSCRjLDS3V06j2bjg4jIJv6ggRRA9qrfPXLbwWaQjLfL5UUuZuZ1nxZjkQ2-aTagGbUD23wnYniChl-cDjjLPR_kL8fnLuOrev5IwQWaJmGIrOhIfi-jNRWCQ')">
+<div class="bg-surface/90 backdrop-blur-sm px-space-md py-1.5 rounded shadow-sm text-on-surface font-label-sm text-label-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">share_location</span>
+<span id="locationRadius">Radius: Anna Nagar ~1.2 km from Central Academic Zone</span>
+</div>
+</div>
+</article>
+</section>
+<!-- RIGHT COLUMN: Workflow Lifecycle & Request Engine (5 Columns) -->
+<section class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Visual Workflow Lifecycle Tracker Card -->
+<article class="bg-surface-container-low rounded-xl shadow-sm p-space-lg">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant block mb-space-sm">
+            Operational Lifecycle
+          </span>
+<div class="flex items-center justify-between relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 w-full bg-surface-container-highest -z-0"></div>
+<div class="flex flex-col items-center z-10 gap-1">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold shadow-sm" data-step-node="">
+                1
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Request</span>
+</div>
+<div class="flex flex-col items-center z-10 gap-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold shadow-sm" data-step-node="">
+                2
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Review</span>
+</div>
+<div class="flex flex-col items-center z-10 gap-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold shadow-sm" data-step-node="">
+                3
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Decision</span>
+</div>
+<div class="flex flex-col items-center z-10 gap-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold shadow-sm" data-step-node="">
+                4
+              </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Handover</span>
+</div>
+</div>
+</article>
+<!-- DYNAMIC WORKFLOW PANELS -->
+<!-- STATE 1: INITIAL STATE (Ready to Send) -->
+<article class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md" id="state-panel-initial">
+<div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+              Pending Initiation
+            </span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-sm tracking-tight">
+              Request Collection
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+              You are requesting to collect this recyclable material under registered educational reclamation terms.
+            </p>
+</div>
+<!-- Manifest Recap Box -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Collection Summary Recap</span>
+<div class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-space-xs flex-wrap">
+<span id="recapTitle">Old Xerox Printouts</span>
+<span class="text-outline-variant">•</span>
+<span id="recapQuantity" class="text-secondary">40 Xerox / Printouts</span>
+<span class="text-outline-variant">•</span>
+<span id="recapCity">Madurai</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Batch: Ready for physical assessment and dry pulp transfer.
+            </p>
+</div>
+<!-- Mandatory Non-Commercial Protocol -->
+<div class="p-space-sm bg-surface-container rounded-lg flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm">
+              Non-commercial protocol applies: No fees or cash transactions may occur during physical item reclamation.
+            </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-col sm:flex-row gap-space-sm pt-space-xs">
+<button id="sendRequestBtn" class="flex-1 inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm transition-colors cursor-pointer" onclick="handleSendCollectionRequest(event)" type="button">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send Collection Request</span>
+</button>
+<a class="inline-flex items-center justify-center py-3 px-space-md bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg rounded-lg transition-colors text-center" data-path="recyclable-materials" href="/stitch/recyclable-materials.html">
+              Cancel
+            </a>
+</div>
+</article>
+<!-- STATE 2: SENT STATE (Pending Response) -->
+<article class="hidden bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md" id="state-panel-sent">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase font-bold tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span> Pending Owner Approval
+            </span>
+<span id="sentRequestTimestamp" class="font-label-sm text-label-sm text-on-surface-variant">Today, 02:40 PM</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[22px]">mark_email_read</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Collection Request Sent</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+                The material owner has been notified of your intent to collect. You will receive an automated dispatch update when the request is accepted or rejected.
+              </p>
+</div>
+</div>
+<div class="p-space-md bg-surface-container rounded-lg space-y-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block">What Happens Next?</span>
+<ul class="font-body-sm text-body-sm text-on-surface space-y-1.5 list-disc pl-4">
+<li>The verified campus scholar evaluates your certified recycler credentials.</li>
+<li>Upon acceptance, physical collection times and precise handover coordinates unlock.</li>
+<li>Expected owner response window: typically under 24 hours.</li>
+</ul>
+</div>
+<!-- Actions for Sent State -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex flex-col sm:flex-row gap-space-sm">
+  <button id="acceptCollectionReqBtn" class="flex-1 inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm transition-colors cursor-pointer" type="button">
+    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+    <span>Accept Collection Request</span>
+  </button>
+  <button id="rejectCollectionReqBtn" class="inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-error-container hover:bg-error/20 text-on-error-container font-label-lg text-label-lg rounded-lg transition-colors cursor-pointer" type="button">
+    <span class="material-symbols-outlined text-[18px]">cancel</span>
+    <span>Reject</span>
+  </button>
+</div>
+<a class="w-full inline-flex items-center justify-center gap-space-xs py-2.5 px-space-md bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg transition-colors text-center" data-path="collection-requests" href="/stitch/collection-requests.html">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+<span>Back to Collection Requests</span>
+</a>
+</div>
+</article>
+<!-- STATE 3: ACCEPTED & SCHEDULING (Active upon acceptance) -->
+<article class="hidden bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md" id="state-panel-accepted">
+<!-- Acceptance Banner -->
+<div class="bg-tertiary-fixed p-space-md rounded-lg flex items-center gap-space-md text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[28px] shrink-0">check_circle</span>
+<div>
+<h4 class="font-label-lg text-label-lg font-bold">Status: Accepted</h4>
+<p class="font-body-sm text-body-sm">
+                The owner has accepted your collection request. Please specify your scheduling logistics below.
+              </p>
+</div>
+</div>
+<!-- Scheduling Form -->
+<form id="scheduleForm" class="flex flex-col gap-space-md" onsubmit="handleScheduleCollection(event)">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Schedule Collection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Designate direct physical pickup parameters.
+              </p>
+</div>
+<!-- Collection Method Selector -->
+<div>
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs">
+                Collection Method
+              </label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="cursor-pointer bg-surface-container-highest text-on-surface p-space-sm rounded-lg flex items-start gap-space-xs transition-colors" id="pickup-box" onclick="selectMethod('pickup')">
+<input checked="" class="mt-1 accent-primary" id="pickup-radio" name="method" type="radio" value="pickup" onchange="selectMethod('pickup')"/>
+<div>
+<span class="font-label-md text-label-md font-bold block">Pickup at Owner Location</span>
+<span id="schedPickupArea" class="font-body-sm text-body-sm text-on-surface-variant">Anna Nagar Sector 3</span>
+</div>
+</div>
+<div class="cursor-pointer bg-surface-container-low text-on-surface-variant p-space-sm rounded-lg flex items-start gap-space-xs transition-colors" id="meet-box" onclick="selectMethod('courier')">
+<input class="mt-1 accent-primary" id="meet-radio" name="method" type="radio" value="courier" onchange="selectMethod('courier')"/>
+<div>
+<span class="font-label-md text-label-md font-bold block text-on-surface">Courier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dispatch via courier</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Date and Time Picker Columns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="schedDateTimeContainer">
+<div>
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs" for="sched-date">
+                  Preferred Date
+                </label>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface px-3 py-2 rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="sched-date" type="text" value="Oct 26, 2025"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-on-surface-variant text-[18px]">calendar_month</span>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs" for="sched-time">
+                  Preferred Time
+                </label>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface px-3 py-2 rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="sched-time" type="text" value="04:30 PM"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-on-surface-variant text-[18px]">schedule</span>
+</div>
+</div>
+</div>
+<!-- Collection Instructions / Field Notes -->
+<div>
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-xs" for="sched-notes">
+                Collection Notes &amp; Preparation Instructions
+              </label>
+<textarea class="w-full bg-surface-container-low text-on-surface p-3 rounded-lg font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-sm" id="sched-notes" rows="2">Please have papers bundled or tied with twine for quick collection.</textarea>
+</div>
+<!-- Handover Policy Notice -->
+<div class="bg-surface-container-high p-space-sm rounded-lg flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Direct handover only. BookCycle does not operate commercial delivery or shipping services. Verified recyclers execute collection in person.
+              </p>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm transition-colors cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Confirm Collection Schedule</span>
+</button>
+</form>
+</article>
+<!-- STATE 4: REJECTED STATE -->
+<article class="hidden bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md" id="state-panel-rejected">
+<div class="bg-error-container p-space-md rounded-lg flex items-start gap-space-md text-on-error-container">
+<span class="material-symbols-outlined text-[28px] shrink-0">cancel</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold">Status: Rejected</h4>
+<p class="font-body-md text-body-md mt-1">
+                The collection request was not accepted by the material owner.
+              </p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Materials may be allocated to peer local community archives or re-routed for local academic reuse. Your recycler profile standing remains completely unaffected.
+          </p>
+<a class="w-full inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg rounded-lg transition-colors text-center" data-path="recyclable-materials" href="/stitch/recyclable-materials.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Browse Other Recyclable Materials</span>
+</a>
+</article>
+<!-- STATE 5: SCHEDULED STATE (Final Handover Confirmed) -->
+<article class="hidden bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-md" id="state-panel-scheduled">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-bold tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event_available</span> Status: Scheduled
+            </span>
+<span id="schedAppointmentId" class="font-label-sm text-label-sm text-on-surface-variant">Appointment ID: #SCH-884-OCT</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Scheduled Physical Handover</h4>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Appointed Date</span>
+<span id="schedAppointedDate" class="font-label-lg text-label-lg text-on-surface font-semibold">Oct 26, 2025</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Target Time</span>
+<span id="schedTargetTime" class="font-label-lg text-label-lg text-on-surface font-semibold">04:30 PM</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Pickup Point</span>
+<span id="schedPickupPoint" class="font-body-md text-body-md text-on-surface font-medium">Owner Location (Anna Nagar Sector 3, Madurai)</span>
+</div>
+</div>
+<!-- Handover Checklist -->
+<div class="p-space-md bg-surface-container rounded-lg space-y-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block font-semibold">Handover Verification Code</span>
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded border-0">
+<span class="font-headline-md text-headline-md tracking-widest text-primary font-bold">482-991</span>
+<button class="text-secondary font-label-sm text-label-sm uppercase tracking-wider hover:underline flex items-center gap-1" onclick="navigator.clipboard.writeText('482-991')">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+              </button>
+</div>
+<p id="handoverCodeDesc" class="font-body-sm text-body-sm text-on-surface-variant">
+              Provide this confirmation code to the scholar upon physical verification of the 40 Xerox / printouts to mark collection completed.
+            </p>
+</div>
+<!-- Action: Proceed to Collection Confirmation -->
+<a id="proceedConfirmationBtn" class="w-full inline-flex items-center justify-center gap-space-xs py-3 px-space-md bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm transition-colors text-center cursor-pointer" data-path="collection-confirmation" href="/stitch/collection-confirmation.html" onclick="handleProceedToConfirmation(event)">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Proceed to Collection Confirmation</span>
+</a>
+</article>
+<!-- Recycler Covenant Commitment Card -->
+<article class="bg-surface-container-low rounded-xl shadow-sm p-space-md flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+</div>
+<div>
+<h5 class="font-label-lg text-label-lg text-on-surface font-semibold">Standard Paper Reclamation Pledge</h5>
+<p id="pledgeText" class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-normal">
+              By collecting batches via BookCycle, Cauvery Paper Reclamation Hub affirms all paper pulp will serve regional circular reuse, educational paper stocks, or community notebook fabrication.
+            </p>
+</div>
+</article>
+</section>
+</div>
+</main>
+</div></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] mt-space-xl"><div class="max-w-[1280px] mx-auto px-margin py-space-xl"><div class="flex flex-col md:flex-row items-center justify-between gap-space-lg pb-space-lg"><div class="flex items-center gap-space-sm"><img alt="Minimal and professional BookCycle brand mark: an open book icon in the center enclosed by a clean circular cycle arrow representing continuous reuse and academic sharing, followed by the BookCycle wordmark. Monochrome dark style (#1C1A18).. Brand logo. - Primary color: #2b2825 - Font: newsreader - Mode: light - Roundness: rounded-sm" class="h-6 w-auto opacity-70 object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1V4CKTnwRteP02AEUCO2QRHVVs8qD062OiWuLcMip7pFxly03JhhorQdlF903ojJdu5opT0PqjizCbRjfvTBvyxbnkSimXOJD4Z9JyYcBu3wC4ztaD_6ntzIlxmpC_8OujMquERhSg14yzx5Nix-mgEM3hZ21UyTVgO0DD6ptQwpWlvCRl5TxPew8zFbsCxpWhh3OD4AwkbFrzDdsu7doxXeyZrRsh7cnL2j8Wm-F_kAhU4a-6rODpln50c"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BookCycle</span></div><div class="flex flex-wrap justify-center gap-space-lg font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="recycler-guidelines" href="#">Recycler Guidelines</a><a class="hover:text-on-surface transition-colors" data-path="academic-covenant" href="#">Academic Covenant</a><a class="hover:text-on-surface transition-colors" data-path="terms-and-conditions" href="#">Terms &amp; Conditions</a><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></div></div><div class="pt-space-md text-center md:text-left font-body-sm text-body-sm text-on-surface-variant"><p>© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p></div></div></footer>
+<script>
+  (function initRecyclerSession() {
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUserJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUserJson) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    let recycler = null;
+    try {
+      recycler = JSON.parse(currentUserJson);
+    } catch (e) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    if (!recycler || typeof recycler !== "object") {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    // Verification Status Badge
+    const status = recycler.status || "Approved";
+    const headerStatusText = document.getElementById("headerStatusText");
+    const headerStatusBadge = document.getElementById("headerStatusBadge");
+
+    if (headerStatusText) {
+      headerStatusText.textContent = status === "Approved" ? "Verified Recycler" : status;
+    }
+    if (headerStatusBadge) {
+      if (status.toLowerCase() === "approved") {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      } else if (status.toLowerCase() === "rejected") {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase tracking-wider";
+      } else {
+        headerStatusBadge.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider";
+      }
+    }
+  })();
+
+  function getInitials(name) {
+    if (!name) return "CM";
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return name.trim().slice(0, 2).toUpperCase() || "CM";
+  }
+
+  function formatCatalogId(mat) {
+    if (mat.id) {
+      const s = String(mat.id).trim();
+      if (s.toUpperCase().startsWith("BC-")) return s.toUpperCase();
+      return "BC-" + s.toUpperCase();
+    }
+    if (mat.createdAt) {
+      try {
+        const d = new Date(mat.createdAt);
+        if (!isNaN(d.getTime())) {
+          return "BC-" + d.getFullYear() + "-" + String(mat.createdAt).slice(-4).toUpperCase();
+        }
+      } catch (e) {}
+    }
+    return "BC-REC-2025";
+  }
+
+  function formatMaterialDate(mat) {
+    if (mat.date) return mat.date;
+    if (mat.dateLabel) return mat.dateLabel;
+    if (mat.createdAt) {
+      try {
+        const d = new Date(mat.createdAt);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+        }
+      } catch (e) {}
+    }
+    return "Recently Listed";
+  }
+
+  function initMaterialBinding() {
+    const topArchivalHeader = document.getElementById("topArchivalHeader");
+    const mainWorkflowContent = document.getElementById("mainWorkflowContent");
+    const emptyMaterialState = document.getElementById("emptyMaterialState");
+    const emptyStateTitle = document.getElementById("emptyStateTitle");
+    const emptyStateDesc = document.getElementById("emptyStateDesc");
+
+    function showEmptyState(title, desc) {
+      if (topArchivalHeader) topArchivalHeader.classList.add("hidden");
+      if (mainWorkflowContent) mainWorkflowContent.classList.add("hidden");
+      if (emptyMaterialState) {
+        emptyMaterialState.classList.remove("hidden");
+        if (emptyStateTitle) emptyStateTitle.textContent = title;
+        if (emptyStateDesc) emptyStateDesc.textContent = desc;
+      }
+    }
+
+    // 1. Recycler User Data
+    let recycler = null;
+    try {
+      const curJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+      if (curJson) recycler = JSON.parse(curJson);
+    } catch (e) {
+      console.error("Error parsing recycler user:", e);
+    }
+
+    const recyclerName = (recycler && (recycler.bizName || recycler.facilityName || recycler.name)) || "Verified Recycler";
+    const requestingAsName = document.getElementById("requestingAsName");
+    if (requestingAsName) requestingAsName.textContent = recyclerName;
+
+    const pledgeText = document.getElementById("pledgeText");
+    if (pledgeText) {
+      pledgeText.textContent = `By collecting batches via BookCycle, ${recyclerName} affirms all paper pulp will serve regional circular reuse, educational paper stocks, or community notebook fabrication.`;
+    }
+
+    // 2. Selected Material
+    const rawMaterial = localStorage.getItem("bookcycleSelectedMaterial");
+    if (!rawMaterial) {
+      showEmptyState(
+        "No Recyclable Material Selected",
+        "Please select a valid recyclable material from the catalog to initiate or view a collection request."
+      );
+      return;
+    }
+
+    let material = null;
+    try {
+      material = JSON.parse(rawMaterial);
+    } catch (err) {
+      console.error("Error parsing selected material:", err);
+      showEmptyState(
+        "Invalid Material Data",
+        "The selected material could not be loaded. Please return to the catalog and choose a valid material."
+      );
+      return;
+    }
+
+    if (!material || typeof material !== "object") {
+      showEmptyState(
+        "No Recyclable Material Selected",
+        "Please select a valid recyclable material from the catalog to initiate or view a collection request."
+      );
+      return;
+    }
+
+    // Validate Purpose === 'recycle'
+    const purpose = (material.purpose || "").trim().toLowerCase();
+    if (purpose !== "recycle") {
+      showEmptyState(
+        "Material Not Marked for Recycling",
+        `The selected item is designated for "${material.purpose || "other purposes"}", not recycling. Only materials marked for recycling can be requested through the Recycler Portal.`
+      );
+      return;
+    }
+
+    // Ensure normal view is visible and empty state is hidden
+    if (topArchivalHeader) topArchivalHeader.classList.remove("hidden");
+    if (mainWorkflowContent) mainWorkflowContent.classList.remove("hidden");
+    if (emptyMaterialState) emptyMaterialState.classList.add("hidden");
+
+    // Dynamic Material Bindings
+    const title = material.title || "Recyclable Educational Material";
+    const category = material.category || "Recyclable Paper";
+    const condition = material.condition || "Used / For Recycling";
+    const quantity = material.quantity || "1 batch";
+    const description = material.description || "Collection of educational paper materials prepared for sustainable academic recycling.";
+    const catalogId = formatCatalogId(material);
+    const listedDate = formatMaterialDate(material);
+    const status = material.status || "Ready for Handover";
+
+    const area = (material.area || "").trim();
+    const city = (material.city || "").trim();
+    let fullLocation = "";
+    if (city && area) {
+      fullLocation = `${city} — ${area}`;
+    } else {
+      fullLocation = city || area || "Local Academic Zone";
+    }
+
+    let shortLocation = "";
+    if (area && city) {
+      shortLocation = `${area}, ${city}`;
+    } else {
+      shortLocation = area || city || "Local Academic Zone";
+    }
+
+    // Top Header Badge
+    const catalogIdBadge = document.getElementById("catalogIdBadge");
+    if (catalogIdBadge) catalogIdBadge.textContent = `Catalog ID: ${catalogId}`;
+
+    // Catalog Card
+    const materialTitle = document.getElementById("materialTitle");
+    if (materialTitle) materialTitle.textContent = title;
+
+    const categoryLabel = document.getElementById("categoryLabel");
+    if (categoryLabel) categoryLabel.textContent = `Category: ${category}`;
+
+    const materialDescription = document.getElementById("materialDescription");
+    if (materialDescription) materialDescription.textContent = description;
+
+    const materialQuantity = document.getElementById("materialQuantity");
+    if (materialQuantity) materialQuantity.textContent = quantity;
+
+    const targetPurpose = document.getElementById("targetPurpose");
+    if (targetPurpose) targetPurpose.textContent = "RECYCLE ONLY";
+
+    // Archival Material Manifest Table
+    const manifestCategory = document.getElementById("manifestCategory");
+    if (manifestCategory) manifestCategory.textContent = category;
+
+    const manifestCondition = document.getElementById("manifestCondition");
+    if (manifestCondition) manifestCondition.textContent = condition;
+
+    const manifestDate = document.getElementById("manifestDate");
+    if (manifestDate) manifestDate.textContent = listedDate;
+
+    const manifestStatus = document.getElementById("manifestStatus");
+    if (manifestStatus) manifestStatus.textContent = status;
+
+    const manifestLocation = document.getElementById("manifestLocation");
+    if (manifestLocation) manifestLocation.textContent = fullLocation;
+
+    // Cellulose Assessment
+    const celluloseAssessment = document.getElementById("celluloseAssessment");
+    if (celluloseAssessment) {
+      celluloseAssessment.textContent = `${quantity} of ${title.toLowerCase()} yields clean post-consumer pulp fiber, avoiding de-inking solvent toxicity during regional reprocessing.`;
+    }
+
+    // Owner Information
+    const owner = material.owner || {};
+    const ownerNameVal = (owner.name || "").trim() || "Community Member";
+    const ownerRoleVal = (owner.role || "").trim() || "Verified Campus Scholar";
+
+    let ownerLoc = "";
+    if (owner.area || owner.city) {
+      ownerLoc = [owner.area, owner.city].filter(Boolean).join(", ");
+    } else if (shortLocation) {
+      ownerLoc = shortLocation;
+    } else {
+      ownerLoc = "Campus Academic Zone";
+    }
+
+    const ownerAvatar = document.getElementById("ownerAvatar");
+    if (ownerAvatar) ownerAvatar.textContent = getInitials(ownerNameVal);
+
+    const ownerName = document.getElementById("ownerName");
+    if (ownerName) ownerName.textContent = ownerNameVal;
+
+    const ownerRoleText = document.getElementById("ownerRoleText");
+    if (ownerRoleText) ownerRoleText.textContent = ownerRoleVal;
+
+    const ownerLocationText = document.getElementById("ownerLocationText");
+    if (ownerLocationText) ownerLocationText.textContent = ownerLoc;
+
+    // Regional Map Card
+    const regionHeaderLocation = document.getElementById("regionHeaderLocation");
+    if (regionHeaderLocation) {
+      regionHeaderLocation.textContent = `${city || "Academic District"} • Active Sector`;
+    }
+
+    const locationRadius = document.getElementById("locationRadius");
+    if (locationRadius) {
+      locationRadius.textContent = `Radius: ${area || city || "Regional Sector"} ~1.2 km from Central Academic Zone`;
+    }
+
+    // State 1 (Initial) Recap Box
+    const recapTitle = document.getElementById("recapTitle");
+    if (recapTitle) recapTitle.textContent = title;
+
+    const recapQuantity = document.getElementById("recapQuantity");
+    if (recapQuantity) recapQuantity.textContent = quantity;
+
+    const recapCity = document.getElementById("recapCity");
+    if (recapCity) recapCity.textContent = city || area || "Local Area";
+
+    // State 3 (Accepted Scheduling)
+    const schedPickupArea = document.getElementById("schedPickupArea");
+    if (schedPickupArea) schedPickupArea.textContent = area || city || "Owner Location";
+
+    // State 5 (Scheduled)
+    const schedPickupPoint = document.getElementById("schedPickupPoint");
+    if (schedPickupPoint) {
+      schedPickupPoint.textContent = `Owner Location (${shortLocation})`;
+    }
+
+    const handoverCodeDesc = document.getElementById("handoverCodeDesc");
+    if (handoverCodeDesc) {
+      handoverCodeDesc.textContent = `Provide this confirmation code to the scholar upon physical verification of the ${quantity} (${title}) to mark collection completed.`;
+    }
+
+    // Check if a collection request already exists for this material and recycler
+    const matIdentifier = getMaterialIdentifier(material);
+    const recyclerEmail = recycler && recycler.email ? recycler.email : "";
+    const existingRequest = findMatchingRequest(material, recyclerEmail);
+    if (existingRequest) {
+      currentRequestId = existingRequest.id || null;
+      const st = (existingRequest.status || "").trim().toLowerCase();
+      if (st === "pending") {
+        showPendingStateUI(existingRequest);
+      } else if (st === "accepted") {
+        showAcceptedStateUI(existingRequest);
+      } else if (st === "scheduled") {
+        showScheduledStateUI(existingRequest);
+      } else if (st === "rejected") {
+        showRejectedStateUI(existingRequest);
+      } else {
+        setWorkflowState("initial");
+      }
+    } else {
+      currentRequestId = null;
+      setWorkflowState("initial");
+    }
+
+    const schedForm = document.getElementById("scheduleForm");
+    if (schedForm && !schedForm.dataset.bound) {
+      schedForm.dataset.bound = "true";
+      schedForm.addEventListener("submit", handleScheduleCollection);
+    }
+
+    const proceedBtn = document.getElementById("proceedConfirmationBtn");
+    if (proceedBtn && !proceedBtn.dataset.bound) {
+      proceedBtn.dataset.bound = "true";
+      proceedBtn.addEventListener("click", handleProceedToConfirmation);
+    }
+
+    const acceptBtn = document.getElementById("acceptCollectionReqBtn");
+    if (acceptBtn && !acceptBtn.dataset.bound) {
+      acceptBtn.dataset.bound = "true";
+      acceptBtn.addEventListener("click", handleAcceptCollectionRequest);
+    }
+
+    const rejectBtn = document.getElementById("rejectCollectionReqBtn");
+    if (rejectBtn && !rejectBtn.dataset.bound) {
+      rejectBtn.dataset.bound = "true";
+      rejectBtn.addEventListener("click", handleRejectCollectionRequest);
+    }
+  }
+
+  let currentRequestId = null;
+
+  function handleAcceptCollectionRequest() {
+    const requests = getCollectionRequests();
+    let target = null;
+    if (currentRequestId) {
+      target = requests.find(r => r && String(r.id) === String(currentRequestId));
+    }
+    if (!target) {
+      const storedReqId = localStorage.getItem("bookcycleSelectedCollectionRequestId");
+      if (storedReqId) {
+        target = requests.find(r => r && String(r.id) === String(storedReqId));
+      }
+    }
+    if (target) {
+      target.status = "Accepted";
+      target.updatedAt = new Date().toISOString();
+      saveCollectionRequests(requests);
+      currentRequestId = target.id;
+      window.currentRequestId = target.id;
+      showAcceptedStateUI(target);
+    } else {
+      setWorkflowState("accepted");
+    }
+  }
+
+  function handleRejectCollectionRequest() {
+    if (!confirm("Are you sure you want to reject this collection request?")) return;
+    const requests = getCollectionRequests();
+    let target = null;
+    if (currentRequestId) {
+      target = requests.find(r => r && String(r.id) === String(currentRequestId));
+    }
+    if (!target) {
+      const storedReqId = localStorage.getItem("bookcycleSelectedCollectionRequestId");
+      if (storedReqId) {
+        target = requests.find(r => r && String(r.id) === String(storedReqId));
+      }
+    }
+    if (target) {
+      target.status = "Rejected";
+      target.updatedAt = new Date().toISOString();
+      saveCollectionRequests(requests);
+      currentRequestId = target.id;
+      window.currentRequestId = target.id;
+      showRejectedStateUI(target);
+    } else {
+      setWorkflowState("rejected");
+    }
+  }
+
+  function getCollectionRequests() {
+    const raw = localStorage.getItem("bookcycleCollectionRequests");
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      console.error("Error parsing bookcycleCollectionRequests:", e);
+      return [];
+    }
+  }
+
+  function saveCollectionRequests(requests) {
+    try {
+      localStorage.setItem("bookcycleCollectionRequests", JSON.stringify(requests));
+    } catch (e) {
+      console.error("Error saving bookcycleCollectionRequests:", e);
+    }
+  }
+
+  function getMaterialIdentifier(mat) {
+    if (!mat) return "";
+    if (mat.id !== undefined && mat.id !== null && String(mat.id).trim() !== "") {
+      return String(mat.id).trim();
+    }
+    if (mat.createdAt) return String(mat.createdAt).trim();
+    if (mat.title) return String(mat.title).trim();
+    return "";
+  }
+
+  function findMatchingRequest(material, recyclerEmail) {
+    if (!material || !recyclerEmail) return null;
+    const requests = getCollectionRequests();
+
+    const storedReqId = localStorage.getItem("bookcycleSelectedCollectionRequestId") || (material && material.requestId);
+    if (storedReqId) {
+      const found = requests.find(r => r && String(r.id) === String(storedReqId));
+      if (found) return found;
+    }
+
+    const mIdStr = getMaterialIdentifier(material);
+    const rEmailStr = String(recyclerEmail).trim().toLowerCase();
+    const matTitle = (material.title || "").trim().toLowerCase();
+
+    const reversed = requests.slice().reverse();
+    return reversed.find(req => {
+      if (!req || typeof req !== "object") return false;
+      const reqEmail = req.recycler && req.recycler.email ? String(req.recycler.email).trim().toLowerCase() : "";
+      if (reqEmail !== rEmailStr) return false;
+
+      const reqMId = req.materialId !== undefined && req.materialId !== null ? String(req.materialId).trim() : "";
+      if (mIdStr && reqMId && reqMId === mIdStr) return true;
+      if (matTitle && req.materialTitle && req.materialTitle.trim().toLowerCase() === matTitle) return true;
+      return false;
+    }) || null;
+  }
+
+  function findPendingRequest(materialId, recyclerEmail) {
+    if (!materialId || !recyclerEmail) return null;
+    const requests = getCollectionRequests();
+    const mIdStr = String(materialId).trim();
+    const rEmailStr = String(recyclerEmail).trim().toLowerCase();
+
+    return requests.find(req => {
+      const reqMId = req.materialId !== undefined && req.materialId !== null ? String(req.materialId).trim() : "";
+      const reqEmail = req.recycler && req.recycler.email ? String(req.recycler.email).trim().toLowerCase() : "";
+      return reqMId === mIdStr && reqEmail === rEmailStr && req.status === "Pending";
+    }) || null;
+  }
+
+  function formatRequestTime(isoString) {
+    if (!isoString) return "Today, " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    try {
+      const d = new Date(isoString);
+      if (!isNaN(d.getTime())) {
+        const timeStr = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        const isToday = new Date().toDateString() === d.toDateString();
+        return isToday ? `Today, ${timeStr}` : `${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${timeStr}`;
+      }
+    } catch (e) {}
+    return "Today, " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function showPendingStateUI(request) {
+    setWorkflowState("sent");
+    const sentTimestamp = document.getElementById("sentRequestTimestamp");
+    if (sentTimestamp && request) {
+      const timeText = formatRequestTime(request.requestedAt);
+      if (request.id) {
+        sentTimestamp.textContent = `${request.id} • ${timeText}`;
+      } else {
+        sentTimestamp.textContent = timeText;
+      }
+    }
+  }
+
+  function showAcceptedStateUI(request) {
+    setWorkflowState("accepted");
+    const dateInput = document.getElementById("sched-date");
+    const timeInput = document.getElementById("sched-time");
+    if (dateInput && request && request.scheduledDate && request.scheduledDate !== "Courier") {
+      dateInput.value = request.scheduledDate;
+    }
+    if (timeInput && request && request.scheduledTime && request.scheduledTime !== "Courier Dispatch") {
+      timeInput.value = request.scheduledTime;
+    }
+
+    if (request && (request.collectionMethod === "Courier" || request.collectionMethod === "courier")) {
+      selectMethod("courier");
+    } else {
+      selectMethod("pickup");
+    }
+  }
+
+  function showScheduledStateUI(request) {
+    setWorkflowState("scheduled");
+    if (!request) return;
+
+    if (request.id) {
+      currentRequestId = request.id;
+    }
+
+    const dateEl = document.getElementById("schedAppointedDate");
+    if (dateEl && request.scheduledDate) {
+      dateEl.textContent = request.scheduledDate;
+    }
+
+    const timeEl = document.getElementById("schedTargetTime");
+    if (timeEl && request.scheduledTime) {
+      timeEl.textContent = request.scheduledTime;
+    }
+
+    const apptIdEl = document.getElementById("schedAppointmentId");
+    if (apptIdEl && request.id) {
+      apptIdEl.textContent = `Appointment ID: #${request.id}`;
+    }
+
+    const pickupPointEl = document.getElementById("schedPickupPoint");
+    if (pickupPointEl) {
+      const area = (request.materialArea || "").trim();
+      const city = (request.materialCity || "").trim();
+      const shortLoc = area && city ? `${area}, ${city}` : (area || city || "Madurai");
+      if (request.collectionMethod === "Courier" || request.scheduledDate === "Courier") {
+        pickupPointEl.textContent = `Courier Delivery (${shortLoc})`;
+      } else {
+        pickupPointEl.textContent = `Owner Location (${shortLoc})`;
+      }
+    }
+  }
+
+  function showRejectedStateUI(request) {
+    setWorkflowState("rejected");
+  }
+
+  function handleScheduleCollection(event) {
+    if (event) {
+      event.preventDefault();
+    }
+
+    // 1. Read input values
+    const dateInput = document.getElementById("sched-date");
+    const timeInput = document.getElementById("sched-time");
+    const pickupRadio = document.getElementById("pickup-radio");
+    const isPickup = pickupRadio ? pickupRadio.checked : true;
+    const collectionMethod = isPickup ? "Pickup at Owner Location" : "Courier";
+
+    const scheduledDate = isPickup
+      ? ((dateInput ? dateInput.value : "").trim() || "Oct 26, 2025")
+      : "Courier";
+    const scheduledTime = isPickup
+      ? ((timeInput ? timeInput.value : "").trim() || "04:30 PM")
+      : "Courier Dispatch";
+
+    // 2. Validate selected material and logged-in recycler
+    const rawMaterial = localStorage.getItem("bookcycleSelectedMaterial");
+    const rawRecycler = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!rawMaterial || !rawRecycler) {
+      console.warn("Missing material or recycler session for scheduling");
+      return;
+    }
+
+    let material = null;
+    let recycler = null;
+    try {
+      material = JSON.parse(rawMaterial);
+      recycler = JSON.parse(rawRecycler);
+    } catch (e) {
+      console.error("Error parsing material or recycler:", e);
+      return;
+    }
+
+    const recyclerEmail = recycler && recycler.email ? String(recycler.email).trim().toLowerCase() : "";
+
+    // 3. Re-read bookcycleCollectionRequests from localStorage before modifying
+    const requests = getCollectionRequests();
+
+    // 4. Find the exact request again using request ID if available, otherwise use existing materialId + recycler email identification
+    let targetReq = null;
+    if (currentRequestId) {
+      targetReq = requests.find(r => r && String(r.id) === String(currentRequestId));
+    }
+    if (!targetReq) {
+      const mIdStr = getMaterialIdentifier(material);
+      const matTitle = (material.title || "").trim().toLowerCase();
+      const reversed = requests.slice().reverse();
+      targetReq = reversed.find(req => {
+        if (!req || typeof req !== "object") return false;
+        const reqEmail = req.recycler && req.recycler.email ? String(req.recycler.email).trim().toLowerCase() : "";
+        if (reqEmail !== recyclerEmail) return false;
+        const reqMId = req.materialId !== undefined && req.materialId !== null ? String(req.materialId).trim() : "";
+        if (mIdStr && reqMId && reqMId === mIdStr) return true;
+        if (matTitle && req.materialTitle && req.materialTitle.trim().toLowerCase() === matTitle) return true;
+        return false;
+      });
+    }
+
+    if (!targetReq) {
+      console.warn("No matching collection request found to schedule");
+      return;
+    }
+
+    // 5. Only allow scheduling if the current request status is exactly "Accepted"
+    const currentStatus = (targetReq.status || "").trim().toLowerCase();
+    if (currentStatus !== "accepted") {
+      console.warn("Cannot schedule: request status is not Accepted (current: " + targetReq.status + ")");
+      if (currentStatus === "scheduled") {
+        showScheduledStateUI(targetReq);
+      } else if (currentStatus === "rejected") {
+        showRejectedStateUI(targetReq);
+      } else if (currentStatus === "pending") {
+        showPendingStateUI(targetReq);
+      }
+      return;
+    }
+
+    // 6. Save collectionMethod, scheduledDate, scheduledTime, scheduledAt, and change request.status = "Scheduled"
+    // Preserve all existing request properties without replacing the object
+    targetReq.collectionMethod = collectionMethod;
+    targetReq.scheduledDate = scheduledDate;
+    targetReq.scheduledTime = scheduledTime;
+    targetReq.scheduledAt = new Date().toISOString();
+    targetReq.status = "Scheduled";
+
+    saveCollectionRequests(requests);
+    currentRequestId = targetReq.id;
+
+    // 7. Update existing workflow state on page to show collection is scheduled
+    showScheduledStateUI(targetReq);
+  }
+  window.handleScheduleCollection = handleScheduleCollection;
+
+  function handleProceedToConfirmation(event) {
+    if (event) {
+      event.preventDefault();
+      if (typeof event.stopImmediatePropagation === "function") {
+        event.stopImmediatePropagation();
+      }
+    }
+
+    // 1. Validate recycler login
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUserJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUserJson) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    let recycler = null;
+    try {
+      recycler = JSON.parse(currentUserJson);
+    } catch (e) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    if (!recycler || typeof recycler !== "object") {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    // 2. Validate selected material
+    let material = null;
+    const rawMaterial = localStorage.getItem("bookcycleSelectedMaterial");
+    if (rawMaterial) {
+      try {
+        material = JSON.parse(rawMaterial);
+      } catch (e) {
+        console.error("Error parsing selected material:", e);
+      }
+    }
+
+    // 3. Re-read bookcycleCollectionRequests from localStorage before preparing the selected request
+    const requests = getCollectionRequests();
+    const recyclerEmail = recycler && recycler.email ? String(recycler.email).trim().toLowerCase() : "";
+
+    // 4. Find the matching request
+    let targetReq = null;
+    if (currentRequestId) {
+      targetReq = requests.find(r => r && String(r.id) === String(currentRequestId));
+    }
+
+    if (!targetReq && material) {
+      const mIdStr = getMaterialIdentifier(material);
+      const matTitle = (material.title || "").trim().toLowerCase();
+      const reversed = requests.slice().reverse();
+      targetReq = reversed.find(req => {
+        if (!req || typeof req !== "object") return false;
+        const reqEmail = req.recycler && req.recycler.email ? String(req.recycler.email).trim().toLowerCase() : "";
+        if (reqEmail !== recyclerEmail) return false;
+        const reqMId = req.materialId !== undefined && req.materialId !== null ? String(req.materialId).trim() : "";
+        if (mIdStr && reqMId && reqMId === mIdStr) return true;
+        if (matTitle && req.materialTitle && req.materialTitle.trim().toLowerCase() === matTitle) return true;
+        return false;
+      });
+    }
+
+    if (!targetReq && requests.length > 0) {
+      const reversed = requests.slice().reverse();
+      targetReq = reversed.find(req => {
+        if (!req || typeof req !== "object") return false;
+        const reqEmail = req.recycler && req.recycler.email ? String(req.recycler.email).trim().toLowerCase() : "";
+        return reqEmail === recyclerEmail && (req.status || "").trim() === "Scheduled";
+      });
+    }
+
+    // 5. If no matching request exists, preserve existing fallback behavior
+    if (!targetReq) {
+      console.warn("No matching collection request found to proceed to confirmation.");
+      return;
+    }
+
+    // 6. Only allow this action when the request status is exactly "Scheduled"
+    const currentStatus = (targetReq.status || "").trim();
+    if (currentStatus !== "Scheduled") {
+      console.warn("Cannot proceed: collection request status is not Scheduled (current: " + targetReq.status + ")");
+      return;
+    }
+
+    // 7. Store the relevant collection request/material context so collection-confirmation.html can identify the exact request
+    // Preserve all existing request properties without fake data, and provide standard aliases
+    const selectedRequest = {
+      ...targetReq,
+      materialImage: "",
+      image: "",
+      requestId: targetReq.id,
+      quantity: targetReq.quantity || targetReq.materialQuantity || (material ? material.quantity : "") || "",
+      condition: targetReq.condition || targetReq.materialCondition || (material ? material.condition : "") || "",
+      owner: targetReq.owner || targetReq.materialOwner || (material ? material.owner : null) || null,
+      materialId: targetReq.materialId !== undefined ? targetReq.materialId : (material ? material.id : ""),
+      materialTitle: targetReq.materialTitle || (material ? material.title : "") || "",
+      materialCategory: targetReq.materialCategory || (material ? material.category : "") || "",
+      materialQuantity: targetReq.materialQuantity || targetReq.quantity || (material ? material.quantity : "") || "",
+      materialCondition: targetReq.materialCondition || targetReq.condition || (material ? material.condition : "") || "",
+      materialOwner: targetReq.materialOwner || targetReq.owner || (material ? material.owner : null) || null,
+      recycler: targetReq.recycler || (recycler ? {
+        name: recycler.name || "",
+        email: recycler.email || "",
+        facilityName: recycler.bizName || recycler.facilityName || recycler.name || "Verified Recycler"
+      } : {}),
+      scheduledDate: targetReq.scheduledDate || "",
+      scheduledTime: targetReq.scheduledTime || "",
+      scheduledAt: targetReq.scheduledAt || "",
+      status: "Scheduled"
+    };
+
+    try {
+      localStorage.setItem("bookcycleSelectedCollectionRequest", JSON.stringify(selectedRequest));
+    } catch (e) {
+      console.error("Error storing bookcycleSelectedCollectionRequest:", e);
+      return;
+    }
+
+    // 8. Navigate to collection confirmation page
+    window.location.href = "/stitch/collection-confirmation.html";
+  }
+  window.handleProceedToConfirmation = handleProceedToConfirmation;
+
+  function handleSendCollectionRequest(event) {
+    if (event) {
+      event.preventDefault();
+    }
+
+    // 1. Validate recycler login
+    const isLoggedIn = localStorage.getItem("bookcycleRecyclerLoggedIn");
+    const currentUserJson = localStorage.getItem("bookcycleRecyclerCurrentUser");
+    if (!isLoggedIn || isLoggedIn !== "true" || !currentUserJson) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    let recycler = null;
+    try {
+      recycler = JSON.parse(currentUserJson);
+    } catch (e) {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    if (!recycler || typeof recycler !== "object") {
+      window.location.replace("/stitch/recycler-login.html");
+      return;
+    }
+
+    // 2. Validate selected material exists
+    const rawMaterial = localStorage.getItem("bookcycleSelectedMaterial");
+    if (!rawMaterial) {
+      console.warn("No material selected");
+      return;
+    }
+
+    let material = null;
+    try {
+      material = JSON.parse(rawMaterial);
+    } catch (e) {
+      console.error("Invalid material JSON:", e);
+      return;
+    }
+
+    if (!material || typeof material !== "object") {
+      console.warn("Invalid material object");
+      return;
+    }
+
+    // 3. Validate material.purpose is "Recycle" (case-insensitive)
+    const purpose = (material.purpose || "").trim().toLowerCase();
+    if (purpose !== "recycle") {
+      console.warn("Material purpose is not Recycle:", material.purpose);
+      return;
+    }
+
+    // 4. Read the logged-in recycler details
+    const recyclerName = recycler.name || "";
+    const recyclerEmail = recycler.email || "";
+    const facilityName = recycler.bizName || recycler.facilityName || recycler.name || "Verified Recycler";
+
+    // 5. Read existing collection requests safely
+    const requests = getCollectionRequests();
+
+    // 6. Apply duplicate protection
+    const matIdentifier = getMaterialIdentifier(material);
+    const existingReq = findMatchingRequest(material, recyclerEmail);
+    if (existingReq) {
+      currentRequestId = existingReq.id || null;
+      const st = (existingReq.status || "").trim().toLowerCase();
+      if (st === "pending") {
+        showPendingStateUI(existingReq);
+        return;
+      } else if (st === "accepted") {
+        showAcceptedStateUI(existingReq);
+        return;
+      } else if (st === "scheduled") {
+        showScheduledStateUI(existingReq);
+        return;
+      } else if (st === "rejected") {
+        showRejectedStateUI(existingReq);
+        return;
+      }
+    }
+
+    // 7. Create unique request ID and request object
+    const requestId = "CR-" + Date.now();
+    const owner = material.owner || {};
+    const newRequest = {
+      id: requestId,
+      materialId: material.id !== undefined && material.id !== null ? material.id : matIdentifier,
+      materialTitle: material.title || "",
+      materialCategory: material.category || "",
+      materialQuantity: material.quantity || "",
+      materialCondition: material.condition || "",
+      materialPurpose: material.purpose || "Recycle",
+      materialCity: material.city || "",
+      materialArea: material.area || "",
+      materialImage: "",
+      image: "",
+      materialOwner: {
+        name: owner.name || "",
+        email: owner.email || "",
+        role: owner.role || "",
+        city: owner.city || material.city || "",
+        area: owner.area || material.area || ""
+      },
+      recycler: {
+        name: recyclerName,
+        email: recyclerEmail,
+        facilityName: facilityName
+      },
+      requestedAt: new Date().toISOString(),
+      status: "Pending"
+    };
+
+    requests.push(newRequest);
+    saveCollectionRequests(requests);
+    currentRequestId = newRequest.id;
+
+    // 8. Then change the existing workflow to State 2 / Pending
+    showPendingStateUI(newRequest);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMaterialBinding);
+  } else {
+    initMaterialBinding();
+  }
+
+  function handleRecyclerLogout(event) {
+    if (event) {
+      event.preventDefault();
+      if (typeof event.stopPropagation === 'function') {
+        event.stopPropagation();
+      }
+      if (typeof event.stopImmediatePropagation === 'function') {
+        event.stopImmediatePropagation();
+      }
+    }
+    try {
+      localStorage.removeItem("bookcycleRecyclerLoggedIn");
+      localStorage.removeItem("bookcycleRecyclerCurrentUser");
+    } catch (e) {
+      console.error("Logout error:", e);
+    }
+    window.location.replace("/stitch/recycler-login.html");
+  }
+
+  const logoutBtn = document.getElementById("recyclerLogoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", handleRecyclerLogout);
+  }
+</script>
+</body></html>

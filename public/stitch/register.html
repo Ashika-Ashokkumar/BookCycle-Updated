@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>BookCycle — Register</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#161411","on-tertiary-fixed":"#032015","surface-bright":"#fcf9f2","on-secondary":"#ffffff","error-container":"#ffdad6","inverse-surface":"#31312c","on-tertiary-fixed-variant":"#304d3f","surface-container-low":"#f6f3ec","inverse-primary":"#ccc5c1","on-primary-container":"#948f8a","secondary-container":"#febb90","surface-dim":"#dcdad3","surface":"#fcf9f2","on-error-container":"#93000a","on-secondary-fixed":"#311300","secondary-fixed":"#ffdbc7","surface-container":"#f1eee7","on-primary-fixed-variant":"#4a4643","on-primary-fixed":"#1e1b18","error":"#ba1a1a","outline-variant":"#cec5bd","inverse-on-surface":"#f3f0e9","surface-variant":"#e5e2db","tertiary-fixed-dim":"#aecebc","on-error":"#ffffff","on-surface-variant":"#4c463f","on-surface":"#1c1c18","outline":"#7d766f","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","on-tertiary-container":"#789787","secondary":"#855230","on-secondary-fixed-variant":"#693b1b","tertiary-container":"#112e22","primary-container":"#2b2825","on-background":"#1c1c18","background":"#fcf9f2","primary-fixed-dim":"#ccc5c1","surface-container-highest":"#e5e2db","tertiary-fixed":"#c9ead8","tertiary":"#00190f","on-primary":"#ffffff","surface-tint":"#625e5a","on-secondary-container":"#794827","primary-fixed":"#e8e1dc","surface-container-high":"#ebe8e1","secondary-fixed-dim":"#fbb88e"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"3rem","space-xl":"2.5rem","gutter":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-sm":"0.5rem","margin-mobile":"1rem","gutter-mobile":"1rem","space-lg":"1.5rem"},"fontFamily":{"headline-md":["Newsreader"],"body-sm":["Public Sans"],"display-lg":["Newsreader"],"headline-sm":["Newsreader"],"body-lg":["Public Sans"],"body-md":["Public Sans"],"label-md":["Public Sans"],"label-lg":["Public Sans"],"headline-lg":["Newsreader"],"label-sm":["Public Sans"],"display-lg-mobile":["Newsreader"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.005em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"500"}]}}}}
+</script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40">
+<div class="h-20 max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin flex items-center justify-between">
+<div class="flex items-center gap-space-lg">
+<a class="flex items-center gap-space-sm group text-decoration-none" data-path="home" href="#">
+<img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto block">
+</a>
+</div>
+<nav class="hidden md:flex items-center gap-space-lg h-full" data-active-classes="text-on-surface border-b-2 border-primary font-medium">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="find-material" href="#">Find Material</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="offer-material" href="#">Offer Material</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="how-it-works" href="#">How It Works</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-2 flex items-center" data-path="about" href="#">About</a>
+</nav>
+<div class="flex items-center gap-space-md">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-sm py-2 transition-colors" data-path="login" href="#">Login</a>
+<a aria-current="page" class="font-label-lg text-label-lg bg-primary-container text-on-primary hover:bg-primary px-space-md py-2 rounded-lg transition-colors shadow-sm" data-path="register" href="#">Register</a>
+<a class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs cursor-pointer" data-path="profile" href="#">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)] flex flex-col justify-between">
+<div class="flex flex-col w-full">
+<!-- Top Archival Index Strip -->
+<div class="w-full bg-surface-container-high py-2 px-margin-mobile md:px-gutter lg:px-margin">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest gap-2">
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>Academic Identity &amp; Access</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface font-medium">Registration Portal</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Peer Stewardship</span>
+<span class="text-outline-variant">•</span>
+<span>Non-Commercial Circulation</span>
+</div>
+</div>
+</div>
+
+<!-- Register Form Section -->
+<section class="max-w-7xl mx-auto w-full px-margin-mobile md:px-gutter lg:px-margin py-12 md:py-16 flex items-center justify-center">
+<div class="w-full max-w-lg">
+<!-- Register Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/40 p-space-lg md:p-space-xl">
+<!-- Card Header -->
+<div class="text-center mb-6">
+<a data-path="home" href="#" class="inline-block mb-3">
+<img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-9 w-auto mx-auto block">
+</a>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-medium tracking-tight mb-2">Create Your Account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+Join BookCycle to exchange, request, and preserve educational materials across your academic community.
+</p>
+</div>
+
+<!-- Alert / Status Toast Container -->
+<div id="statusMessage" class="hidden mb-6 p-space-sm rounded-lg text-body-sm font-body-sm transition-all" role="alert"></div>
+
+<!-- Register Form -->
+<form id="registerForm" class="space-y-space-md" novalidate>
+<!-- Full Name Field -->
+<div>
+<label for="fullName" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+Full Name
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">person</span>
+<input
+id="fullName"
+name="fullName"
+type="text"
+required
+autocomplete="name"
+placeholder="e.g. Arun Ramanathan"
+class="w-full pl-11 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+</div>
+</div>
+
+<!-- Academic Email Field -->
+<div>
+<label for="email" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+Institutional / Academic Email
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">mail</span>
+<input
+id="email"
+name="email"
+type="email"
+required
+autocomplete="email"
+placeholder="student@institution.edu"
+class="w-full pl-11 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+</div>
+</div>
+
+<!-- Role / User Classification Field -->
+<div>
+<label for="role" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+User Classification
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">school</span>
+<select
+id="role"
+name="role"
+required
+class="w-full pl-11 pr-10 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors appearance-none cursor-pointer"
+>
+<option value="" disabled selected>Select classification</option>
+<option value="Student">Student</option>
+<option value="Faculty">Faculty</option>
+<option value="Community Scholar">Community Scholar</option>
+<option value="Institution">Institution</option>
+</select>
+<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+
+<!-- City and Area Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- City Field -->
+<div>
+<label for="city" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+City
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">location_city</span>
+<input
+id="city"
+name="city"
+type="text"
+required
+placeholder="e.g. Madurai"
+class="w-full pl-11 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+</div>
+</div>
+
+<!-- Area Field -->
+<div>
+<label for="area" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+Area
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">pin_drop</span>
+<input
+id="area"
+name="area"
+type="text"
+required
+placeholder="e.g. Anna Nagar"
+class="w-full pl-11 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+</div>
+</div>
+</div>
+
+<!-- Password Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Password Field -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label for="password" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+Password
+</label>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">lock</span>
+<input
+id="password"
+name="password"
+type="password"
+required
+autocomplete="new-password"
+placeholder="••••••••"
+class="w-full pl-11 pr-11 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+<button
+type="button"
+id="togglePassword"
+class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors p-0.5 rounded focus:outline-none"
+aria-label="Show password"
+title="Show password"
+>
+<span class="material-symbols-outlined text-[20px] block" id="toggleIcon">visibility</span>
+</button>
+</div>
+</div>
+
+<!-- Confirm Password Field -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label for="confirmPassword" class="block font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
+Confirm Password
+</label>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">lock</span>
+<input
+id="confirmPassword"
+name="confirmPassword"
+type="password"
+required
+autocomplete="new-password"
+placeholder="••••••••"
+class="w-full pl-11 pr-11 py-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded-lg text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-sm transition-colors"
+>
+<button
+type="button"
+id="toggleConfirmPassword"
+class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors p-0.5 rounded focus:outline-none"
+aria-label="Show confirm password"
+title="Show confirm password"
+>
+<span class="material-symbols-outlined text-[20px] block" id="toggleConfirmIcon">visibility</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Primary Submit Button -->
+<button
+type="submit"
+id="registerSubmit"
+class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg py-3 px-6 rounded-lg shadow-sm hover:bg-primary-container transition-all font-semibold mt-2 cursor-pointer"
+>
+<span>Register</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+
+<!-- Login Link Section -->
+<div class="mt-6 pt-6 border-t border-outline-variant/30 text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+Already have an account?
+<a data-path="login" href="#" class="font-semibold text-secondary hover:underline ml-1">Login</a>
+</p>
+</div>
+</div>
+
+<!-- Archival Trust Sub-Card -->
+<div class="mt-6 p-space-md bg-surface-container-high rounded-xl flex items-center justify-center gap-space-sm text-center">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+Academic Community Trust • Verified Peer Access
+</span>
+</div>
+</div>
+</section>
+</div>
+
+<!-- Footer -->
+<footer class="w-full bg-surface-container border-t border-outline-variant/30 mt-space-xl">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-gutter lg:px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-outline-variant/20">
+<div class="md:col-span-6 space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<a data-path="home" href="#">
+<img src="/stitch/bookcycle_logo_original.png" alt="BookCycle Logo" class="h-8 w-auto block">
+</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+A community platform for Donate, Reuse and Recycle. Preserving educational literature and research materials through collective academic stewardship.
+</p>
+</div>
+<div class="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter">
+<div class="flex flex-col space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Catalog</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#">Home</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-material" href="#">Find Material</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="offer-material" href="#">Offer Material</a>
+</div>
+<div class="flex flex-col space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Platform</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a>
+</div>
+<div class="flex flex-col space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold mb-space-xs">Membership</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Login</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="register" href="#">Register</a>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant">
+<p class="font-body-sm text-body-sm">© 2025 BookCycle. Built for community educational sharing. Free &amp; non-commercial.</p>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-outline">Academic Stewardship • Open Exchange</span>
+</div>
+</div>
+</footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Password visibility toggles
+  function setupToggle(btnId, inputId, iconId) {
+    const btn = document.getElementById(btnId);
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (btn && input && icon) {
+      btn.addEventListener("click", function () {
+        const isPassword = input.getAttribute("type") === "password";
+        input.setAttribute("type", isPassword ? "text" : "password");
+        icon.textContent = isPassword ? "visibility_off" : "visibility";
+        btn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+        btn.setAttribute("title", isPassword ? "Hide password" : "Show password");
+      });
+    }
+  }
+
+  setupToggle("togglePassword", "password", "toggleIcon");
+  setupToggle("toggleConfirmPassword", "confirmPassword", "toggleConfirmIcon");
+
+  // Form handling & validation
+  const registerForm = document.getElementById("registerForm");
+  const registerSubmit = document.getElementById("registerSubmit");
+  const statusMsg = document.getElementById("statusMessage");
+  const fullNameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("email");
+  const roleSelect = document.getElementById("role");
+  const cityInput = document.getElementById("city");
+  const areaInput = document.getElementById("area");
+  const passwordInput = document.getElementById("password");
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const phoneInput = document.getElementById("phone");
+
+  function showStatus(text, isError) {
+    if (!statusMsg) return;
+    statusMsg.className = isError
+      ? "mb-6 p-space-sm rounded-lg text-body-sm font-body-sm bg-error-container text-on-error-container border border-error/20 flex items-center gap-2"
+      : "mb-6 p-space-sm rounded-lg text-body-sm font-body-sm bg-surface-container-high text-on-surface border border-outline-variant/40 flex items-center gap-2";
+    statusMsg.innerHTML = '<span class="material-symbols-outlined text-[18px]">' + (isError ? "error" : "check_circle") + '</span><span>' + text + '</span>';
+    statusMsg.classList.remove("hidden");
+  }
+
+  function setSubmitting(isSubmitting) {
+    if (!registerSubmit) return;
+    registerSubmit.disabled = isSubmitting;
+    if (isSubmitting) {
+      registerSubmit.classList.add("opacity-75", "cursor-wait");
+      registerSubmit.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Registering...</span>';
+    } else {
+      registerSubmit.classList.remove("opacity-75", "cursor-wait");
+      registerSubmit.innerHTML = '<span>Register</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+    }
+  }
+
+  if (registerForm) {
+    registerForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const fullName = fullNameInput ? fullNameInput.value.trim() : "";
+      const email = emailInput ? emailInput.value.trim() : "";
+      const role = roleSelect ? roleSelect.value : "";
+      const city = cityInput ? cityInput.value.trim() : "";
+      const area = areaInput ? areaInput.value.trim() : "";
+      const password = passwordInput ? passwordInput.value : "";
+      const confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : "";
+      const phone = phoneInput ? phoneInput.value.trim() : null;
+
+      if (!fullName) {
+        showStatus("Please enter your full name.", true);
+        if (fullNameInput) fullNameInput.focus();
+        return;
+      }
+
+      if (!email) {
+        showStatus("Please enter your institutional or academic email address.", true);
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (!email.includes("@")) {
+        showStatus("Please enter a valid academic or personal email address.", true);
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      const ALLOWED_ROLES = ['Student', 'Faculty', 'Community Scholar', 'Institution'];
+      if (!role || !ALLOWED_ROLES.includes(role)) {
+        showStatus("Please select a valid user classification.", true);
+        if (roleSelect) roleSelect.focus();
+        return;
+      }
+
+      if (!city) {
+        showStatus("Please enter your city.", true);
+        if (cityInput) cityInput.focus();
+        return;
+      }
+
+      if (!area) {
+        showStatus("Please enter your area or locality.", true);
+        if (areaInput) areaInput.focus();
+        return;
+      }
+
+      if (!password) {
+        showStatus("Please create a password.", true);
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        showStatus("Password must be at least 6 characters long.", true);
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showStatus("Passwords do not match. Please verify both fields.", true);
+        if (confirmPasswordInput) confirmPasswordInput.focus();
+        return;
+      }
+
+      setSubmitting(true);
+
+      try {
+        const response = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fullName: fullName,
+            email: email,
+            password: password,
+            role: role,
+            city: city,
+            area: area,
+            phone: phone
+          })
+        });
+
+        const data = await response.json().catch(function () {
+          return { success: false, message: "Invalid server response." };
+        });
+
+        if (!response.ok || !data.success) {
+          setSubmitting(false);
+          const errorMsg = data.message || "Registration failed. Please try again.";
+          showStatus(errorMsg, true);
+          if (emailInput && (response.status === 409 || (errorMsg && errorMsg.toLowerCase().includes("already exists")))) {
+            emailInput.focus();
+          }
+          return;
+        }
+
+        // Cache the safe profile in bookcycleUsers without passwords
+        const serverUser = data.user || {};
+        const safeProfile = {
+          id: serverUser.id || serverUser.supabaseUid || ("USR-" + Date.now()),
+          supabaseUid: serverUser.supabaseUid || null,
+          fullName: serverUser.fullName || fullName,
+          email: serverUser.email || email,
+          role: serverUser.role || role,
+          city: serverUser.city || city,
+          area: serverUser.area || area
+        };
+
+        try {
+          let users = [];
+          const raw = localStorage.getItem("bookcycleUsers");
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) users = parsed;
+            } catch (storageReadErr) {
+              console.error("Cache read error:", storageReadErr);
+            }
+          }
+          const existingIdx = users.findIndex(function (u) {
+            return u && u.email && u.email.trim().toLowerCase() === safeProfile.email.trim().toLowerCase();
+          });
+          if (existingIdx !== -1) {
+            users[existingIdx] = { ...users[existingIdx], ...safeProfile };
+          } else {
+            users.push(safeProfile);
+          }
+          localStorage.setItem("bookcycleUsers", JSON.stringify(users));
+        } catch (storageErr) {
+          console.error("Storage error:", storageErr);
+        }
+
+        showStatus("Registration successful! Your account has been created. Please log in with your credentials. Redirecting to login...", false);
+
+        setTimeout(function () {
+          window.location.href = "/stitch/login.html";
+        }, 1200);
+      } catch (networkErr) {
+        setSubmitting(false);
+        console.error("Registration network error:", networkErr);
+        showStatus("Unable to reach the server. Please check your network connection and verify the backend is running.", true);
+      }
+    });
+  }
+
+  // Route synchronization
+  const routes = {
+    home: "/stitch/home.html",
+    "find-material": "/stitch/find-material.html",
+    "offer-material": "/stitch/offer-material.html",
+    "my-listings": "/stitch/my-listings.html",
+    "my-requests": "/stitch/my-requests.html",
+    profile: "/stitch/profile.html",
+    notifications: "/stitch/notifications.html",
+    login: "/stitch/login.html",
+    register: "/stitch/register.html"
+  };
+
+  document.querySelectorAll("a[data-path]").forEach(function (link) {
+    const path = link.getAttribute("data-path");
+    if (routes[path]) {
+      link.setAttribute("href", routes[path]);
+      link.removeAttribute("target");
+    }
+  });
+});
+</script>
+</body>
+</html>
