@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test_api_security.mjs"
-  },
+  "start": "node server.js",
+  "test": "node test_api_security.mjs"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
