@@ -2,20 +2,72 @@ const { createClient } = require('@supabase/supabase-js');
 const dotenv = require('dotenv');
 const path = require('path');
 
+// Load environment variables from backend/.env if present
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+let clientInstance = null;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('Missing SUPABASE_URL or SUPABASE_ANON_KEY in environment variables.');
-  process.exit(1);
+/**
+ * Lazy factory for Supabase client.
+ * Returns initialized Supabase client if credentials are provided,
+ * or null if credentials are not configured.
+ */
+function getClient() {
+  if (clientInstance) {
+    return clientInstance;
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+  if (supabaseUrl && supabaseAnonKey) {
+    clientInstance = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false
+      }
+    });
+    return clientInstance;
+  }
+
+  return null;
 }
 
-const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false
+/**
+ * Resilient Supabase client proxy.
+ * Avoids process.exit(1) on module import so serverless boot and health checks succeed.
+ * If credentials are missing when an authentication operation is executed,
+ * it fails closed with an explicit configuration error rather than bypassing auth.
+ */
+const supabase = new Proxy({}, {
+  get(_target, prop) {
+    const client = getClient();
+    if (client) {
+      return client[prop];
+    }
+
+    if (prop === 'auth') {
+      return {
+        signUp: async () => ({
+          data: null,
+          error: new Error('Supabase authentication unavailable: SUPABASE_URL or SUPABASE_ANON_KEY is not configured.')
+        }),
+        signInWithPassword: async () => ({
+          data: null,
+          error: new Error('Supabase authentication unavailable: SUPABASE_URL or SUPABASE_ANON_KEY is not configured.')
+        }),
+        getUser: async () => ({
+          data: { user: null },
+          error: new Error('Supabase authentication unavailable: SUPABASE_URL or SUPABASE_ANON_KEY is not configured.')
+        }),
+        resetPasswordForEmail: async () => ({
+          data: null,
+          error: new Error('Supabase authentication unavailable: SUPABASE_URL or SUPABASE_ANON_KEY is not configured.')
+        })
+      };
+    }
+
+    throw new Error(`Supabase client operation "${String(prop)}" failed: SUPABASE_URL or SUPABASE_ANON_KEY is not configured.`);
   }
 });
 
