@@ -68,12 +68,16 @@ router.get('/', async (req, res) => {
   res.setHeader('Expires', '0');
 
   try {
-    // Authorization: fail closed with 404 if BOOKCYCLE_DIAG_KEY is missing or invalid
+    // Authorization: distinguish missing server key from invalid supplied key with generic codes
     const expectedKey = process.env.BOOKCYCLE_DIAG_KEY;
     const providedKey = req.headers['x-diag-key'];
 
-    if (!expectedKey || !verifySecret(providedKey, expectedKey)) {
-      return res.status(404).json({ success: false, message: 'Not found' });
+    if (!expectedKey) {
+      return res.status(500).json({ success: false, error: 'DIAG_KEY_NOT_CONFIGURED' });
+    }
+
+    if (!providedKey || !verifySecret(providedKey, expectedKey)) {
+      return res.status(403).json({ success: false, error: 'INVALID_DIAG_KEY' });
     }
 
     // Stage 0: Configuration inspection
