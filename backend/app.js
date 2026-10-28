@@ -9,6 +9,7 @@ const collectionRoutes = require('./routes/collectionRoutes');
 
 // Load environment variables from backend/.env if present
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+const diagRoutes = require('./routes/diagRoutes');
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use(['/api/auth', '/auth'], authRoutes);
 app.use(['/api/materials', '/materials'], materialRoutes);
 app.use(['/api/requests', '/requests'], requestRoutes);
 app.use(['/api/collections', '/collections'], collectionRoutes);
+app.use(['/api/diag', '/diag'], diagRoutes);
 
 // Health check endpoint
 app.get(['/api/health', '/health'], (req, res) => {
