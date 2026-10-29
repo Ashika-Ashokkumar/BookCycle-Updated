@@ -177,7 +177,8 @@ router.get('/', async (req, res) => {
       } else {
         tcpResult.attempted = true;
         const startTcp = Date.now();
-        const TOTAL_TCP_BUDGET_MS = 3000;
+        const TOTAL_TCP_BUDGET_MS = 8000;
+        const PER_CANDIDATE_TIMEOUT_MS = 4000;
 
         for (const candidate of usableCandidates) {
           const remainingTimeout = TOTAL_TCP_BUDGET_MS - (Date.now() - startTcp);
@@ -206,7 +207,7 @@ router.get('/', async (req, res) => {
               resolve();
             };
 
-            socket.setTimeout(remainingTimeout);
+            socket.setTimeout(Math.min(remainingTimeout, PER_CANDIDATE_TIMEOUT_MS));
             socket.once('connect', () => finish(null, true));
             socket.once('timeout', () => {
               failureCode = 'ETIMEDOUT';
