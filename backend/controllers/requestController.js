@@ -1,41 +1,110 @@
-const { pool } = require('../config/db');
+const { createClient } = require('@supabase/supabase-js');
+const baseSupabase = require('../config/supabase');
 const { resolveCaller } = require('../middleware/auth');
 
+/**
+ * Returns a user-scoped Supabase client when an Authorization header is provided,
+ * allowing PostgreSQL Row Level Security (RLS) to evaluate auth.uid() naturally.
+ * Falls back to the singleton base client for unauthenticated read operations.
+ *
+ * @param {import('express').Request} [req]
+ * @returns {import('@supabase/supabase-js').SupabaseClient}
+ */
+function getSupabaseClient(req) {
+  const authHeader = req && req.headers ? req.headers.authorization : null;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+  if (authHeader && authHeader.startsWith('Bearer ') && supabaseUrl && supabaseAnonKey) {
+    const token = authHeader.substring(7).trim();
+    const jwt = require('jsonwebtoken');
+    const decoded = jwt.decode(token);
+    const isSupabaseToken = decoded && (decoded.aud === 'authenticated' || (decoded.iss && decoded.iss.includes('supabase')));
+
+    if (isSupabaseToken) {
+      return createClient(supabaseUrl, supabaseAnonKey, {
+        global: {
+          headers: {
+            Authorization: authHeader
+          }
+        },
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false
+        }
+      });
+    }
+  }
+
+  return baseSupabase;
+}
+
+/**
+ * Format database request row to frontend-compatible object.
+ * Seamlessly handles both flat SQL rows and Supabase embedded relations.
+ */
 function formatRequest(row) {
   if (!row) return null;
+  const mat = row.material || {};
+  const reqUser = row.requester || {};
+  const ownUser = row.owner || {};
+
+  const ownerName = row.owner_name || ownUser.full_name || 'Academic Scholar';
+  const ownerEmail = row.owner_email || ownUser.email || '';
+  const ownerRole = row.owner_role || ownUser.role || 'Student';
+  const ownerCity = row.owner_city || ownUser.city || '';
+  const ownerArea = row.owner_area || ownUser.area || '';
+
+  const requesterName = row.requester_name || reqUser.full_name || 'Community Member';
+  const requesterEmail = row.requester_email || reqUser.email || '';
+  const requesterRole = row.requester_role || reqUser.role || 'Student';
+  const requesterCity = row.requester_city || reqUser.city || '';
+  const requesterArea = row.requester_area || reqUser.area || '';
+  const requesterPhone = row.requester_phone !== undefined ? row.requester_phone : (reqUser.phone || null);
+
+  const materialTitle = row.material_title || mat.title || 'Educational Material';
+  const materialPurpose = row.material_purpose || mat.purpose || 'Reuse';
+  const materialCategory = row.material_category || mat.category || 'Study Notes';
+  const materialCondition = row.material_condition || mat.material_condition || 'Good';
+  const materialQuantity = String(row.material_quantity || mat.quantity || '1');
+  const materialSubject = row.material_subject || mat.subject || 'General Studies';
+  const materialCity = row.material_city || mat.city || ownerCity || '';
+  const materialArea = row.material_area || mat.area || ownerArea || '';
+  const materialDescription = row.material_description || mat.description || '';
+
   return {
     id: row.id,
     code: 'REQ-' + row.id,
     materialId: row.material_id,
     materialCode: 'MAT-' + row.material_id,
-    title: row.material_title || 'Educational Material',
-    purpose: row.material_purpose || 'Reuse',
-    category: row.material_category || 'Study Notes',
-    condition: row.material_condition || 'Good',
-    quantity: String(row.material_quantity || '1'),
-    subject: row.material_subject || 'General Studies',
-    city: row.material_city || row.owner_city || '',
-    area: row.material_area || row.owner_area || '',
-    description: row.material_description || '',
+    title: materialTitle,
+    purpose: materialPurpose,
+    category: materialCategory,
+    condition: materialCondition,
+    quantity: materialQuantity,
+    subject: materialSubject,
+    city: materialCity,
+    area: materialArea,
+    description: materialDescription,
     image: '',
     owner: {
-      id: row.owner_id,
-      name: row.owner_name || 'Academic Scholar',
-      fullName: row.owner_name || 'Academic Scholar',
-      email: row.owner_email || '',
-      role: row.owner_role || 'Student',
-      city: row.owner_city || '',
-      area: row.owner_area || ''
+      id: row.owner_id || ownUser.id,
+      name: ownerName,
+      fullName: ownerName,
+      email: ownerEmail,
+      role: ownerRole,
+      city: ownerCity,
+      area: ownerArea
     },
     requester: {
-      id: row.requester_id,
-      name: row.requester_name || 'Community Member',
-      fullName: row.requester_name || 'Community Member',
-      email: row.requester_email || '',
-      role: row.requester_role || 'Student',
-      city: row.requester_city || '',
-      area: row.requester_area || '',
-      phone: row.requester_phone || null
+      id: row.requester_id || reqUser.id,
+      name: requesterName,
+      fullName: requesterName,
+      email: requesterEmail,
+      role: requesterRole,
+      city: requesterCity,
+      area: requesterArea,
+      phone: requesterPhone
     },
     reason: row.reason,
     handover: row.handover_method,
@@ -44,24 +113,63 @@ function formatRequest(row) {
   };
 }
 
-async function resolveUser(email) {
-  if (!email) return null;
-  const trimmed = email.trim().toLowerCase();
-  const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [trimmed]);
-  if (rows.length > 0) return rows[0];
-  const [insert] = await pool.query(
-    `INSERT INTO users (full_name, email, password_hash, role, city, area, status)
-     VALUES (?, ?, 'supabase_managed', 'Student', 'Madurai', 'General', 'Active')`,
-    [trimmed.split('@')[0], trimmed]
-  );
-  return {
-    id: insert.insertId,
-    full_name: trimmed.split('@')[0],
-    email: trimmed,
-    role: 'Student',
-    city: 'Madurai',
-    area: 'General'
-  };
+/**
+ * Helper to resolve user in Supabase public.users by email or caller UID
+ */
+async function resolveUser(client, email, callerUid) {
+  if (!email && !callerUid) return null;
+  const trimmed = email ? email.trim().toLowerCase() : null;
+
+  if (callerUid) {
+    const { data: userByUid } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .eq('supabase_uid', callerUid)
+      .maybeSingle();
+
+    if (userByUid) return userByUid;
+  }
+
+  if (trimmed) {
+    const { data: userByEmail } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .eq('email', trimmed)
+      .maybeSingle();
+
+    if (userByEmail) {
+      if (!userByEmail.supabase_uid && callerUid) {
+        await client
+          .from('users')
+          .update({ supabase_uid: callerUid })
+          .eq('id', userByEmail.id);
+        userByEmail.supabase_uid = callerUid;
+      }
+      return userByEmail;
+    }
+
+    // Auto-create user record in public.users if not yet present
+    const { data: created, error } = await client
+      .from('users')
+      .insert({
+        supabase_uid: callerUid || null,
+        full_name: trimmed.split('@')[0],
+        email: trimmed,
+        password_hash: 'supabase_managed',
+        role: 'Student',
+        city: 'Madurai',
+        area: 'General',
+        status: 'Active'
+      })
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .single();
+
+    if (!error && created) {
+      return created;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -71,65 +179,62 @@ async function resolveUser(email) {
 const getRequests = async (req, res) => {
   try {
     const { requesterEmail, ownerEmail, materialId, status } = req.query;
+    const client = getSupabaseClient(req);
 
-    let query = `
-      SELECT mr.*,
-             m.title as material_title,
-             m.purpose as material_purpose,
-             m.category as material_category,
-             m.material_condition as material_condition,
-             m.quantity as material_quantity,
-             m.subject as material_subject,
-             m.city as material_city,
-             m.area as material_area,
-             m.description as material_description,
-             m.status as material_status,
-             req_u.full_name as requester_name,
-             req_u.email as requester_email,
-             req_u.role as requester_role,
-             req_u.city as requester_city,
-             req_u.area as requester_area,
-             req_u.phone as requester_phone,
-             own_u.full_name as owner_name,
-             own_u.email as owner_email,
-             own_u.role as owner_role,
-             own_u.city as owner_city,
-             own_u.area as owner_area
-      FROM material_requests mr
-      JOIN materials m ON mr.material_id = m.id
-      JOIN users req_u ON mr.requester_id = req_u.id
-      JOIN users own_u ON mr.owner_id = own_u.id
-      WHERE 1=1
-    `;
-    const params = [];
+    let query = client
+      .from('material_requests')
+      .select('*, material:materials!material_id(*), requester:users!requester_id(id, full_name, email, role, city, area, phone), owner:users!owner_id(id, full_name, email, role, city, area)')
+      .order('created_at', { ascending: false });
 
     if (requesterEmail) {
-      query += ' AND req_u.email = ?';
-      params.push(requesterEmail.trim().toLowerCase());
+      const trimmedReq = requesterEmail.trim().toLowerCase();
+      const { data: reqUser } = await client
+        .from('users')
+        .select('id')
+        .eq('email', trimmedReq)
+        .maybeSingle();
+
+      if (reqUser) {
+        query = query.eq('requester_id', reqUser.id);
+      } else {
+        return res.status(200).json({ success: true, count: 0, requests: [] });
+      }
     }
 
     if (ownerEmail) {
-      query += ' AND own_u.email = ?';
-      params.push(ownerEmail.trim().toLowerCase());
+      const trimmedOwn = ownerEmail.trim().toLowerCase();
+      const { data: ownUser } = await client
+        .from('users')
+        .select('id')
+        .eq('email', trimmedOwn)
+        .maybeSingle();
+
+      if (ownUser) {
+        query = query.eq('owner_id', ownUser.id);
+      } else {
+        return res.status(200).json({ success: true, count: 0, requests: [] });
+      }
     }
 
     if (materialId) {
       const numMatId = Number(String(materialId).replace(/^MAT-/i, ''));
-      if (!isNaN(numMatId)) {
-        query += ' AND mr.material_id = ?';
-        params.push(numMatId);
+      if (!isNaN(numMatId) && numMatId > 0) {
+        query = query.eq('material_id', numMatId);
       }
     }
 
     if (status && status.toLowerCase() !== 'all') {
-      query += ' AND mr.status = ?';
-      params.push(status.toLowerCase());
+      query = query.eq('status', status.toLowerCase());
     }
 
-    query += ' ORDER BY mr.created_at DESC';
+    const { data: rows, error } = await query;
 
-    const [rows] = await pool.query(query, params);
-    const requests = rows.map(formatRequest);
+    if (error) {
+      console.error('getRequests query error:', error.message);
+      return res.status(500).json({ success: false, message: 'Server error retrieving requests.' });
+    }
+
+    const requests = (rows || []).map(formatRequest);
 
     return res.status(200).json({
       success: true,
@@ -167,13 +272,24 @@ const createRequest = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid material ID.' });
     }
 
+    const client = getSupabaseClient(req);
+
     // Fetch material and verify availability
-    const [matRows] = await pool.query('SELECT * FROM materials WHERE id = ?', [numMatId]);
-    if (matRows.length === 0) {
+    const { data: material, error: matErr } = await client
+      .from('materials')
+      .select('id, user_id, title, status, requests_count')
+      .eq('id', numMatId)
+      .maybeSingle();
+
+    if (matErr) {
+      console.error('createRequest material lookup error:', matErr.message);
+      return res.status(500).json({ success: false, message: 'Server error creating request.' });
+    }
+
+    if (!material) {
       return res.status(404).json({ success: false, message: 'Material not found.' });
     }
 
-    const material = matRows[0];
     if (material.status === 'Completed' || material.status === 'De-listed') {
       return res.status(400).json({
         success: false,
@@ -182,7 +298,7 @@ const createRequest = async (req, res) => {
     }
 
     // Resolve requester strictly from verified token
-    const requester = await resolveUser(caller.email);
+    const requester = await resolveUser(client, caller.email, caller.userId);
     if (!requester) {
       return res.status(401).json({ success: false, message: 'Valid requester identification required.' });
     }
@@ -196,82 +312,86 @@ const createRequest = async (req, res) => {
     }
 
     // Check for existing active request by this requester for this material
-    const [existingActive] = await pool.query(
-      "SELECT id, status FROM material_requests WHERE material_id = ? AND requester_id = ? AND status IN ('pending', 'accepted')",
-      [numMatId, requester.id]
-    );
-    if (existingActive.length > 0) {
+    const { data: existingActive, error: activeErr } = await client
+      .from('material_requests')
+      .select('id, status')
+      .eq('material_id', numMatId)
+      .eq('requester_id', requester.id)
+      .in('status', ['pending', 'accepted']);
+
+    if (activeErr) {
+      console.error('createRequest active check error:', activeErr.message);
+      return res.status(500).json({ success: false, message: 'Server error creating request.' });
+    }
+
+    if (existingActive && existingActive.length > 0) {
       return res.status(409).json({
         success: false,
         message: 'You already have an active request for this material.'
       });
     }
 
-    // Insert request
-    const [result] = await pool.query(
-      `INSERT INTO material_requests (material_id, requester_id, owner_id, reason, handover_method, status)
-       VALUES (?, ?, ?, ?, ?, 'pending')`,
-      [
-        numMatId,
-        requester.id,
-        material.user_id,
-        reason.trim(),
-        handover.trim()
-      ]
-    );
+    // Insert request into material_requests
+    const { data: createdReq, error: insertErr } = await client
+      .from('material_requests')
+      .insert({
+        material_id: numMatId,
+        requester_id: requester.id,
+        owner_id: material.user_id,
+        reason: reason.trim(),
+        handover_method: handover.trim(),
+        status: 'pending'
+      })
+      .select()
+      .single();
 
-    const newRequestId = result.insertId;
+    if (insertErr || !createdReq) {
+      console.error('createRequest insert error:', insertErr ? insertErr.message : 'Unknown error');
+      return res.status(400).json({ success: false, message: insertErr?.message || 'Server error creating request.' });
+    }
 
-    // Increment request count on material
-    await pool.query('UPDATE materials SET requests_count = requests_count + 1 WHERE id = ?', [numMatId]);
+    const newRequestId = createdReq.id;
 
     // Send notification to owner in notifications table
-    await pool.query(
-      `INSERT INTO notifications (user_id, type, title, message, related_request_id, is_read)
-       VALUES (?, 'new_request', ?, ?, ?, FALSE)`,
-      [
-        material.user_id,
-        `New request for ${material.title}`,
-        `${requester.full_name} submitted a request for your listing "${material.title}".`,
-        newRequestId
-      ]
-    );
+    try {
+      await client
+        .from('notifications')
+        .insert({
+          user_id: material.user_id,
+          type: 'new_request',
+          title: `New request for ${material.title}`,
+          message: `${requester.full_name} submitted a request for your listing "${material.title}".`,
+          related_request_id: newRequestId,
+          is_read: false
+        });
+    } catch (notifErr) {
+      console.warn('Could not insert notification via client RLS:', notifErr.message);
+    }
 
-    // Fetch and return complete request object
-    const [createdRows] = await pool.query(`
-      SELECT mr.*,
-             m.title as material_title,
-             m.purpose as material_purpose,
-             m.category as material_category,
-             m.material_condition as material_condition,
-             m.quantity as material_quantity,
-             m.subject as material_subject,
-             m.city as material_city,
-             m.area as material_area,
-             m.description as material_description,
-             m.status as material_status,
-             req_u.full_name as requester_name,
-             req_u.email as requester_email,
-             req_u.role as requester_role,
-             req_u.city as requester_city,
-             req_u.area as requester_area,
-             req_u.phone as requester_phone,
-             own_u.full_name as owner_name,
-             own_u.email as owner_email,
-             own_u.role as owner_role,
-             own_u.city as owner_city,
-             own_u.area as owner_area
-      FROM material_requests mr
-      JOIN materials m ON mr.material_id = m.id
-      JOIN users req_u ON mr.requester_id = req_u.id
-      JOIN users own_u ON mr.owner_id = own_u.id
-      WHERE mr.id = ?
-    `, [newRequestId]);
+    // Fetch and return complete request object with joins
+    const { data: fullReq, error: fetchFullErr } = await client
+      .from('material_requests')
+      .select('*, material:materials!material_id(*), requester:users!requester_id(id, full_name, email, role, city, area, phone), owner:users!owner_id(id, full_name, email, role, city, area)')
+      .eq('id', newRequestId)
+      .single();
+
+    if (fetchFullErr || !fullReq) {
+      return res.status(201).json({
+        success: true,
+        message: 'Request submitted successfully.',
+        request: formatRequest({
+          ...createdReq,
+          material_title: material.title,
+          requester_name: requester.full_name,
+          requester_email: requester.email
+        })
+      });
+    }
 
     return res.status(201).json({
       success: true,
       message: 'Request submitted successfully.',
-      request: formatRequest(createdRows[0])
+      request: formatRequest(fullReq)
     });
   } catch (err) {
     console.error('createRequest error:', err.message);
@@ -303,25 +423,23 @@ const updateRequestStatus = async (req, res) => {
     }
 
     const newStatus = status.toLowerCase();
+    const client = getSupabaseClient(req);
 
-    // Fetch existing request
-    const [existing] = await pool.query(`
-      SELECT mr.*,
-             m.title as material_title,
-             own_u.email as owner_email,
-             req_u.email as requester_email
-      FROM material_requests mr
-      JOIN materials m ON mr.material_id = m.id
-      JOIN users own_u ON mr.owner_id = own_u.id
-      JOIN users req_u ON mr.requester_id = req_u.id
-      WHERE mr.id = ?
-    `, [numericId]);
+    // Fetch existing request with embedded relations
+    const { data: currentReq, error: fetchErr } = await client
+      .from('material_requests')
+      .select('*, material:materials!material_id(id, title, user_id, status), owner:users!owner_id(id, email), requester:users!requester_id(id, email)')
+      .eq('id', numericId)
+      .maybeSingle();
 
-    if (existing.length === 0) {
-      return res.status(404).json({ success: false, message: 'Request not found.' });
+    if (fetchErr) {
+      console.error('updateRequestStatus fetch error:', fetchErr.message);
+      return res.status(500).json({ success: false, message: 'Server error updating request status.' });
     }
 
-    const currentReq = existing[0];
+    if (!currentReq) {
+      return res.status(404).json({ success: false, message: 'Request not found.' });
+    }
 
     // Authenticate caller
     const caller = await resolveCaller(req);
@@ -330,8 +448,10 @@ const updateRequestStatus = async (req, res) => {
     }
 
     const callerEmail = caller.email.toLowerCase();
-    const ownerEmail = (currentReq.owner_email || '').toLowerCase();
-    const requesterEmail = (currentReq.requester_email || '').toLowerCase();
+    const ownerEmail = (currentReq.owner?.email || '').toLowerCase();
+    const requesterEmail = (currentReq.requester?.email || '').toLowerCase();
+
+    const matTitle = currentReq.material?.title || 'Educational Material';
 
     // Enforce role-based state transitions
     if (newStatus === 'accepted' || newStatus === 'rejected') {
@@ -339,23 +459,32 @@ const updateRequestStatus = async (req, res) => {
         return res.status(403).json({ success: false, message: 'Only the material owner can accept or reject requests.' });
       }
 
-      await pool.query('UPDATE material_requests SET status = ? WHERE id = ?', [newStatus, numericId]);
+      const { error: updateErr } = await client
+        .from('material_requests')
+        .update({ status: newStatus })
+        .eq('id', numericId);
+
+      if (updateErr) {
+        console.error('updateRequestStatus update error:', updateErr.message);
+        return res.status(400).json({ success: false, message: updateErr.message || 'Server error updating request status.' });
+      }
 
       if (newStatus === 'accepted') {
-        // Mark material as Reserved
-        await pool.query("UPDATE materials SET status = 'Reserved' WHERE id = ?", [currentReq.material_id]);
-
         // Notify requester
-        await pool.query(
-          `INSERT INTO notifications (user_id, type, title, message, related_request_id, is_read)
-           VALUES (?, 'request_accepted', ?, ?, ?, FALSE)`,
-          [
-            currentReq.requester_id,
-            `Your request for ${currentReq.material_title} was accepted!`,
-            `The listing owner accepted your request. Handover method: ${currentReq.handover_method}.`,
-            numericId
-          ]
-        );
+        try {
+          await client
+            .from('notifications')
+            .insert({
+              user_id: currentReq.requester_id,
+              type: 'request_accepted',
+              title: `Your request for ${matTitle} was accepted!`,
+              message: `The listing owner accepted your request. Handover method: ${currentReq.handover_method}.`,
+              related_request_id: numericId,
+              is_read: false
+            });
+        } catch (notifErr) {
+          console.warn('Could not insert accepted notification:', notifErr.message);
+        }
       }
     } else if (newStatus === 'completed') {
       if (callerEmail !== ownerEmail && callerEmail !== requesterEmail) {
@@ -365,23 +494,28 @@ const updateRequestStatus = async (req, res) => {
         });
       }
 
-      await pool.query('UPDATE material_requests SET status = ? WHERE id = ?', [newStatus, numericId]);
-      await pool.query("UPDATE materials SET status = 'Completed' WHERE id = ?", [currentReq.material_id]);
+      const { error: updateErr } = await client
+        .from('material_requests')
+        .update({ status: newStatus })
+        .eq('id', numericId);
+
+      if (updateErr) {
+        console.error('updateRequestStatus update error:', updateErr.message);
+        return res.status(400).json({ success: false, message: updateErr.message || 'Server error updating request status.' });
+      }
     } else if (newStatus === 'cancelled') {
       if (callerEmail !== ownerEmail && callerEmail !== requesterEmail) {
         return res.status(403).json({ success: false, message: 'Unauthorized to cancel this request.' });
       }
 
-      await pool.query('UPDATE material_requests SET status = ? WHERE id = ?', [newStatus, numericId]);
+      const { error: updateErr } = await client
+        .from('material_requests')
+        .update({ status: newStatus })
+        .eq('id', numericId);
 
-      // Safe restoration: only restore material to Available if no OTHER accepted request exists
-      const [otherAccepted] = await pool.query(
-        "SELECT id FROM material_requests WHERE material_id = ? AND status = 'accepted' AND id != ?",
-        [currentReq.material_id, numericId]
-      );
-
-      if (otherAccepted.length === 0) {
-        await pool.query("UPDATE materials SET status = 'Available' WHERE id = ? AND status = 'Reserved'", [currentReq.material_id]);
+      if (updateErr) {
+        console.error('updateRequestStatus update error:', updateErr.message);
+        return res.status(400).json({ success: false, message: updateErr.message || 'Server error updating request status.' });
       }
     }
 

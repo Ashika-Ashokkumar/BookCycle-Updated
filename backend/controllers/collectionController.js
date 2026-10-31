@@ -1,37 +1,83 @@
-const { pool } = require('../config/db');
+const { createClient } = require('@supabase/supabase-js');
+const baseSupabase = require('../config/supabase');
 const { resolveCaller } = require('../middleware/auth');
 
+/**
+ * Returns a user-scoped Supabase client when an Authorization header is provided,
+ * allowing PostgreSQL Row Level Security (RLS) to evaluate auth.uid() naturally.
+ * Falls back to the singleton base client for unauthenticated operations.
+ *
+ * @param {import('express').Request} [req]
+ * @returns {import('@supabase/supabase-js').SupabaseClient}
+ */
+function getSupabaseClient(req) {
+  const authHeader = req && req.headers ? req.headers.authorization : null;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+  if (authHeader && authHeader.startsWith('Bearer ') && supabaseUrl && supabaseAnonKey) {
+    const token = authHeader.substring(7).trim();
+    const jwt = require('jsonwebtoken');
+    const decoded = jwt.decode(token);
+    const isSupabaseToken = decoded && (decoded.aud === 'authenticated' || (decoded.iss && decoded.iss.includes('supabase')));
+
+    if (isSupabaseToken) {
+      return createClient(supabaseUrl, supabaseAnonKey, {
+        global: {
+          headers: {
+            Authorization: authHeader
+          }
+        },
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false
+        }
+      });
+    }
+  }
+
+  return baseSupabase;
+}
+
+/**
+ * Format database collection row to frontend-compatible object.
+ * Seamlessly handles both flat SQL rows and Supabase embedded relations.
+ */
 function formatCollection(row) {
   if (!row) return null;
+  const mat = row.material || {};
+  const rec = row.recycler || {};
+  const own = row.owner || {};
+
   return {
     id: row.id,
     code: 'creq_' + row.id,
     materialId: row.material_id,
-    materialTitle: row.material_title || 'Recyclable Educational Material',
-    materialCategory: row.material_category || 'Loose Papers',
-    materialQuantity: String(row.material_quantity || '1'),
-    materialCondition: row.material_condition || 'Recyclable',
+    materialTitle: row.material_title || mat.title || 'Recyclable Educational Material',
+    materialCategory: row.material_category || mat.category || 'Loose Papers',
+    materialQuantity: String(row.material_quantity || mat.quantity || '1'),
+    materialCondition: row.material_condition || mat.material_condition || 'Recyclable',
     materialPurpose: 'Recycle',
-    materialCity: row.material_city || '',
+    materialCity: row.material_city || mat.city || '',
     recycler: {
-      id: row.recycler_id,
-      bizName: row.recycler_name || 'Cauvery Paper Reclamation & Print',
-      contactPerson: row.recycler_contact || 'Sundaram K.',
-      mobileNumber: row.recycler_phone || '',
-      email: row.recycler_email || '',
-      businessType: row.recycler_type || 'Paper Recycling',
-      city: row.recycler_city || 'Madurai',
-      area: row.recycler_area || 'Simmakkal',
-      address: row.recycler_address || ''
+      id: row.recycler_id || rec.id,
+      bizName: row.recycler_name || rec.business_name || 'Cauvery Paper Reclamation & Print',
+      contactPerson: row.recycler_contact || rec.contact_person || 'Sundaram K.',
+      mobileNumber: row.recycler_phone || rec.phone || '',
+      email: row.recycler_email || rec.email || '',
+      businessType: row.recycler_type || rec.business_type || 'Paper Recycling',
+      city: row.recycler_city || rec.city || 'Madurai',
+      area: row.recycler_area || rec.area || 'Simmakkal',
+      address: row.recycler_address || rec.address || ''
     },
     materialOwner: {
-      id: row.owner_id,
-      name: row.owner_name || 'Listing Owner',
-      fullName: row.owner_name || 'Listing Owner',
-      email: row.owner_email || '',
-      role: row.owner_role || 'Student',
-      city: row.owner_city || '',
-      area: row.owner_area || ''
+      id: row.owner_id || own.id,
+      name: row.owner_name || own.full_name || 'Listing Owner',
+      fullName: row.owner_name || own.full_name || 'Listing Owner',
+      email: row.owner_email || own.email || '',
+      role: row.owner_role || own.role || 'Student',
+      city: row.owner_city || own.city || '',
+      area: row.owner_area || own.area || ''
     },
     scheduledDate: row.scheduled_date ? new Date(row.scheduled_date).toISOString().slice(0, 10) : null,
     scheduledTime: row.scheduled_time || null,
@@ -42,45 +88,92 @@ function formatCollection(row) {
   };
 }
 
-async function resolveRecycler(email, bizName) {
+/**
+ * Helper to resolve an approved recycler in public.recyclers
+ */
+async function resolveRecycler(client, email, bizName) {
   const trimmedEmail = (email || '').trim().toLowerCase();
   if (trimmedEmail) {
-    const [rows] = await pool.query('SELECT * FROM recyclers WHERE email = ?', [trimmedEmail]);
-    if (rows.length > 0) return rows[0];
+    const { data: recByEmail } = await client
+      .from('recyclers')
+      .select('id, business_name, contact_person, phone, email, business_type, city, area, address, status')
+      .eq('email', trimmedEmail)
+      .maybeSingle();
+
+    if (recByEmail) return recByEmail;
   }
-  // Auto-provision recycler record to satisfy foreign key
-  const name = bizName ? bizName.trim() : 'Cauvery Paper Reclamation & Print';
-  const recEmail = trimmedEmail || `recycler_${Date.now()}@bookcycle.org`;
-  const [insert] = await pool.query(
-    `INSERT INTO recyclers (business_name, contact_person, phone, email, business_type, city, area, address, password_hash, status)
-     VALUES (?, 'Sundaram K.', '+91 98421 77321', ?, 'Paper & Cardboard', 'Madurai', 'Simmakkal', '14 North Veli Street, Simmakkal', 'supabase_managed', 'Approved')`,
-    [name, recEmail]
-  );
-  return {
-    id: insert.insertId,
-    business_name: name,
-    email: recEmail,
-    contact_person: 'Sundaram K.',
-    phone: '+91 98421 77321'
-  };
+
+  if (bizName && bizName.trim()) {
+    const { data: recByName } = await client
+      .from('recyclers')
+      .select('id, business_name, contact_person, phone, email, business_type, city, area, address, status')
+      .ilike('business_name', bizName.trim())
+      .maybeSingle();
+
+    if (recByName) return recByName;
+  }
+
+  // Fallback: pick any approved recycler if available
+  const { data: anyRecycler } = await client
+    .from('recyclers')
+    .select('id, business_name, contact_person, phone, email, business_type, city, area, address, status')
+    .eq('status', 'Approved')
+    .limit(1)
+    .maybeSingle();
+
+  if (anyRecycler) return anyRecycler;
+
+  return null;
 }
 
-async function resolveUser(email) {
-  if (!email) return null;
-  const trimmed = email.trim().toLowerCase();
-  const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [trimmed]);
-  if (rows.length > 0) return rows[0];
-  const [insert] = await pool.query(
-    `INSERT INTO users (full_name, email, password_hash, role, city, area, status)
-     VALUES (?, ?, 'supabase_managed', 'Student', 'Madurai', 'General', 'Active')`,
-    [trimmed.split('@')[0], trimmed]
-  );
-  return {
-    id: insert.insertId,
-    full_name: trimmed.split('@')[0],
-    email: trimmed,
-    role: 'Student'
-  };
+/**
+ * Helper to resolve user in Supabase public.users by email or caller UID
+ */
+async function resolveUser(client, email, callerUid) {
+  if (!email && !callerUid) return null;
+  const trimmed = email ? email.trim().toLowerCase() : null;
+
+  if (callerUid) {
+    const { data: userByUid } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .eq('supabase_uid', callerUid)
+      .maybeSingle();
+
+    if (userByUid) return userByUid;
+  }
+
+  if (trimmed) {
+    const { data: userByEmail } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .eq('email', trimmed)
+      .maybeSingle();
+
+    if (userByEmail) return userByEmail;
+
+    // Auto-create user record in public.users if not present
+    const { data: created, error } = await client
+      .from('users')
+      .insert({
+        supabase_uid: callerUid || null,
+        full_name: trimmed.split('@')[0],
+        email: trimmed,
+        password_hash: 'supabase_managed',
+        role: 'Student',
+        city: 'Madurai',
+        area: 'General',
+        status: 'Active'
+      })
+      .select('id, full_name, email, role, city, area, phone, supabase_uid')
+      .single();
+
+    if (!error && created) {
+      return created;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -90,54 +183,55 @@ async function resolveUser(email) {
 const getCollections = async (req, res) => {
   try {
     const { recyclerEmail, ownerEmail, status } = req.query;
+    const client = getSupabaseClient(req);
 
-    let query = `
-      SELECT cr.*,
-             m.title as material_title,
-             m.category as material_category,
-             m.quantity as material_quantity,
-             m.material_condition as material_condition,
-             m.city as material_city,
-             rec.business_name as recycler_name,
-             rec.contact_person as recycler_contact,
-             rec.phone as recycler_phone,
-             rec.email as recycler_email,
-             rec.business_type as recycler_type,
-             rec.city as recycler_city,
-             rec.area as recycler_area,
-             rec.address as recycler_address,
-             own.full_name as owner_name,
-             own.email as owner_email,
-             own.role as owner_role,
-             own.city as owner_city,
-             own.area as owner_area
-      FROM collection_requests cr
-      JOIN materials m ON cr.material_id = m.id
-      JOIN recyclers rec ON cr.recycler_id = rec.id
-      JOIN users own ON cr.owner_id = own.id
-      WHERE 1=1
-    `;
-    const params = [];
+    let query = client
+      .from('collection_requests')
+      .select('*, material:materials!material_id(*), recycler:recyclers!recycler_id(*), owner:users!owner_id(*)')
+      .order('created_at', { ascending: false });
 
     if (recyclerEmail) {
-      query += ' AND rec.email = ?';
-      params.push(recyclerEmail.trim().toLowerCase());
+      const trimmedRec = recyclerEmail.trim().toLowerCase();
+      const { data: recUser } = await client
+        .from('recyclers')
+        .select('id')
+        .eq('email', trimmedRec)
+        .maybeSingle();
+
+      if (recUser) {
+        query = query.eq('recycler_id', recUser.id);
+      } else {
+        return res.status(200).json({ success: true, count: 0, collections: [] });
+      }
     }
 
     if (ownerEmail) {
-      query += ' AND own.email = ?';
-      params.push(ownerEmail.trim().toLowerCase());
+      const trimmedOwn = ownerEmail.trim().toLowerCase();
+      const { data: ownUser } = await client
+        .from('users')
+        .select('id')
+        .eq('email', trimmedOwn)
+        .maybeSingle();
+
+      if (ownUser) {
+        query = query.eq('owner_id', ownUser.id);
+      } else {
+        return res.status(200).json({ success: true, count: 0, collections: [] });
+      }
     }
 
     if (status && status.toLowerCase() !== 'all') {
-      query += ' AND cr.status = ?';
-      params.push(status);
+      query = query.eq('status', status);
     }
 
-    query += ' ORDER BY cr.created_at DESC';
+    const { data: rows, error } = await query;
 
-    const [rows] = await pool.query(query, params);
-    const collections = rows.map(formatCollection);
+    if (error) {
+      console.error('getCollections query error:', error.message);
+      return res.status(500).json({ success: false, message: 'Server error retrieving collections.' });
+    }
+
+    const collections = (rows || []).map(formatCollection);
 
     return res.status(200).json({
       success: true,
@@ -175,65 +269,107 @@ const createCollection = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid material ID.' });
     }
 
-    // Verify material exists
-    const [matRows] = await pool.query('SELECT id, user_id FROM materials WHERE id = ?', [numMatId]);
-    if (matRows.length === 0) {
+    const client = getSupabaseClient(req);
+
+    // Verify material exists and check availability
+    const { data: material, error: matErr } = await client
+      .from('materials')
+      .select('id, user_id, title, purpose, category, quantity, material_condition, city, status')
+      .eq('id', numMatId)
+      .maybeSingle();
+
+    if (matErr) {
+      console.error('createCollection material error:', matErr.message);
+      return res.status(500).json({ success: false, message: 'Server error creating collection request.' });
+    }
+
+    if (!material) {
       return res.status(404).json({ success: false, message: 'Material not found.' });
     }
 
-    const recycler = await resolveRecycler(recyclerEmail, recyclerName);
-    const owner = await resolveUser(caller.email);
+    if (material.status === 'Completed' || material.status === 'De-listed') {
+      return res.status(400).json({
+        success: false,
+        message: `This material is currently ${material.status} and cannot be scheduled for collection.`
+      });
+    }
+
+    // Resolve owner strictly from verified caller token
+    const owner = await resolveUser(client, caller.email, caller.userId);
     if (!owner) {
       return res.status(401).json({ success: false, message: 'Valid owner identification required.' });
     }
 
-    const [result] = await pool.query(
-      `INSERT INTO collection_requests
-         (material_id, recycler_id, owner_id, scheduled_date, scheduled_time, status)
-       VALUES (?, ?, ?, ?, ?, 'Pending')`,
-      [
-        numMatId,
-        recycler.id,
-        owner.id,
-        scheduledDate ? new Date(scheduledDate) : null,
-        scheduledTime ? String(scheduledTime).trim() : null
-      ]
-    );
+    // Ownership check: only the listing owner can request collection
+    if (material.user_id !== owner.id) {
+      return res.status(403).json({
+        success: false,
+        message: 'Unauthorized. You can only request collection for your own listed material.'
+      });
+    }
 
-    const newId = result.insertId;
+    // Resolve recycler partner
+    const recycler = await resolveRecycler(client, recyclerEmail, recyclerName);
+    if (!recycler) {
+      return res.status(404).json({
+        success: false,
+        message: 'No registered recycler partner found. Please select an approved recycler partner.'
+      });
+    }
 
-    // Fetch complete object
-    const [rows] = await pool.query(`
-      SELECT cr.*,
-             m.title as material_title,
-             m.category as material_category,
-             m.quantity as material_quantity,
-             m.material_condition as material_condition,
-             m.city as material_city,
-             rec.business_name as recycler_name,
-             rec.contact_person as recycler_contact,
-             rec.phone as recycler_phone,
-             rec.email as recycler_email,
-             rec.business_type as recycler_type,
-             rec.city as recycler_city,
-             rec.area as recycler_area,
-             rec.address as recycler_address,
-             own.full_name as owner_name,
-             own.email as owner_email,
-             own.role as owner_role,
-             own.city as owner_city,
-             own.area as owner_area
-      FROM collection_requests cr
-      JOIN materials m ON cr.material_id = m.id
-      JOIN recyclers rec ON cr.recycler_id = rec.id
-      JOIN users own ON cr.owner_id = own.id
-      WHERE cr.id = ?
-    `, [newId]);
+    // Insert collection request under RLS
+    const { data: createdReq, error: insertErr } = await client
+      .from('collection_requests')
+      .insert({
+        material_id: numMatId,
+        recycler_id: recycler.id,
+        owner_id: owner.id,
+        scheduled_date: scheduledDate ? new Date(scheduledDate).toISOString().slice(0, 10) : null,
+        scheduled_time: scheduledTime ? String(scheduledTime).trim() : null,
+        status: 'Pending'
+      })
+      .select()
+      .single();
+
+    if (insertErr || !createdReq) {
+      console.error('createCollection insert error:', insertErr ? insertErr.message : 'Unknown error');
+      return res.status(500).json({ success: false, message: 'Server error creating collection request.' });
+    }
+
+    const newId = createdReq.id;
+
+    // Fetch complete object with joined relations
+    const { data: fullReq, error: fetchFullErr } = await client
+      .from('collection_requests')
+      .select('*, material:materials!material_id(*), recycler:recyclers!recycler_id(*), owner:users!owner_id(*)')
+      .eq('id', newId)
+      .single();
+
+    if (fetchFullErr || !fullReq) {
+      return res.status(201).json({
+        success: true,
+        message: 'Collection request sent to recycler.',
+        collection: formatCollection({
+          ...createdReq,
+          material_title: material.title,
+          material_category: material.category,
+          material_quantity: material.quantity,
+          material_condition: material.material_condition,
+          material_city: material.city,
+          recycler_name: recycler.business_name,
+          recycler_contact: recycler.contact_person,
+          recycler_phone: recycler.phone,
+          recycler_email: recycler.email,
+          owner_name: owner.full_name,
+          owner_email: owner.email
+        })
+      });
+    }
 
     return res.status(201).json({
       success: true,
       message: 'Collection request sent to recycler.',
-      collection: formatCollection(rows[0])
+      collection: formatCollection(fullReq)
     });
   } catch (err) {
     console.error('createCollection error:', err.message);
@@ -264,21 +400,23 @@ const updateCollectionStatus = async (req, res) => {
       });
     }
 
-    const [existing] = await pool.query(`
-      SELECT cr.*,
-             own.email as owner_email,
-             rec.email as recycler_email
-      FROM collection_requests cr
-      JOIN users own ON cr.owner_id = own.id
-      JOIN recyclers rec ON cr.recycler_id = rec.id
-      WHERE cr.id = ?
-    `, [numericId]);
+    const client = getSupabaseClient(req);
 
-    if (existing.length === 0) {
-      return res.status(404).json({ success: false, message: 'Collection request not found.' });
+    // Fetch existing request with embedded relations
+    const { data: currentReq, error: fetchErr } = await client
+      .from('collection_requests')
+      .select('*, owner:users!owner_id(id, email), recycler:recyclers!recycler_id(id, email)')
+      .eq('id', numericId)
+      .maybeSingle();
+
+    if (fetchErr) {
+      console.error('updateCollectionStatus fetch error:', fetchErr.message);
+      return res.status(500).json({ success: false, message: 'Server error updating collection status.' });
     }
 
-    const currentReq = existing[0];
+    if (!currentReq) {
+      return res.status(404).json({ success: false, message: 'Collection request not found.' });
+    }
 
     // Authenticate caller: only participating owner or recycler allowed
     const caller = await resolveCaller(req);
@@ -287,8 +425,8 @@ const updateCollectionStatus = async (req, res) => {
     }
 
     const callerEmail = caller.email.toLowerCase();
-    const ownerEmail = (currentReq.owner_email || '').toLowerCase();
-    const recyclerEmail = (currentReq.recycler_email || '').toLowerCase();
+    const ownerEmail = (currentReq.owner?.email || '').toLowerCase();
+    const recyclerEmail = (currentReq.recycler?.email || '').toLowerCase();
 
     if (callerEmail !== ownerEmail && callerEmail !== recyclerEmail) {
       return res.status(403).json({
@@ -297,15 +435,14 @@ const updateCollectionStatus = async (req, res) => {
       });
     }
 
-    if (status === 'Completed') {
-      await pool.query(
-        'UPDATE collection_requests SET status = ?, completed_at = NOW() WHERE id = ?',
-        [status, numericId]
-      );
-      // Mark linked material as Completed
-      await pool.query("UPDATE materials SET status = 'Completed' WHERE id = ?", [currentReq.material_id]);
-    } else {
-      await pool.query('UPDATE collection_requests SET status = ? WHERE id = ?', [status, numericId]);
+    const { error: updateErr } = await client
+      .from('collection_requests')
+      .update({ status })
+      .eq('id', numericId);
+
+    if (updateErr) {
+      console.error('updateCollectionStatus update error:', updateErr.message);
+      return res.status(400).json({ success: false, message: updateErr.message || 'Server error updating collection status.' });
     }
 
     return res.status(200).json({

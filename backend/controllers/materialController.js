@@ -1,11 +1,58 @@
-const { pool } = require('../config/db');
+const { createClient } = require('@supabase/supabase-js');
+const baseSupabase = require('../config/supabase');
 const { resolveCaller } = require('../middleware/auth');
 
 /**
- * Format database material row to frontend-compatible object
+ * Returns a user-scoped Supabase client when an Authorization header is provided,
+ * allowing PostgreSQL Row Level Security (RLS) to evaluate auth.uid() naturally.
+ * Falls back to the singleton base client for unauthenticated read operations.
+ *
+ * @param {import('express').Request} [req]
+ * @returns {import('@supabase/supabase-js').SupabaseClient}
+ */
+function getSupabaseClient(req) {
+  const authHeader = req && req.headers ? req.headers.authorization : null;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+  if (authHeader && authHeader.startsWith('Bearer ') && supabaseUrl && supabaseAnonKey) {
+    const token = authHeader.substring(7).trim();
+    const jwt = require('jsonwebtoken');
+    const decoded = jwt.decode(token);
+    const isSupabaseToken = decoded && (decoded.aud === 'authenticated' || (decoded.iss && decoded.iss.includes('supabase')));
+
+    if (isSupabaseToken) {
+      return createClient(supabaseUrl, supabaseAnonKey, {
+        global: {
+          headers: {
+            Authorization: authHeader
+          }
+        },
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false
+        }
+      });
+    }
+  }
+
+  return baseSupabase;
+}
+
+/**
+ * Format database material row to frontend-compatible object.
+ * Seamlessly handles both flat MySQL row formats and Supabase embedded owner objects.
  */
 function formatMaterial(row) {
   if (!row) return null;
+  const ownerObj = row.owner || row.users || {};
+  const ownerName = row.owner_name || ownerObj.full_name || 'Academic Scholar';
+  const ownerEmail = row.owner_email || ownerObj.email || '';
+  const ownerRole = row.owner_role || ownerObj.role || 'Student';
+  const ownerCity = row.owner_city || ownerObj.city || row.city;
+  const ownerArea = row.owner_area || ownerObj.area || row.area;
+  const ownerPhone = row.owner_phone !== undefined ? row.owner_phone : (ownerObj.phone !== undefined ? ownerObj.phone : null);
+
   return {
     id: row.id,
     code: 'MAT-' + row.id,
@@ -24,13 +71,13 @@ function formatMaterial(row) {
     requests: row.requests_count || 0,
     owner: {
       id: row.user_id,
-      name: row.owner_name || 'Academic Scholar',
-      fullName: row.owner_name || 'Academic Scholar',
-      email: row.owner_email || '',
-      role: row.owner_role || 'Student',
-      city: row.owner_city || row.city,
-      area: row.owner_area || row.area,
-      phone: row.owner_phone || null
+      name: ownerName,
+      fullName: ownerName,
+      email: ownerEmail,
+      role: ownerRole,
+      city: ownerCity,
+      area: ownerArea,
+      phone: ownerPhone
     },
     date: row.created_at ? new Date(row.created_at).toISOString().slice(0, 10) : '',
     createdAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString()
@@ -38,32 +85,63 @@ function formatMaterial(row) {
 }
 
 /**
- * Helper to resolve user ID by ID or Email
+ * Helper to resolve internal user record by ID, Email, or Supabase Auth UID.
  */
-async function resolveUserId(userId, email) {
-  if (userId) {
-    const [rows] = await pool.query('SELECT id, full_name, email, role, city, area FROM users WHERE id = ?', [userId]);
-    if (rows.length > 0) return rows[0];
+async function resolveUserId(client, userId, email, callerUid) {
+  if (callerUid) {
+    const { data: userByUid } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area')
+      .eq('supabase_uid', callerUid)
+      .maybeSingle();
+
+    if (userByUid) return userByUid;
   }
+
+  if (userId) {
+    const isNumeric = Number.isInteger(Number(userId));
+    if (isNumeric) {
+      const { data: userById } = await client
+        .from('users')
+        .select('id, full_name, email, role, city, area')
+        .eq('id', Number(userId))
+        .maybeSingle();
+
+      if (userById) return userById;
+    }
+  }
+
   if (email) {
     const trimmed = email.trim().toLowerCase();
-    const [rows] = await pool.query('SELECT id, full_name, email, role, city, area FROM users WHERE email = ?', [trimmed]);
-    if (rows.length > 0) return rows[0];
-    // If not found in MySQL, check if we need to auto-create user record
-    const [insertResult] = await pool.query(
-      `INSERT INTO users (full_name, email, password_hash, role, city, area, status)
-       VALUES (?, ?, 'supabase_managed', 'Student', 'Madurai', 'General', 'Active')`,
-      [trimmed.split('@')[0], trimmed]
-    );
-    return {
-      id: insertResult.insertId,
-      full_name: trimmed.split('@')[0],
-      email: trimmed,
-      role: 'Student',
-      city: 'Madurai',
-      area: 'General'
-    };
+    const { data: userByEmail } = await client
+      .from('users')
+      .select('id, full_name, email, role, city, area')
+      .eq('email', trimmed)
+      .maybeSingle();
+
+    if (userByEmail) return userByEmail;
+
+    // Auto-create user record in public.users if not yet synchronized
+    const { data: insertResult, error: insertError } = await client
+      .from('users')
+      .insert({
+        supabase_uid: callerUid || null,
+        full_name: trimmed.split('@')[0],
+        email: trimmed,
+        password_hash: 'supabase_managed',
+        role: 'Student',
+        city: 'Madurai',
+        area: 'General',
+        status: 'Active'
+      })
+      .select('id, full_name, email, role, city, area')
+      .single();
+
+    if (!insertError && insertResult) {
+      return insertResult;
+    }
   }
+
   return null;
 }
 
@@ -74,63 +152,72 @@ async function resolveUserId(userId, email) {
 const getMaterials = async (req, res) => {
   try {
     const { purpose, category, city, status, q, ownerEmail, userId } = req.query;
+    const client = getSupabaseClient(req);
 
-    let query = `
-      SELECT m.*,
-             u.full_name as owner_name,
-             u.email as owner_email,
-             u.role as owner_role,
-             u.city as owner_city,
-             u.area as owner_area,
-             u.phone as owner_phone
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE 1=1
-    `;
-    const params = [];
+    let query = client
+      .from('materials')
+      .select('*, owner:users!user_id(id, full_name, email, role, city, area, phone)')
+      .order('created_at', { ascending: false });
 
-    // Filter by owner
+    // Filter by owner email or userId
     if (ownerEmail) {
-      query += ' AND u.email = ?';
-      params.push(ownerEmail.trim().toLowerCase());
+      const trimmedEmail = ownerEmail.trim().toLowerCase();
+      const { data: userRow } = await client
+        .from('users')
+        .select('id')
+        .eq('email', trimmedEmail)
+        .maybeSingle();
+
+      if (userRow) {
+        query = query.eq('user_id', userRow.id);
+      } else {
+        return res.status(200).json({ success: true, count: 0, materials: [] });
+      }
     } else if (userId) {
-      query += ' AND m.user_id = ?';
-      params.push(Number(userId));
-    } else if (status) {
+      const numUserId = Number(userId);
+      if (!isNaN(numUserId)) {
+        query = query.eq('user_id', numUserId);
+      }
+    }
+
+    // Filter by status
+    if (status) {
       if (status.toLowerCase() !== 'all') {
-        query += ' AND m.status = ?';
-        params.push(status);
+        query = query.eq('status', status);
       }
     } else {
       // Public default: show Available and Reserved
-      query += " AND m.status IN ('Available', 'Reserved')";
+      query = query.in('status', ['Available', 'Reserved']);
     }
 
     if (purpose && purpose.toLowerCase() !== 'all') {
-      query += ' AND m.purpose = ?';
-      params.push(purpose);
+      query = query.eq('purpose', purpose);
     }
 
     if (category && category.toLowerCase() !== 'all') {
-      query += ' AND m.category = ?';
-      params.push(category);
+      query = query.eq('category', category);
     }
 
     if (city && city.toLowerCase() !== 'all') {
-      query += ' AND m.city = ?';
-      params.push(city);
+      query = query.eq('city', city);
     }
 
     if (q && q.trim()) {
-      const term = `%${q.trim()}%`;
-      query += ' AND (m.title LIKE ? OR m.subject LIKE ? OR m.description LIKE ?)';
-      params.push(term, term, term);
+      const term = q.trim();
+      query = query.or(`title.ilike.%${term}%,subject.ilike.%${term}%,description.ilike.%${term}%`);
     }
 
-    query += ' ORDER BY m.created_at DESC';
+    const { data: rows, error } = await query;
 
-    const [rows] = await pool.query(query, params);
-    const materials = rows.map(formatMaterial);
+    if (error) {
+      console.error('getMaterials query error:', error.message);
+      return res.status(500).json({
+        success: false,
+        message: 'Server error retrieving materials.'
+      });
+    }
+
+    const materials = (rows || []).map(formatMaterial);
 
     return res.status(200).json({
       success: true,
@@ -159,27 +246,26 @@ const getMaterialById = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Invalid material ID.' });
     }
 
-    const [rows] = await pool.query(`
-      SELECT m.*,
-             u.full_name as owner_name,
-             u.email as owner_email,
-             u.role as owner_role,
-             u.city as owner_city,
-             u.area as owner_area,
-             u.phone as owner_phone
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE m.id = ?
-      LIMIT 1
-    `, [numericId]);
+    const client = getSupabaseClient(req);
 
-    if (rows.length === 0) {
+    const { data: row, error } = await client
+      .from('materials')
+      .select('*, owner:users!user_id(id, full_name, email, role, city, area, phone)')
+      .eq('id', numericId)
+      .maybeSingle();
+
+    if (error) {
+      console.error('getMaterialById error:', error.message);
+      return res.status(500).json({ success: false, message: 'Server error retrieving material.' });
+    }
+
+    if (!row) {
       return res.status(404).json({ success: false, message: 'Material not found.' });
     }
 
     return res.status(200).json({
       success: true,
-      material: formatMaterial(rows[0])
+      material: formatMaterial(row)
     });
   } catch (err) {
     console.error('getMaterialById error:', err.message);
@@ -247,7 +333,8 @@ const createMaterial = async (req, res) => {
       });
     }
 
-    const owner = await resolveUserId(null, caller.email);
+    const client = getSupabaseClient(req);
+    const owner = await resolveUserId(client, null, caller.email, caller.userId);
     if (!owner) {
       return res.status(401).json({
         success: false,
@@ -255,42 +342,35 @@ const createMaterial = async (req, res) => {
       });
     }
 
-    const [result] = await pool.query(
-      `INSERT INTO materials
-         (user_id, title, purpose, category, material_condition, quantity, subject, city, area, description, instructions, status, requests_count)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Available', 0)`,
-      [
-        owner.id,
-        title.trim(),
+    const { data: createdRow, error: insertError } = await client
+      .from('materials')
+      .insert({
+        user_id: owner.id,
+        title: title.trim(),
         purpose,
-        category.trim(),
-        condition.trim(),
-        String(parsedQty),
-        (subject || 'General Studies').trim(),
-        city.trim(),
-        (area || 'General').trim(),
-        description ? description.trim() : null,
-        instructions ? instructions.trim() : null
-      ]
-    );
+        category: category.trim(),
+        material_condition: condition.trim(),
+        quantity: String(parsedQty),
+        subject: (subject || 'General Studies').trim(),
+        city: city.trim(),
+        area: (area || 'General').trim(),
+        description: description ? description.trim() : null,
+        instructions: instructions ? instructions.trim() : null,
+        status: 'Available',
+        requests_count: 0
+      })
+      .select('*, owner:users!user_id(id, full_name, email, role, city, area, phone)')
+      .single();
 
-    const newId = result.insertId;
+    if (insertError) {
+      console.error('createMaterial insert error:', insertError.message);
+      return res.status(500).json({
+        success: false,
+        message: 'Server error listing material.'
+      });
+    }
 
-    // Fetch and return complete record
-    const [createdRows] = await pool.query(`
-      SELECT m.*,
-             u.full_name as owner_name,
-             u.email as owner_email,
-             u.role as owner_role,
-             u.city as owner_city,
-             u.area as owner_area,
-             u.phone as owner_phone
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE m.id = ?
-    `, [newId]);
-
-    const formatted = formatMaterial(createdRows[0]);
+    const formatted = formatMaterial(createdRow);
 
     return res.status(201).json({
       success: true,
@@ -343,14 +423,20 @@ const updateMaterial = async (req, res) => {
       }
     }
 
-    const [existing] = await pool.query(`
-      SELECT m.*, u.email as owner_email
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE m.id = ?
-    `, [numericId]);
+    const client = getSupabaseClient(req);
 
-    if (existing.length === 0) {
+    const { data: existing, error: fetchError } = await client
+      .from('materials')
+      .select('*, owner:users!user_id(email)')
+      .eq('id', numericId)
+      .maybeSingle();
+
+    if (fetchError) {
+      console.error('updateMaterial fetch error:', fetchError.message);
+      return res.status(500).json({ success: false, message: 'Server error updating material.' });
+    }
+
+    if (!existing) {
       return res.status(404).json({ success: false, message: 'Material not found.' });
     }
 
@@ -360,57 +446,40 @@ const updateMaterial = async (req, res) => {
       return res.status(caller.statusCode || 401).json({ success: false, message: caller.error });
     }
 
-    if (caller.email !== existing[0].owner_email.toLowerCase()) {
+    const ownerEmail = (existing.owner && existing.owner.email ? existing.owner.email : '').toLowerCase();
+    if (caller.email !== ownerEmail) {
       return res.status(403).json({ success: false, message: 'Unauthorized. You can only update your own listings.' });
     }
 
-    await pool.query(
-      `UPDATE materials SET
-         title = COALESCE(?, title),
-         purpose = COALESCE(?, purpose),
-         category = COALESCE(?, category),
-         material_condition = COALESCE(?, material_condition),
-         quantity = COALESCE(?, quantity),
-         subject = COALESCE(?, subject),
-         city = COALESCE(?, city),
-         area = COALESCE(?, area),
-         description = COALESCE(?, description),
-         instructions = COALESCE(?, instructions),
-         status = COALESCE(?, status)
-       WHERE id = ?`,
-      [
-        title ? title.trim() : null,
-        purpose || null,
-        category ? category.trim() : null,
-        condition ? condition.trim() : null,
-        quantity ? String(quantity).trim() : null,
-        subject ? subject.trim() : null,
-        city ? city.trim() : null,
-        area ? area.trim() : null,
-        description ? description.trim() : null,
-        instructions ? instructions.trim() : null,
-        status || null,
-        numericId
-      ]
-    );
+    const updates = {};
+    if (title !== undefined) updates.title = title.trim();
+    if (purpose !== undefined) updates.purpose = purpose;
+    if (category !== undefined) updates.category = category.trim();
+    if (condition !== undefined) updates.material_condition = condition.trim();
+    if (quantity !== undefined && quantity !== null && quantity !== '') updates.quantity = String(quantity).trim();
+    if (subject !== undefined) updates.subject = subject.trim();
+    if (city !== undefined) updates.city = city.trim();
+    if (area !== undefined) updates.area = area.trim();
+    if (description !== undefined) updates.description = description ? description.trim() : null;
+    if (instructions !== undefined) updates.instructions = instructions ? instructions.trim() : null;
+    if (status !== undefined) updates.status = status;
 
-    const [updatedRows] = await pool.query(`
-      SELECT m.*,
-             u.full_name as owner_name,
-             u.email as owner_email,
-             u.role as owner_role,
-             u.city as owner_city,
-             u.area as owner_area,
-             u.phone as owner_phone
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE m.id = ?
-    `, [numericId]);
+    const { data: updatedRow, error: updateError } = await client
+      .from('materials')
+      .update(updates)
+      .eq('id', numericId)
+      .select('*, owner:users!user_id(id, full_name, email, role, city, area, phone)')
+      .single();
+
+    if (updateError) {
+      console.error('updateMaterial error:', updateError.message);
+      return res.status(500).json({ success: false, message: 'Server error updating material.' });
+    }
 
     return res.status(200).json({
       success: true,
       message: 'Material updated successfully.',
-      material: formatMaterial(updatedRows[0])
+      material: formatMaterial(updatedRow)
     });
   } catch (err) {
     console.error('updateMaterial error:', err.message);
@@ -441,14 +510,20 @@ const updateMaterialStatus = async (req, res) => {
       });
     }
 
-    const [existing] = await pool.query(`
-      SELECT m.*, u.email as owner_email
-      FROM materials m
-      JOIN users u ON m.user_id = u.id
-      WHERE m.id = ?
-    `, [numericId]);
+    const client = getSupabaseClient(req);
 
-    if (existing.length === 0) {
+    const { data: existing, error: fetchError } = await client
+      .from('materials')
+      .select('*, owner:users!user_id(email)')
+      .eq('id', numericId)
+      .maybeSingle();
+
+    if (fetchError) {
+      console.error('updateMaterialStatus fetch error:', fetchError.message);
+      return res.status(500).json({ success: false, message: 'Server error updating status.' });
+    }
+
+    if (!existing) {
       return res.status(404).json({ success: false, message: 'Material not found.' });
     }
 
@@ -458,11 +533,20 @@ const updateMaterialStatus = async (req, res) => {
       return res.status(caller.statusCode || 401).json({ success: false, message: caller.error });
     }
 
-    if (caller.email !== existing[0].owner_email.toLowerCase()) {
+    const ownerEmail = (existing.owner && existing.owner.email ? existing.owner.email : '').toLowerCase();
+    if (caller.email !== ownerEmail) {
       return res.status(403).json({ success: false, message: 'Unauthorized. Only the material owner can change its status.' });
     }
 
-    await pool.query('UPDATE materials SET status = ? WHERE id = ?', [status, numericId]);
+    const { error: updateError } = await client
+      .from('materials')
+      .update({ status })
+      .eq('id', numericId);
+
+    if (updateError) {
+      console.error('updateMaterialStatus update error:', updateError.message);
+      return res.status(500).json({ success: false, message: 'Server error updating status.' });
+    }
 
     return res.status(200).json({
       success: true,
