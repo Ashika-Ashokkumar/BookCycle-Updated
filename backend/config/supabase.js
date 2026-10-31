@@ -8,6 +8,23 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 let clientInstance = null;
 
 /**
+ * Normalizes a Supabase project URL by stripping accidental suffixes
+ * such as /rest/v1, /auth/v1, or trailing slashes copied from Supabase dashboard.
+ *
+ * @param {string} [rawUrl]
+ * @returns {string}
+ */
+function normalizeSupabaseUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  let trimmed = rawUrl.trim().replace(/\/+$/, '');
+  trimmed = trimmed.replace(/\/(rest|auth)\/v1$/i, '');
+  trimmed = trimmed.replace(/\/v1$/i, '');
+  trimmed = trimmed.replace(/\/rest$/i, '');
+  trimmed = trimmed.replace(/\/auth$/i, '');
+  return trimmed.replace(/\/+$/, '');
+}
+
+/**
  * Lazy factory for Supabase client.
  * Returns initialized Supabase client if credentials are provided,
  * or null if credentials are not configured.
@@ -17,8 +34,8 @@ function getClient() {
     return clientInstance;
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.trim() : null;
 
   if (supabaseUrl && supabaseAnonKey) {
     clientInstance = createClient(supabaseUrl, supabaseAnonKey, {
@@ -41,6 +58,9 @@ function getClient() {
  */
 const supabase = new Proxy({}, {
   get(_target, prop) {
+    if (prop === 'normalizeSupabaseUrl') {
+      return normalizeSupabaseUrl;
+    }
     const client = getClient();
     if (client) {
       return client[prop];

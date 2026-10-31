@@ -11,8 +11,9 @@ const baseSupabase = require('../config/supabase');
  * @returns {import('@supabase/supabase-js').SupabaseClient}
  */
 function getScopedClient(token) {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const normalize = baseSupabase.normalizeSupabaseUrl;
+  const supabaseUrl = normalize ? normalize(process.env.SUPABASE_URL) : (process.env.SUPABASE_URL || '').trim();
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.trim() : null;
 
   if (token && supabaseUrl && supabaseAnonKey) {
     return createClient(supabaseUrl, supabaseAnonKey, {
@@ -385,8 +386,9 @@ const resetPassword = async (req, res) => {
     }
 
     // Direct update to Supabase Auth using the user recovery bearer token
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+    const normalize = baseSupabase.normalizeSupabaseUrl;
+    const supabaseUrl = normalize ? normalize(process.env.SUPABASE_URL) : (process.env.SUPABASE_URL || '').trim();
+    const supabaseAnonKey = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.trim() : null;
 
     const resp = await fetch(`${supabaseUrl}/auth/v1/user`, {
       method: 'PUT',

@@ -12,8 +12,9 @@ const { resolveCaller } = require('../middleware/auth');
  */
 function getSupabaseClient(req) {
   const authHeader = req && req.headers ? req.headers.authorization : null;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const normalize = baseSupabase.normalizeSupabaseUrl;
+  const supabaseUrl = normalize ? normalize(process.env.SUPABASE_URL) : (process.env.SUPABASE_URL || '').trim();
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.trim() : null;
 
   if (authHeader && authHeader.startsWith('Bearer ') && supabaseUrl && supabaseAnonKey) {
     const token = authHeader.substring(7).trim();
