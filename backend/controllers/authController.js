@@ -4,6 +4,10 @@ const bcrypt = require('bcryptjs');
 const baseSupabase = require('../config/supabase');
 const { pool } = require('../config/db');
 
+function isMysqlFallbackConfigured() {
+  return Boolean(process.env.DB_HOST && process.env.DB_HOST.trim());
+}
+
 /**
  * Determines whether an error from Supabase indicates that the Supabase service
  * is unconfigured or network-unreachable (as opposed to an auth rejection such as
@@ -128,6 +132,13 @@ const registerUser = async (req, res) => {
 
     // Fallback to MySQL if Supabase is unconfigured or network-unreachable
     if (!supabaseReachable || (authError && isSupabaseUnavailable(authError))) {
+      if (!isMysqlFallbackConfigured()) {
+        return res.status(503).json({
+          success: false,
+          message: 'Authentication service is temporarily unavailable. Please try again later.'
+        });
+      }
+
       const [existingRows] = await pool.query(
         'SELECT id FROM users WHERE email = ? LIMIT 1',
         [trimmedEmail]
@@ -284,6 +295,13 @@ const loginUser = async (req, res) => {
     if (authError) {
       // Fall back to MySQL + bcrypt only when Supabase is unconfigured or network-unreachable
       if (isSupabaseUnavailable(authError)) {
+        if (!isMysqlFallbackConfigured()) {
+          return res.status(503).json({
+            success: false,
+            message: 'Authentication service is temporarily unavailable. Please try again later.'
+          });
+        }
+
         const [rows] = await pool.query(
           `SELECT id, full_name, email, password_hash, role, phone, city, area, status, created_at, supabase_uid
            FROM users

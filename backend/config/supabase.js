@@ -13,12 +13,21 @@ let serviceClientInstance = null;
  * Strictly server-side; NEVER sent to frontend.
  * Falls back to base client if SUPABASE_SERVICE_ROLE_KEY is not defined.
  */
+function normalizeEnvValue(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  let trimmed = raw.trim();
+  if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+    trimmed = trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function getServiceClient() {
   if (serviceClientInstance) {
     return serviceClientInstance;
   }
   const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ? process.env.SUPABASE_SERVICE_ROLE_KEY.trim() : null;
+  const serviceKey = normalizeEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY) || null;
 
   if (supabaseUrl && serviceKey) {
     serviceClientInstance = createClient(supabaseUrl, serviceKey, {
@@ -41,7 +50,7 @@ function getServiceClient() {
  */
 function normalizeSupabaseUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return '';
-  let trimmed = rawUrl.trim().replace(/\/+$/, '');
+  let trimmed = normalizeEnvValue(rawUrl).replace(/\/+$/, '');
   trimmed = trimmed.replace(/\/(rest|auth)\/v1$/i, '');
   trimmed = trimmed.replace(/\/v1$/i, '');
   trimmed = trimmed.replace(/\/rest$/i, '');
@@ -60,7 +69,7 @@ function getClient() {
   }
 
   const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.trim() : null;
+  const supabaseAnonKey = normalizeEnvValue(process.env.SUPABASE_ANON_KEY) || null;
 
   if (supabaseUrl && supabaseAnonKey) {
     clientInstance = createClient(supabaseUrl, supabaseAnonKey, {
