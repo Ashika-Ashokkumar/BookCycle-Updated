@@ -32,4 +32,16 @@ app.get(['/api/health', '/health'], (req, res) => {
   });
 });
 
+// JSON error handler so API clients never receive HTML error pages
+app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
+  const statusCode = err && err.status ? err.status : 500;
+  return res.status(statusCode).json({
+    success: false,
+    message: statusCode === 400 ? 'Invalid JSON request payload.' : 'Internal server error.'
+  });
+});
+
 module.exports = app;

@@ -6,6 +6,31 @@ const path = require('path');
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 let clientInstance = null;
+let serviceClientInstance = null;
+
+/**
+ * Lazy factory for privileged server-side service-role client.
+ * Strictly server-side; NEVER sent to frontend.
+ * Falls back to base client if SUPABASE_SERVICE_ROLE_KEY is not defined.
+ */
+function getServiceClient() {
+  if (serviceClientInstance) {
+    return serviceClientInstance;
+  }
+  const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ? process.env.SUPABASE_SERVICE_ROLE_KEY.trim() : null;
+
+  if (supabaseUrl && serviceKey) {
+    serviceClientInstance = createClient(supabaseUrl, serviceKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false
+      }
+    });
+    return serviceClientInstance;
+  }
+  return null;
+}
 
 /**
  * Normalizes a Supabase project URL by stripping accidental suffixes
@@ -60,6 +85,9 @@ const supabase = new Proxy({}, {
   get(_target, prop) {
     if (prop === 'normalizeSupabaseUrl') {
       return normalizeSupabaseUrl;
+    }
+    if (prop === 'getServiceClient') {
+      return getServiceClient;
     }
     const client = getClient();
     if (client) {

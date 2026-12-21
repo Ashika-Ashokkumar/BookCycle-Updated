@@ -147,12 +147,95 @@ CREATE TABLE IF NOT EXISTS public.material_requests (
   requester_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
   owner_id BIGINT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
   reason TEXT NOT NULL,
-  handover_method VARCHAR(100) NOT NULL,
+  handover_method VARCHAR(100) NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'pending'
     CHECK (status IN ('pending', 'accepted', 'rejected', 'completed', 'cancelled')),
+  -- Pickup handover fields
+  meetup_location VARCHAR(255) NULL,
+  pickup_date DATE NULL,
+  pickup_time VARCHAR(50) NULL,
+  pickup_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+  otp_hash VARCHAR(255) NULL,
+  otp_encrypted TEXT NULL,
+  otp_expires_at TIMESTAMPTZ NULL,
+  otp_attempts INT NOT NULL DEFAULT 0,
+  -- Courier handover fields
+  recipient_name VARCHAR(255) NULL,
+  contact_number VARCHAR(50) NULL,
+  delivery_address TEXT NULL,
+  delivery_city VARCHAR(100) NULL,
+  delivery_state VARCHAR(100) NULL,
+  delivery_pincode VARCHAR(20) NULL,
+  courier_name VARCHAR(100) NULL,
+  tracking_number VARCHAR(100) NULL,
+  dispatched_at TIMESTAMPTZ NULL,
+  owner_confirmed_at TIMESTAMPTZ NULL,
+  requester_confirmed_at TIMESTAMPTZ NULL,
+  completed_at TIMESTAMPTZ NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Idempotent migrations for existing deployments
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS meetup_location VARCHAR(255) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS pickup_date DATE NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS pickup_time VARCHAR(50) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS pickup_confirmed BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS owner_confirmed_at TIMESTAMPTZ NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS requester_confirmed_at TIMESTAMPTZ NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS otp_hash VARCHAR(255) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS otp_encrypted TEXT NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS otp_expires_at TIMESTAMPTZ NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS otp_attempts INT NOT NULL DEFAULT 0;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS recipient_name VARCHAR(255) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS contact_number VARCHAR(50) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS delivery_address TEXT NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS delivery_city VARCHAR(100) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS delivery_state VARCHAR(100) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS delivery_pincode VARCHAR(20) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS courier_name VARCHAR(100) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS tracking_number VARCHAR(100) NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS dispatched_at TIMESTAMPTZ NULL;
+ALTER TABLE public.material_requests ADD COLUMN IF NOT EXISTS completed_at TIMESTAMPTZ NULL;
+
+-- Atomic increment stored procedure for OTP attempts
+-- Enforces concurrency protection, search_path safety, active unexpired OTP validation,
+-- and strict service_role execution permissions
+CREATE OR REPLACE FUNCTION public.increment_otp_attempts(req_id BIGINT)
+RETURNS TABLE (new_attempts INT, max_exceeded BOOLEAN)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public, pg_temp
+AS $$
+DECLARE
+  v_attempts INT;
+BEGIN
+  -- Increment otp_attempts only when request is active, accepted, pickup confirmed,
+  -- and has an unexpired active OTP
+  UPDATE public.material_requests
+  SET otp_attempts = COALESCE(otp_attempts, 0) + 1
+  WHERE id = req_id
+    AND status = 'accepted'
+    AND pickup_confirmed = TRUE
+    AND otp_hash IS NOT NULL
+    AND otp_expires_at IS NOT NULL
+    AND otp_expires_at > now()
+  RETURNING otp_attempts INTO v_attempts;
+
+  -- If no eligible active request row was found, return blocked without modifying state
+  IF NOT FOUND THEN
+    RETURN QUERY SELECT 0, TRUE;
+  ELSE
+    RETURN QUERY SELECT v_attempts, (v_attempts >= 5);
+  END IF;
+END;
+$$;
+
+-- Strict least-privilege permissions: REVOKE from public/anon/authenticated; GRANT only to service_role
+REVOKE EXECUTE ON FUNCTION public.increment_otp_attempts(BIGINT) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.increment_otp_attempts(BIGINT) FROM anon;
+REVOKE EXECUTE ON FUNCTION public.increment_otp_attempts(BIGINT) FROM authenticated;
+GRANT EXECUTE ON FUNCTION public.increment_otp_attempts(BIGINT) TO service_role;
 
 CREATE INDEX IF NOT EXISTS idx_material_requests_material_id ON public.material_requests(material_id);
 CREATE INDEX IF NOT EXISTS idx_material_requests_requester_id ON public.material_requests(requester_id);

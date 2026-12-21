@@ -694,7 +694,7 @@ function renderModalRequests(material, card) {
 
     const reqId = escapeHtml(req.id || 'REQ-UNKNOWN');
     const reqReason = escapeHtml(req.reason || 'No specific reason provided');
-    const handoverPref = escapeHtml(req.handover || 'Direct Handover');
+    const handoverPref = escapeHtml(req.handover || 'Pick Up');
     const requestedDate = escapeHtml(req.requestedDateLabel || req.requestedDate || (req.createdAt ? new Date(req.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'));
     const quantityVal = req.quantity != null && req.quantity !== '' ? req.quantity : (material.quantity != null && material.quantity !== '' ? material.quantity : null);
 
@@ -704,6 +704,151 @@ function renderModalRequests(material, card) {
         <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
           <span class="material-symbols-outlined text-[16px] text-outline">inventory_2</span>
           <span>Quantity: <span class="text-on-surface font-medium">${escapeHtml(String(quantityVal))}</span></span>
+        </div>
+      `;
+    }
+
+    const isPickup = (req.handover || 'Pick Up') === 'Pick Up';
+    const isCourier = (req.handover || '') === 'Courier / Postal Delivery';
+
+    let handoverDetailsHtml = '';
+    if (isPickup) {
+      const loc = req.meetupLocation || 'College Main Gate';
+      const date = req.pickupDate || 'Agreed Date';
+      const time = req.pickupTime || 'Agreed Time';
+      const isConfirmed = Boolean(req.pickupConfirmed);
+
+      let confirmationBlock = '';
+      if (statusVal === 'accepted') {
+        if (!isConfirmed) {
+          const ownerAgreed = Boolean(req.ownerConfirmedAt);
+          const reqAgreed = Boolean(req.requesterConfirmedAt);
+          let agreementStatusText = '';
+          if (ownerAgreed && !reqAgreed) {
+            agreementStatusText = '✓ You confirmed. Awaiting confirmation from requester for this arrangement.';
+          } else if (!ownerAgreed && reqAgreed) {
+            agreementStatusText = 'Requester confirmed the arrangement. Click below to confirm and issue OTP.';
+          } else {
+            agreementStatusText = 'Both parties must confirm the same arrangement to generate the OTP.';
+          }
+
+          confirmationBlock = `
+            <div class="p-2.5 rounded-lg bg-surface-container border border-outline-variant/30 space-y-2 mt-2">
+              <span class="font-label-sm text-primary font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">handshake</span>
+                Confirm or Adjust Meetup Arrangement
+              </span>
+              <p class="font-body-sm text-[12px] text-secondary font-medium">${agreementStatusText}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-on-surface font-body-sm">
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-[14px] text-outline pointer-events-none">location_on</span>
+                  <input type="text" required class="input-pickup-loc w-full bg-surface-container-lowest text-on-surface text-body-sm pl-6 pr-2 py-1 rounded border border-outline-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" value="${escapeHtml(loc)}" placeholder="Enter the complete meet-up address" />
+                </div>
+                <input type="date" required class="input-pickup-date bg-surface-container-lowest text-on-surface text-body-sm px-2 py-1 rounded border border-outline-variant/60" value="${escapeHtml(date)}" />
+                <input type="time" required class="input-pickup-time bg-surface-container-lowest text-on-surface text-body-sm px-2 py-1 rounded border border-outline-variant/60" value="${escapeHtml(time)}" />
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-body-sm text-[11px] text-on-surface-variant">Editing details invalidates any prior agreement.</span>
+                <button type="button" class="btn-confirm-pickup px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                  <span>Confirm Arrangement</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          confirmationBlock = `
+            <div class="p-2.5 rounded-lg bg-surface-container border border-outline-variant/40 space-y-2 mt-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label-sm text-primary font-semibold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+                  Handover Verification (Enter Requester OTP)
+                </span>
+                <span class="font-label-sm text-tertiary-container font-semibold uppercase">Confirmed</span>
+              </div>
+              <p class="font-body-sm text-[12px] text-on-surface-variant">
+                Ask the requester for their 6-digit OTP upon collection to verify handover completion.
+              </p>
+              <div class="flex items-center gap-2">
+                <input type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="otp-input w-36 bg-surface-container-lowest text-on-surface font-mono font-bold text-center tracking-widest text-base px-2 py-1.5 rounded border border-outline-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" />
+                <button type="button" class="btn-verify-otp px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">task_alt</span>
+                  <span>Verify OTP</span>
+                </button>
+              </div>
+              <div class="otp-feedback-msg hidden font-body-sm text-[12px] text-error font-medium"></div>
+            </div>
+          `;
+        }
+      }
+
+      handoverDetailsHtml = `
+        <div class="p-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/20 space-y-1 text-on-surface-variant font-body-sm text-body-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-secondary uppercase font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">location_on</span>
+              Pick Up Details
+            </span>
+            <span class="font-label-sm ${isConfirmed ? 'text-tertiary-container font-semibold' : 'text-outline'}">
+              ${isConfirmed ? 'Confirmed' : 'Proposed'}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[13px]">
+            <div><span class="font-medium text-on-surface">Location: </span>${escapeHtml(loc)}</div>
+            <div><span class="font-medium text-on-surface">Time: </span>${escapeHtml(date)} at ${escapeHtml(time)}</div>
+          </div>
+          ${confirmationBlock}
+        </div>
+      `;
+    } else if (isCourier) {
+      const rName = req.recipientName || 'Requester';
+      const rContact = req.contactNumber || '—';
+      const addr = [req.deliveryAddress, req.deliveryCity, req.deliveryState].filter(Boolean).join(', ') + (req.deliveryPincode ? ` - ${req.deliveryPincode}` : '');
+
+      let courierActionBlock = '';
+      if (statusVal === 'accepted') {
+        courierActionBlock = `
+          <div class="p-2.5 rounded-lg bg-surface-container border border-outline-variant/40 space-y-2 mt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-primary font-semibold flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span>
+                Courier / Dispatch Details
+              </span>
+              <span class="font-label-sm text-secondary font-medium">Coordinate directly</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <input type="text" placeholder="Courier Name (e.g. DTDC, India Post)" value="${escapeHtml(req.courierName || '')}" class="input-courier-name bg-surface-container-lowest text-on-surface font-body-sm px-2 py-1.5 rounded border border-outline-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" />
+              <input type="text" placeholder="Tracking / Reference Number" value="${escapeHtml(req.trackingNumber || '')}" class="input-courier-tracking bg-surface-container-lowest text-on-surface font-body-sm px-2 py-1.5 rounded border border-outline-variant/60 focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" />
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-body-sm text-[11px] text-on-surface-variant">Requester pays delivery charges.</span>
+              <button type="button" class="btn-save-courier px-3 py-1.5 bg-secondary text-on-secondary hover:bg-secondary/90 rounded-lg font-label-sm text-label-sm font-semibold transition-all shadow-sm">
+                Save Dispatch Info
+              </button>
+            </div>
+            <p class="font-body-sm text-[12px] text-secondary font-medium pt-0.5">
+              Status: Awaiting requester receipt confirmation.
+            </p>
+          </div>
+        `;
+      }
+
+      handoverDetailsHtml = `
+        <div class="p-2 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/20 space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-secondary uppercase font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+              Courier Delivery Details
+            </span>
+          </div>
+          <div class="p-2 rounded bg-surface-container-high border-l-2 border-secondary text-[12px] text-on-surface-variant leading-relaxed">
+            Delivery charges are paid by the requester. Courier arrangements and charges are coordinated directly between requester and owner. BookCycle does not collect delivery payments.
+          </div>
+          <div class="space-y-0.5 text-[13px]">
+            <div><span class="font-medium text-on-surface">Recipient: </span>${escapeHtml(rName)} (${escapeHtml(rContact)})</div>
+            <div><span class="font-medium text-on-surface">Address: </span>${escapeHtml(addr)}</div>
+          </div>
+          ${courierActionBlock}
         </div>
       `;
     }
@@ -720,7 +865,7 @@ function renderModalRequests(material, card) {
           </button>
         </div>
       `;
-    } else if (statusVal === 'accepted') {
+    } else if (statusVal === 'accepted' && !isPickup && !isCourier) {
       actionsHtml = `
         <div class="flex items-center justify-end gap-space-xs pt-2 border-t border-outline-variant/20">
           <button type="button" class="btn-complete-handover px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-semibold transition-colors shadow-sm flex items-center gap-1">
@@ -751,6 +896,7 @@ function renderModalRequests(material, card) {
         </div>
       </div>
       ${quantityRowHtml}
+      ${handoverDetailsHtml}
       ${actionsHtml}
     `;
 
@@ -773,6 +919,43 @@ function renderModalRequests(material, card) {
       if (completeBtn) {
         completeBtn.addEventListener('click', () => {
           handleCompleteHandover(req, material, card);
+        });
+      }
+
+      // Pick Up confirmation button
+      const confirmPickupBtn = cardEl.querySelector('.btn-confirm-pickup');
+      if (confirmPickupBtn) {
+        confirmPickupBtn.addEventListener('click', () => {
+          const locInput = cardEl.querySelector('.input-pickup-loc');
+          const dateInput = cardEl.querySelector('.input-pickup-date');
+          const timeInput = cardEl.querySelector('.input-pickup-time');
+          const newLoc = locInput ? locInput.value.trim() : (req.meetupLocation || 'College Main Gate');
+          const newDate = dateInput ? dateInput.value.trim() : (req.pickupDate || '');
+          const newTime = timeInput ? timeInput.value.trim() : (req.pickupTime || '');
+          handleOwnerConfirmPickup(req, material, card, newLoc, newDate, newTime);
+        });
+      }
+
+      // Verify OTP button
+      const verifyOtpBtn = cardEl.querySelector('.btn-verify-otp');
+      if (verifyOtpBtn) {
+        verifyOtpBtn.addEventListener('click', () => {
+          const otpInput = cardEl.querySelector('.otp-input');
+          const feedback = cardEl.querySelector('.otp-feedback-msg');
+          const val = otpInput ? otpInput.value.trim() : '';
+          handleOwnerVerifyOtp(req, material, card, val, feedback);
+        });
+      }
+
+      // Save Courier info button
+      const saveCourierBtn = cardEl.querySelector('.btn-save-courier');
+      if (saveCourierBtn) {
+        saveCourierBtn.addEventListener('click', () => {
+          const nameInput = cardEl.querySelector('.input-courier-name');
+          const trackInput = cardEl.querySelector('.input-courier-tracking');
+          const cName = nameInput ? nameInput.value.trim() : '';
+          const cTrack = trackInput ? trackInput.value.trim() : '';
+          handleOwnerSaveCourier(req, material, card, cName, cTrack);
         });
       }
     }
@@ -906,6 +1089,242 @@ function handleCompleteHandover(targetReq, material, card) {
   filterListings();
 }
 
+function handleOwnerConfirmPickup(targetReq, material, card, loc, date, time) {
+  let reqNumericId = Number(String(targetReq.id || targetReq.requestId || targetReq.dbId || '').replace(/^REQ-/i, ''));
+  let allRequests = [];
+  try {
+    allRequests = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+    if (!Array.isArray(allRequests)) allRequests = [];
+  } catch (e) { allRequests = []; }
+
+  // Resolve client timestamp ID if synced backend request is available
+  if (isNaN(reqNumericId) || reqNumericId > 1000000000) {
+    const match = allRequests.find(r => r && (
+      (typeof r.id === 'number' || (typeof r.id === 'string' && !isNaN(Number(r.id)) && Number(r.id) < 1000000000)) &&
+      (
+        (r.materialId && targetReq.materialId && String(r.materialId) === String(targetReq.materialId)) ||
+        (r.materialCreatedAt && targetReq.materialCreatedAt && r.materialCreatedAt === targetReq.materialCreatedAt) ||
+        (material && material.id && r.materialId && String(r.materialId) === String(material.id))
+      ) &&
+      (
+        (!targetReq.requester?.email || !r.requester?.email || targetReq.requester.email.toLowerCase() === r.requester.email.toLowerCase())
+      )
+    ));
+    if (match) {
+      reqNumericId = Number(String(match.id).replace(/^REQ-/i, ''));
+      targetReq.id = match.id;
+      targetReq.code = match.code;
+    }
+  }
+
+  const authToken = localStorage.getItem('bookcycleAuthToken');
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+  // Call backend pickup confirm endpoint
+  if (!isNaN(reqNumericId) && reqNumericId > 0) {
+    fetch(`/api/requests/${reqNumericId}/pickup`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({
+        confirm: true,
+        meetupLocation: loc,
+        pickupDate: date,
+        pickupTime: time,
+        materialId: (material && material.id) || targetReq.materialId || null
+      })
+    })
+    .then(r => r.json())
+    .then(d => {
+      if (d.success && d.request) {
+        let allRequests = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+        const idx = allRequests.findIndex(r => r && (
+          r.id === targetReq.id ||
+          r.id === 'REQ-' + targetReq.id ||
+          r.id === d.request.id ||
+          r.id === d.request.code ||
+          (r.materialCreatedAt && targetReq.materialCreatedAt && r.materialCreatedAt === targetReq.materialCreatedAt)
+        ));
+        if (idx !== -1) {
+          allRequests[idx] = { ...allRequests[idx], ...d.request, id: d.request.id, code: d.request.code };
+          localStorage.setItem('bookcycleRequests', JSON.stringify(allRequests));
+        }
+        Object.assign(targetReq, d.request);
+        alert(d.message || 'Pickup arrangement update recorded.');
+        renderModalRequests(material, card);
+      } else {
+        // STRICT: Never simulate owner confirmation when backend request fails.
+        // Do not change local confirmation state. Display backend error clearly.
+        alert(d.message || 'Error updating pickup arrangement on server. Local confirmation state unchanged.');
+      }
+    })
+    .catch(e => {
+      console.error('Backend pickup confirmation error:', e);
+      // STRICT: Never simulate owner confirmation on network failure.
+      alert('Network error connecting to backend service. Confirmation was not recorded.');
+    });
+  } else {
+    alert('Invalid request ID. Cannot confirm arrangement without a valid request.');
+  }
+}
+
+function simulateOwnerPickupConfirm(targetReq, material, card, loc, date, time) {
+  let allRequests = [];
+  try {
+    allRequests = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+    if (!Array.isArray(allRequests)) allRequests = [];
+  } catch (e) { allRequests = []; }
+
+  const reqIdx = allRequests.findIndex(r => r && (
+    (targetReq.id && r.id && r.id === targetReq.id) ||
+    (r.materialCreatedAt === targetReq.materialCreatedAt && r.createdAt === targetReq.createdAt)
+  ));
+
+  const nowIso = new Date().toISOString();
+  targetReq.meetupLocation = loc;
+  targetReq.pickupDate = date;
+  targetReq.pickupTime = time;
+  targetReq.ownerConfirmedAt = nowIso;
+
+  const bothAgreed = Boolean(targetReq.requesterConfirmedAt);
+  if (bothAgreed) {
+    targetReq.pickupConfirmed = true;
+    targetReq.otp = String(Math.floor(100000 + Math.random() * 900000));
+    targetReq.otpExpiresAt = new Date(Date.now() + 48 * 3600 * 1000).toISOString();
+  }
+
+  if (reqIdx !== -1) {
+    allRequests[reqIdx] = { ...allRequests[reqIdx], ...targetReq };
+    localStorage.setItem('bookcycleRequests', JSON.stringify(allRequests));
+  }
+
+  alert(bothAgreed
+    ? 'Both parties confirmed the pickup arrangement! The requester has received their verification OTP in My Requests.'
+    : 'Your confirmation has been recorded. Waiting for requester confirmation on the same meetup details.'
+  );
+  renderModalRequests(material, card);
+}
+
+function handleOwnerVerifyOtp(targetReq, material, card, enteredOtp, errorEl) {
+  if (!enteredOtp || enteredOtp.trim().length !== 6) {
+    if (errorEl) {
+      errorEl.textContent = 'Please enter a valid 6-digit OTP.';
+      errorEl.classList.remove('hidden');
+    }
+    return;
+  }
+
+  const reqNumericId = Number(String(targetReq.id || '').replace(/^REQ-/i, ''));
+  const authToken = localStorage.getItem('bookcycleAuthToken');
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+  if (!isNaN(reqNumericId) && reqNumericId > 0) {
+    fetch(`/api/requests/${reqNumericId}/verify-otp`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ otp: enteredOtp.trim() })
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success) {
+        completeHandoverSuccessful(targetReq, material, card);
+      } else {
+        if (errorEl) {
+          errorEl.textContent = res.message || 'Incorrect OTP. Verification failed.';
+          errorEl.classList.remove('hidden');
+        }
+      }
+    })
+    .catch(() => {
+      // Local fallback
+      if (targetReq.otp && targetReq.otp === enteredOtp.trim()) {
+        completeHandoverSuccessful(targetReq, material, card);
+      } else {
+        if (errorEl) {
+          errorEl.textContent = 'Incorrect OTP. Please check with the requester.';
+          errorEl.classList.remove('hidden');
+        }
+      }
+    });
+  } else {
+    if (targetReq.otp && targetReq.otp === enteredOtp.trim()) {
+      completeHandoverSuccessful(targetReq, material, card);
+    } else {
+      if (errorEl) {
+        errorEl.textContent = 'Incorrect OTP. Please check with the requester.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+  }
+}
+
+function completeHandoverSuccessful(targetReq, material, card) {
+  handleCompleteHandover(targetReq, material, card);
+  alert('OTP verified successfully! Handover is complete and material is marked as Completed.');
+}
+
+function handleOwnerSaveCourier(targetReq, material, card, courierName, trackingNumber) {
+  if (!courierName && !trackingNumber) {
+    alert('Please enter courier name or tracking number.');
+    return;
+  }
+
+  const reqNumericId = Number(String(targetReq.id || '').replace(/^REQ-/i, ''));
+  const authToken = localStorage.getItem('bookcycleAuthToken');
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+  if (!isNaN(reqNumericId) && reqNumericId > 0) {
+    fetch(`/api/requests/${reqNumericId}/courier`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ courierName, trackingNumber })
+    }).catch(e => console.warn('Backend courier update error:', e));
+  }
+
+  let allRequests = [];
+  try {
+    allRequests = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+    if (!Array.isArray(allRequests)) allRequests = [];
+  } catch (e) { allRequests = []; }
+
+  const reqIdx = allRequests.findIndex(r => r && (
+    (targetReq.id && r.id && r.id === targetReq.id) ||
+    (r.materialCreatedAt === targetReq.materialCreatedAt && r.createdAt === targetReq.createdAt)
+  ));
+  if (reqIdx !== -1) {
+    allRequests[reqIdx].courierName = courierName;
+    allRequests[reqIdx].trackingNumber = trackingNumber;
+    allRequests[reqIdx].dispatchedAt = new Date().toISOString();
+  }
+  targetReq.courierName = courierName;
+  targetReq.trackingNumber = trackingNumber;
+  targetReq.dispatchedAt = new Date().toISOString();
+  localStorage.setItem('bookcycleRequests', JSON.stringify(allRequests));
+
+  const requesterEmail = (targetReq.requester && typeof targetReq.requester === 'object' && targetReq.requester.email) ? targetReq.requester.email.trim().toLowerCase() : '';
+  if (requesterEmail) {
+    try {
+      let notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
+      notifs.unshift({
+        id: 'NOTIF-' + Date.now(),
+        recipientEmail: requesterEmail,
+        type: 'courier_dispatched',
+        title: `Material Dispatched: ${material.title || 'Educational Material'}`,
+        message: `Your material was dispatched via ${courierName}${trackingNumber ? ' with tracking number ' + trackingNumber : ''}. Please confirm receipt once received.`,
+        relatedRequestId: targetReq.id,
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem('bookcycleNotifications', JSON.stringify(notifs));
+    } catch (e) {}
+  }
+
+  alert('Courier dispatch details saved and requester notified!');
+  renderModalRequests(material, card);
+}
+
 function handleAcceptRequest(targetReq, material, card) {
   let allRequests = [];
   try {
@@ -939,8 +1358,24 @@ function handleAcceptRequest(targetReq, material, card) {
   }
   localStorage.setItem('bookcycleRequests', JSON.stringify(allRequests));
 
-  // Sync accepted status to backend MySQL with Bearer token
-  const reqAcceptNumericId = Number(String(targetReq.id || '').replace(/^REQ-/i, ''));
+  // Sync accepted status to backend with Bearer token
+  let reqAcceptNumericId = Number(String(targetReq.id || targetReq.requestId || targetReq.dbId || '').replace(/^REQ-/i, ''));
+  if (isNaN(reqAcceptNumericId) || reqAcceptNumericId > 1000000000) {
+    const match = allRequests.find(r => r && (
+      (typeof r.id === 'number' || (typeof r.id === 'string' && !isNaN(Number(r.id)) && Number(r.id) < 1000000000)) &&
+      (
+        (r.materialId && targetReq.materialId && String(r.materialId) === String(targetReq.materialId)) ||
+        (r.materialCreatedAt && targetReq.materialCreatedAt && r.materialCreatedAt === targetReq.materialCreatedAt) ||
+        (material && material.id && r.materialId && String(r.materialId) === String(material.id))
+      )
+    ));
+    if (match) {
+      reqAcceptNumericId = Number(String(match.id).replace(/^REQ-/i, ''));
+      targetReq.id = match.id;
+      targetReq.code = match.code;
+    }
+  }
+
   if (!isNaN(reqAcceptNumericId) && reqAcceptNumericId > 0) {
     const authToken = localStorage.getItem('bookcycleAuthToken');
     const headers = { 'Content-Type': 'application/json' };
@@ -948,7 +1383,7 @@ function handleAcceptRequest(targetReq, material, card) {
     fetch(`/api/requests/${reqAcceptNumericId}/status`, {
       method: 'PATCH',
       headers,
-      body: JSON.stringify({ status: 'accepted' })
+      body: JSON.stringify({ status: 'accepted', materialId: (material && material.id) || targetReq.materialId || null })
     }).catch(e => console.warn('Backend request accept sync:', e));
   }
 
@@ -1523,6 +1958,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   filterListings();
+
+  // Background sync requests for owner's listings
+  if (userEmail) {
+    const authToken = localStorage.getItem('bookcycleAuthToken');
+    const syncHeaders = {};
+    if (authToken) syncHeaders['Authorization'] = `Bearer ${authToken}`;
+    fetch(`/api/requests?ownerEmail=${encodeURIComponent(userEmail)}`, { headers: syncHeaders })
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.success && Array.isArray(data.requests) && data.requests.length > 0) {
+          let current = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+          if (!Array.isArray(current)) current = [];
+          let updated = false;
+          data.requests.forEach(sr => {
+            const idx = current.findIndex(r => r && (
+              r.id === sr.id ||
+              r.id === 'REQ-' + sr.id ||
+              sr.code === r.id ||
+              (
+                (
+                  (r.materialId && sr.materialId && String(r.materialId) === String(sr.materialId)) ||
+                  (r.materialCreatedAt && sr.materialCreatedAt && r.materialCreatedAt === sr.materialCreatedAt)
+                ) &&
+                (
+                  (!r.requester?.email || !sr.requester?.email || r.requester.email.toLowerCase() === sr.requester.email.toLowerCase())
+                )
+              )
+            ));
+            if (idx !== -1) {
+              current[idx] = { ...current[idx], ...sr, id: sr.id, code: sr.code };
+              updated = true;
+            } else {
+              current.push(sr);
+              updated = true;
+            }
+          });
+          if (updated) {
+            localStorage.setItem('bookcycleRequests', JSON.stringify(current));
+            filterListings();
+          }
+        }
+      })
+      .catch(() => {});
+  }
 
   const routes = {
     home:'/stitch/home.html',

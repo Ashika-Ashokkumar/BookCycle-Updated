@@ -143,61 +143,10 @@
 </div>
 </div>
 </div>
-<!-- Section 2: Facility Classification -->
+<!-- Section 2: Geographic Logistics -->
 <div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
 <div class="flex items-center gap-space-xs">
 <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">02</span>
-<h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Facility Classification <span class="text-error">*</span></h3>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
-<!-- Option 1 -->
-<label class="cursor-pointer">
-<input checked="" class="peer sr-only" name="businessType" type="radio" value="paper_mill"/>
-<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="material-symbols-outlined text-on-surface text-[22px]">newspaper</span>
-<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:bg-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
-</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Paper Recycling Shop</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dedicated hydropulp &amp; cellulose sortation facility.</span>
-</div>
-</label>
-<!-- Option 2 -->
-<label class="cursor-pointer">
-<input class="peer sr-only" name="businessType" type="radio" value="scrap_facility"/>
-<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="material-symbols-outlined text-on-surface text-[22px]">auto_stories</span>
-<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center">
-<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
-</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Scrap / Recycling Shop</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Mixed salvage yard with partitioned paper wing.</span>
-</div>
-</label>
-<!-- Option 3 -->
-<label class="cursor-pointer">
-<input class="peer sr-only" name="businessType" type="radio" value="print_press"/>
-<div class="h-full flex flex-col p-space-md bg-surface-bright rounded-lg shadow-sm peer-checked:bg-surface-container-highest peer-checked:shadow-inner transition-all">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="material-symbols-outlined text-on-surface text-[22px]">print</span>
-<span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center">
-<span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
-</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface text-sm">Xerox / Printing Shop</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Campus reprographics drop-point and bindery scrap.</span>
-</div>
-</label>
-</div>
-</div>
-<!-- Section 3: Geographic Logistics -->
-<div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
-<div class="flex items-center gap-space-xs">
-<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">03</span>
 <h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Physical Location</h3>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
@@ -221,10 +170,10 @@
 </div>
 </div>
 </div>
-<!-- Section 4: Authentication Credentials -->
+<!-- Section 3: Authentication Credentials -->
 <div class="flex flex-col gap-space-md pt-space-sm border-t border-outline-variant/30">
 <div class="flex items-center gap-space-xs">
-<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">04</span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">03</span>
 <h3 class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface">Account Credentials</h3>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
@@ -361,8 +310,6 @@
     const contactPerson = document.getElementById('contactPerson') ? document.getElementById('contactPerson').value.trim() : '';
     const mobileNumber = document.getElementById('mobileNumber') ? document.getElementById('mobileNumber').value.trim() : '';
     const bizEmail = document.getElementById('bizEmail') ? document.getElementById('bizEmail').value.trim() : '';
-    const selectedType = document.querySelector('input[name="businessType"]:checked');
-    const businessType = selectedType ? selectedType.value : '';
     const city = document.getElementById('city') ? document.getElementById('city').value.trim() : '';
     const area = document.getElementById('area') ? document.getElementById('area').value.trim() : '';
     const address = document.getElementById('address') ? document.getElementById('address').value.trim() : '';
@@ -406,7 +353,7 @@
       contactPerson: contactPerson,
       mobileNumber: mobileNumber,
       email: bizEmail,
-      businessType: businessType,
+      businessType: 'Recycling Facility',
       city: city,
       area: area,
       address: address,

@@ -116,8 +116,8 @@
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
 <!-- Option 1: Pick Up -->
-<label class="cursor-pointer group flex items-start gap-space-md p-space-md rounded bg-surface hover:bg-surface-container-high transition-colors shadow-sm">
-<input checked="" class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="handover" type="radio" value="Pick Up">
+<label class="cursor-pointer group flex items-start gap-space-md p-space-md rounded bg-surface hover:bg-surface-container-high transition-colors shadow-sm border border-outline-variant/30">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" id="handoverRadioPickup" name="handover" type="radio" value="Pick Up">
 <div class="flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="material-symbols-outlined text-[18px] text-on-surface-variant">home_pin</span>
@@ -127,8 +127,8 @@
 </div>
 </label>
 <!-- Option 2: Courier / Postal Delivery -->
-<label class="cursor-pointer group flex items-start gap-space-md p-space-md rounded bg-surface hover:bg-surface-container-high transition-colors shadow-sm">
-<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" name="handover" type="radio" value="Courier / Postal Delivery">
+<label class="cursor-pointer group flex items-start gap-space-md p-space-md rounded bg-surface hover:bg-surface-container-high transition-colors shadow-sm border border-outline-variant/30">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" id="handoverRadioCourier" name="handover" type="radio" value="Courier / Postal Delivery">
 <div class="flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="material-symbols-outlined text-[18px] text-on-surface-variant">local_shipping</span>
@@ -138,9 +138,110 @@
 </div>
 </label>
 </div>
+
+<!-- Dynamic Pickup Fields Section -->
+<div id="pickupFieldsContainer" class="hidden space-y-space-md p-space-md rounded-lg bg-surface-container border border-outline-variant/40 mt-space-sm transition-all shadow-sm">
+  <div class="flex items-center gap-1.5 text-primary pb-1 border-b border-outline-variant/20">
+    <span class="material-symbols-outlined text-[20px] text-secondary">location_on</span>
+    <h3 class="font-label-lg text-label-lg font-semibold">Pick Up Arrangement Details</h3>
+  </div>
+
+  <div class="space-y-1">
+    <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="pickupMeetupLocation">
+      Meet-up Location <span class="text-error font-medium">*</span>
+    </label>
+    <div class="relative">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">location_on</span>
+      <input type="text" id="pickupMeetupLocation" required placeholder="Enter the complete meet-up address" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-9 pr-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="pickupDate">
+        Preferred Collection Date <span class="text-error font-medium">*</span>
+      </label>
+      <input type="date" id="pickupDate" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm cursor-pointer" />
+    </div>
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="pickupTime">
+        Preferred Collection Time <span class="text-error font-medium">*</span>
+      </label>
+      <input type="time" id="pickupTime" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm cursor-pointer" />
+    </div>
+  </div>
+
+  <div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low p-2 rounded border border-outline-variant/20">
+    <span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+    <span>A random one-time verification OTP will be issued after the owner confirms your pickup arrangement.</span>
+  </div>
+</div>
+
+<!-- Dynamic Courier Fields Section -->
+<div id="courierFieldsContainer" class="hidden space-y-space-md p-space-md rounded-lg bg-surface-container border border-outline-variant/40 mt-space-sm transition-all shadow-sm">
+  <div class="flex items-center gap-1.5 text-primary pb-1 border-b border-outline-variant/20">
+    <span class="material-symbols-outlined text-[20px] text-secondary">local_shipping</span>
+    <h3 class="font-label-lg text-label-lg font-semibold">Courier / Postal Delivery Details</h3>
+  </div>
+
+  <!-- Clarification Banner -->
+  <div class="p-space-sm rounded bg-surface-container-high border-l-4 border-secondary text-on-surface font-body-sm text-body-sm space-y-1">
+    <p class="font-semibold text-primary flex items-center gap-1">
+      <span class="material-symbols-outlined text-[18px] text-secondary">info</span>
+      Delivery Notice
+    </p>
+    <p class="text-on-surface-variant leading-relaxed">
+      Delivery charges are paid by the requester. Courier arrangements and charges are coordinated directly between the requester and owner. BookCycle does not collect delivery payments.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierRecipientName">
+        Recipient Name <span class="text-error font-medium">*</span>
+      </label>
+      <input type="text" id="courierRecipientName" placeholder="Full name of recipient" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierContactNumber">
+        Contact Number <span class="text-error font-medium">*</span>
+      </label>
+      <input type="tel" id="courierContactNumber" placeholder="10-digit mobile number" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+  </div>
+
+  <div class="space-y-1">
+    <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierDeliveryAddress">
+      Delivery Address <span class="text-error font-medium">*</span>
+    </label>
+    <textarea id="courierDeliveryAddress" rows="2" placeholder="Door / Flat number, Building, Street name, Landmark" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm"></textarea>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierCity">
+        City <span class="text-error font-medium">*</span>
+      </label>
+      <input type="text" id="courierCity" placeholder="e.g. Madurai" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierState">
+        State <span class="text-error font-medium">*</span>
+      </label>
+      <input type="text" id="courierState" placeholder="e.g. Tamil Nadu" value="Tamil Nadu" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+    <div class="space-y-1">
+      <label class="font-label-sm text-label-sm font-semibold text-on-surface flex items-center gap-1" for="courierPincode">
+        PIN Code <span class="text-error font-medium">*</span>
+      </label>
+      <input type="text" id="courierPincode" placeholder="e.g. 625020" maxlength="10" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-sm" />
+    </div>
+  </div>
+</div>
+
 <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
 <span class="material-symbols-outlined text-[16px] text-outline">info</span>
-                You can coordinate the handover after your request is accepted.
+                You can coordinate handover arrangements after your request is accepted.
               </p>
 </div>
 <!-- Subtle Information Box -->
@@ -297,7 +398,7 @@ function switchState(targetState) {
   }
 }
 
-function submitForm() {
+async function submitForm() {
   console.log('BookCycle: submitForm started');
 
   let material = null;
@@ -358,10 +459,106 @@ function submitForm() {
     return false;
   }
 
-  let chosenHandover = 'Pick Up';
-  document.querySelectorAll('input[name="handover"]').forEach((input) => {
-    if (input.checked) chosenHandover = input.value;
-  });
+  let chosenHandover = null;
+  const pickupRadio = document.getElementById('handoverRadioPickup');
+  const courierRadio = document.getElementById('handoverRadioCourier');
+
+  if (pickupRadio && pickupRadio.checked) {
+    chosenHandover = 'Pick Up';
+  } else if (courierRadio && courierRadio.checked) {
+    chosenHandover = 'Courier / Postal Delivery';
+  }
+
+  let meetupLocationVal = null;
+  let pickupDateVal = null;
+  let pickupTimeVal = null;
+
+  let recipientNameVal = null;
+  let contactNumberVal = null;
+  let deliveryAddressVal = null;
+  let deliveryCityVal = null;
+  let deliveryStateVal = null;
+  let deliveryPincodeVal = null;
+
+  if (chosenHandover === 'Pick Up') {
+    const locInput = document.getElementById('pickupMeetupLocation');
+    const dateInput = document.getElementById('pickupDate');
+    const timeInput = document.getElementById('pickupTime');
+
+    const loc = locInput ? locInput.value.trim() : '';
+
+    if (!loc) {
+      alert('Please specify a Meet-up Location for pick up.');
+      if (locInput) locInput.focus();
+      return false;
+    }
+
+    if (!dateInput || !dateInput.value.trim()) {
+      alert('Please select a Preferred Collection Date.');
+      if (dateInput) dateInput.focus();
+      return false;
+    }
+
+    if (!timeInput || !timeInput.value.trim()) {
+      alert('Please select a Preferred Collection Time.');
+      if (timeInput) timeInput.focus();
+      return false;
+    }
+
+    meetupLocationVal = loc;
+    pickupDateVal = dateInput.value.trim();
+    pickupTimeVal = timeInput.value.trim();
+  } else if (chosenHandover === 'Courier / Postal Delivery') {
+    const nameInput = document.getElementById('courierRecipientName');
+    const contactInput = document.getElementById('courierContactNumber');
+    const addrInput = document.getElementById('courierDeliveryAddress');
+    const cityInput = document.getElementById('courierCity');
+    const stateInput = document.getElementById('courierState');
+    const pinInput = document.getElementById('courierPincode');
+
+    if (!nameInput || !nameInput.value.trim()) {
+      alert('Please enter the Recipient Name for courier delivery.');
+      if (nameInput) nameInput.focus();
+      return false;
+    }
+
+    if (!contactInput || !contactInput.value.trim()) {
+      alert('Please enter a Contact Number for courier delivery.');
+      if (contactInput) contactInput.focus();
+      return false;
+    }
+
+    if (!addrInput || !addrInput.value.trim()) {
+      alert('Please enter the Delivery Address.');
+      if (addrInput) addrInput.focus();
+      return false;
+    }
+
+    if (!cityInput || !cityInput.value.trim()) {
+      alert('Please enter the City.');
+      if (cityInput) cityInput.focus();
+      return false;
+    }
+
+    if (!stateInput || !stateInput.value.trim()) {
+      alert('Please enter the State.');
+      if (stateInput) stateInput.focus();
+      return false;
+    }
+
+    if (!pinInput || !pinInput.value.trim()) {
+      alert('Please enter the PIN Code.');
+      if (pinInput) pinInput.focus();
+      return false;
+    }
+
+    recipientNameVal = nameInput.value.trim();
+    contactNumberVal = contactInput.value.trim();
+    deliveryAddressVal = addrInput.value.trim();
+    deliveryCityVal = cityInput.value.trim();
+    deliveryStateVal = stateInput.value.trim();
+    deliveryPincodeVal = pinInput.value.trim();
+  }
 
   if (!material || !material.title) {
     material = {
@@ -414,11 +611,88 @@ function submitForm() {
     owner: material.owner || null,
     requester: requester,
     reason: reasonVal,
-    handover: chosenHandover,
+    handover: chosenHandover || 'Pick Up',
     status: 'pending',
+    // Handover details
+    meetupLocation: meetupLocationVal,
+    pickupDate: pickupDateVal,
+    pickupTime: pickupTimeVal,
+    pickupConfirmed: false,
+    recipientName: recipientNameVal,
+    contactNumber: contactNumberVal,
+    deliveryAddress: deliveryAddressVal,
+    deliveryCity: deliveryCityVal,
+    deliveryState: deliveryStateVal,
+    deliveryPincode: deliveryPincodeVal,
     requestedDate: dateStr,
     requestedDateLabel: dateLabel,
     createdAt: createdAtIso
+  };
+
+  const sendBtn = document.getElementById('sendRequestButton');
+  const originalBtnHtml = sendBtn ? sendBtn.innerHTML : '';
+  if (sendBtn) {
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<span>Submitting...</span>';
+  }
+
+  // Submit request to backend Supabase / Express API and strictly obtain genuine DB ID
+  let backendSavedRequest = null;
+  try {
+    const authToken = localStorage.getItem('bookcycleAuthToken');
+    const headers = { "Content-Type": "application/json" };
+    if (authToken) {
+      headers["Authorization"] = `Bearer ${authToken}`;
+    }
+
+    const res = await fetch("/api/requests", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        materialId: material.id || material.dbId || 1,
+        requesterEmail: requester.email,
+        reason: reasonVal,
+        handover: chosenHandover || 'Pick Up',
+        meetupLocation: meetupLocationVal,
+        pickupDate: pickupDateVal,
+        pickupTime: pickupTimeVal,
+        recipientName: recipientNameVal,
+        contactNumber: contactNumberVal,
+        deliveryAddress: deliveryAddressVal,
+        deliveryCity: deliveryCityVal,
+        deliveryState: deliveryStateVal,
+        deliveryPincode: deliveryPincodeVal
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.success && data.request) {
+      backendSavedRequest = data.request;
+    } else {
+      console.warn("Backend request submission error:", data?.message);
+      alert(data?.message || 'Error submitting request. Please try again.');
+      if (sendBtn) {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = originalBtnHtml;
+      }
+      return false;
+    }
+  } catch (err) {
+    console.warn("Network error during request submission:", err);
+    alert('Network error connecting to backend service. Please check your connection.');
+    if (sendBtn) {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = originalBtnHtml;
+    }
+    return false;
+  }
+
+  // Real backend request ID is strictly stored in localStorage
+  const finalRequest = {
+    ...backendSavedRequest,
+    id: backendSavedRequest.id,
+    code: backendSavedRequest.code || ('REQ-' + backendSavedRequest.id),
+    materialCreatedAt: material.createdAt || null
   };
 
   let existingRequests = [];
@@ -431,35 +705,13 @@ function submitForm() {
     existingRequests = [];
   }
 
-  existingRequests.unshift(request);
+  existingRequests.unshift(finalRequest);
 
   try {
     localStorage.setItem('bookcycleRequests', JSON.stringify(existingRequests));
   } catch (error) {
     console.error('BookCycle: request save error', error);
-    alert('The request could not be saved. Please try again.');
-    return false;
   }
-  // Sync request to backend MySQL
-  try {
-    const authToken = localStorage.getItem('bookcycleAuthToken');
-    const headers = { "Content-Type": "application/json" };
-    if (authToken) {
-      headers["Authorization"] = `Bearer ${authToken}`;
-    }
-    fetch("/api/requests", {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify({
-        materialId: material.id || material.dbId || 1,
-        requesterEmail: requester.email,
-        reason: reasonVal,
-        handover: chosenHandover
-      })
-    }).catch(function (e) {
-      console.warn("Request backend sync:", e);
-    });
-  } catch (err) {}
 
   // Generate notification for material owner only if valid owner email exists
   const notifOwnerEmail = ownerEmail;
@@ -467,7 +719,7 @@ function submitForm() {
     try {
       let notifs = JSON.parse(localStorage.getItem('bookcycleNotifications') || '[]');
       if (!Array.isArray(notifs)) notifs = [];
-      const exists = notifs.some(n => n && (n.recipientEmail || '').trim().toLowerCase() === notifOwnerEmail && n.relatedRequestId === request.id && n.type === 'new_request');
+      const exists = notifs.some(n => n && (n.recipientEmail || '').trim().toLowerCase() === notifOwnerEmail && n.relatedRequestId === finalRequest.id && n.type === 'new_request');
       if (!exists) {
         notifs.unshift({
           id: 'NOTIF-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -475,7 +727,7 @@ function submitForm() {
           type: 'new_request',
           title: `New request for ${material.title || 'Educational Material'}`,
           message: `${requester.name || 'A community member'} requested your listing "${material.title || 'Educational Material'}".`,
-          relatedRequestId: request.id,
+          relatedRequestId: finalRequest.id,
           relatedMaterialId: material.id || null,
           relatedMaterialCreatedAt: material.createdAt || null,
           read: false,
@@ -526,7 +778,7 @@ function submitForm() {
 
   // Success screen updates
   const refEl = document.querySelector('#stateSuccess .font-mono');
-  if (refEl) refEl.textContent = request.id;
+  if (refEl) refEl.textContent = finalRequest.code || ('REQ-' + finalRequest.id);
 
   const rows = document.querySelectorAll('#stateSuccess .space-y-space-sm > .flex.items-center.justify-between');
   rows.forEach(row => {
@@ -575,6 +827,54 @@ document.addEventListener('DOMContentLoaded', function () {
       submitForm();
     });
   }
+
+  // Handover selection and dynamic fields
+  const pickupRadio = document.getElementById('handoverRadioPickup');
+  const courierRadio = document.getElementById('handoverRadioCourier');
+  const pickupContainer = document.getElementById('pickupFieldsContainer');
+  const courierContainer = document.getElementById('courierFieldsContainer');
+  const pickupDateInput = document.getElementById('pickupDate');
+
+  if (pickupDateInput) {
+    pickupDateInput.min = new Date().toISOString().split('T')[0];
+  }
+
+  function updateHandoverUI() {
+    if (pickupRadio && pickupRadio.checked) {
+      if (pickupContainer) pickupContainer.classList.remove('hidden');
+      if (courierContainer) courierContainer.classList.add('hidden');
+    } else if (courierRadio && courierRadio.checked) {
+      if (courierContainer) courierContainer.classList.remove('hidden');
+      if (pickupContainer) pickupContainer.classList.add('hidden');
+    } else {
+      if (pickupContainer) pickupContainer.classList.add('hidden');
+      if (courierContainer) courierContainer.classList.add('hidden');
+    }
+  }
+
+  if (pickupRadio) pickupRadio.addEventListener('change', updateHandoverUI);
+  if (courierRadio) courierRadio.addEventListener('change', updateHandoverUI);
+
+  // Pre-fill user data if available
+  try {
+    const rawUser = localStorage.getItem('bookcycleUser');
+    if (rawUser) {
+      const u = JSON.parse(rawUser);
+      const recipientNameInput = document.getElementById('courierRecipientName');
+      const contactInput = document.getElementById('courierContactNumber');
+      const cityInput = document.getElementById('courierCity');
+
+      if (recipientNameInput && !recipientNameInput.value) {
+        recipientNameInput.value = u.fullName || u.name || '';
+      }
+      if (contactInput && !contactInput.value) {
+        contactInput.value = u.phone || '';
+      }
+      if (cityInput && !cityInput.value) {
+        cityInput.value = u.city || '';
+      }
+    }
+  } catch (e) {}
 
   try {
     const stored = localStorage.getItem('bookcycleSelectedMaterial');

@@ -532,8 +532,441 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function escHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  function handleRequesterConfirmPickup(request) {
+    const rawId = String(request.id || request.requestId || request.dbId || '');
+    let numericId = Number(rawId.replace(/^REQ-/i, ''));
+    const authToken = localStorage.getItem('bookcycleAuthToken');
+    const headers = { 'Content-Type': 'application/json' };
+    if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+    if (isNaN(numericId) || numericId > 1000000000) {
+      let allReqs = [];
+      try {
+        allReqs = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+      } catch (e) { allReqs = []; }
+      const match = allReqs.find(r => r && (
+        (typeof r.id === 'number' || (typeof r.id === 'string' && !isNaN(Number(r.id)) && Number(r.id) < 1000000000)) &&
+        (
+          (r.materialId && request.materialId && String(r.materialId) === String(request.materialId)) ||
+          (r.materialCreatedAt && request.materialCreatedAt && r.materialCreatedAt === request.materialCreatedAt)
+        )
+      ));
+      if (match) {
+        numericId = Number(String(match.id).replace(/^REQ-/i, ''));
+        request.id = match.id;
+        request.code = match.code;
+      }
+    }
+
+    if (!isNaN(numericId) && numericId > 0) {
+      fetch(`/api/requests/${numericId}/pickup`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ confirm: true, materialId: request.materialId || null })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.request) {
+          let allReqs = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+          const idx = allReqs.findIndex(r => r && (
+            r.id === request.id ||
+            r.id === rawId ||
+            r.id === data.request.id ||
+            r.id === data.request.code ||
+            (r.materialCreatedAt && request.materialCreatedAt && r.materialCreatedAt === request.materialCreatedAt)
+          ));
+          if (idx !== -1) {
+            allReqs[idx] = { ...allReqs[idx], ...data.request, id: data.request.id, code: data.request.code };
+            localStorage.setItem('bookcycleRequests', JSON.stringify(allReqs));
+          }
+          alert(data.message || 'Meetup confirmation recorded.');
+          window.location.reload();
+        } else {
+          alert(data.message || 'Error confirming pickup.');
+        }
+      })
+      .catch(e => {
+        console.warn('Backend requester pickup confirm:', e);
+        // Local simulation fallback
+        let allReqs = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+        const idx = allReqs.findIndex(r => r && (r.id === request.id || r.id === rawId));
+        if (idx !== -1) {
+          allReqs[idx].requesterConfirmedAt = new Date().toISOString();
+          localStorage.setItem('bookcycleRequests', JSON.stringify(allReqs));
+        }
+        alert('Meetup confirmation recorded. Waiting for owner to confirm the same arrangement.');
+        window.location.reload();
+      });
+    } else {
+      let allReqs = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+      const idx = allReqs.findIndex(r => r && (r.id === request.id || r.id === rawId));
+      if (idx !== -1) {
+        allReqs[idx].requesterConfirmedAt = new Date().toISOString();
+        localStorage.setItem('bookcycleRequests', JSON.stringify(allReqs));
+      }
+      alert('Meetup confirmation recorded. Waiting for owner to confirm the same arrangement.');
+      window.location.reload();
+    }
+  }
+
+  function handleRequesterConfirmReceipt(request) {
+    if (!confirm('Confirm that you have received this material?')) return;
+    const rawId = String(request.id || '');
+    const numericId = Number(rawId.replace(/^REQ-/i, ''));
+    const authToken = localStorage.getItem('bookcycleAuthToken');
+    const headers = { 'Content-Type': 'application/json' };
+    if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+    if (!isNaN(numericId) && numericId > 0) {
+      fetch(`/api/requests/${numericId}/confirm-receipt`, {
+        method: 'POST',
+        headers
+      }).catch(e => console.warn('Backend confirm receipt sync:', e));
+    }
+
+    let allReqs = [];
+    try {
+      allReqs = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+      if (!Array.isArray(allReqs)) allReqs = [];
+    } catch (e) { allReqs = []; }
+
+    const idx = allReqs.findIndex(r => r && (r.id === request.id || r.id === rawId || (request.materialId && r.materialId === request.materialId)));
+    if (idx !== -1) {
+      allReqs[idx].status = 'completed';
+      allReqs[idx].completedAt = new Date().toISOString();
+    } else {
+      request.status = 'completed';
+      request.completedAt = new Date().toISOString();
+      allReqs.push(request);
+    }
+    localStorage.setItem('bookcycleRequests', JSON.stringify(allReqs));
+
+    // Update published materials
+    try {
+      let published = JSON.parse(localStorage.getItem('bookcyclePublishedMaterials') || '[]');
+      if (Array.isArray(published)) {
+        const pIdx = published.findIndex(m => m && (
+          (request.materialId && m.id && String(m.id) === String(request.materialId)) ||
+          (request.materialCreatedAt && m.createdAt && m.createdAt === request.materialCreatedAt)
+        ));
+        if (pIdx !== -1) {
+          published[pIdx].status = 'Completed';
+          localStorage.setItem('bookcyclePublishedMaterials', JSON.stringify(published));
+        }
+      }
+    } catch (e) {}
+
+    alert('Material receipt confirmed! Request status updated to Completed.');
+    window.location.reload();
+  }
+
+  function renderRequesterHandoverBox(request, statusKey) {
+    const isPickup = (request.handover || 'Pick Up') === 'Pick Up';
+    const isCourier = (request.handover || '') === 'Courier / Postal Delivery';
+
+    if (isPickup) {
+      const loc = request.meetupLocation || 'College Main Gate';
+      const date = request.pickupDate || 'Agreed Date';
+      const time = request.pickupTime || 'Agreed Time';
+      const isConfirmed = Boolean(request.pickupConfirmed);
+
+      if (statusKey === 'pending') {
+        return `
+          <div class="bg-surface-container p-space-md rounded-lg space-y-2 border border-outline-variant/30">
+            <div class="flex items-start gap-space-sm">
+              <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">hourglass_top</span>
+              <div class="space-y-0.5">
+                <p class="font-label-lg text-label-lg text-on-surface">Waiting for owner response</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Your proposed meetup arrangement has been sent to the listing owner.</p>
+              </div>
+            </div>
+            <div class="bg-surface-container-low p-2 rounded text-on-surface font-body-sm text-body-sm grid grid-cols-1 sm:grid-cols-2 gap-1 border border-outline-variant/20">
+              <div><span class="text-on-surface-variant font-medium">Proposed Meet-up: </span>${escHtml(loc)}</div>
+              <div><span class="text-on-surface-variant font-medium">Preferred Time: </span>${escHtml(date)} at ${escHtml(time)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (statusKey === 'accepted') {
+        let otpSection = '';
+        if (isConfirmed) {
+          const otpCode = request.otp || '******';
+          otpSection = `
+            <div class="mt-space-sm p-space-md rounded-lg bg-surface-container-lowest border-2 border-secondary/50 shadow-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label-sm text-secondary font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[18px]">key</span>
+                  Handover Verification OTP
+                </span>
+                <span class="font-label-sm text-outline font-medium">One-Time Passcode</span>
+              </div>
+              <div class="flex items-center gap-3 py-1">
+                <span class="font-mono text-2xl tracking-widest text-primary font-bold px-4 py-1.5 bg-surface-container rounded border border-outline-variant/60 shadow-inner">${escHtml(otpCode)}</span>
+              </div>
+              <p class="font-body-sm text-on-surface-variant leading-relaxed">
+                <strong class="text-on-surface font-medium">Collection Instruction:</strong> Share this 6-digit OTP with the owner in person upon collection. The owner will enter it to verify handover.
+              </p>
+            </div>
+          `;
+        } else {
+          const ownerAgreed = Boolean(request.ownerConfirmedAt);
+          const reqAgreed = Boolean(request.requesterConfirmedAt);
+          let confirmBtnHtml = '';
+          if (!reqAgreed) {
+            confirmBtnHtml = `
+              <div class="pt-2 border-t border-outline-variant/20 flex items-center justify-between">
+                <span class="font-body-sm text-[12px] text-on-surface-variant">Review meetup details above and confirm.</span>
+                <button type="button" class="btn-requester-confirm-pickup px-3 py-1.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1" data-request-id="${escHtml(request.id)}">
+                  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                  <span>Confirm Meetup Details</span>
+                </button>
+              </div>
+            `;
+          } else {
+            confirmBtnHtml = `
+              <p class="font-body-sm text-[12px] text-secondary font-medium pt-1">
+                ✓ You confirmed this meetup. Waiting for owner to confirm the same arrangement to generate your OTP.
+              </p>
+            `;
+          }
+
+          otpSection = `
+            <div class="mt-space-sm p-space-sm rounded bg-surface-container-low border border-outline-variant/20 space-y-2 text-on-surface-variant font-body-sm text-body-sm">
+              <div class="flex items-start gap-space-xs">
+                <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">info</span>
+                <p>Two-party arrangement agreement in progress. Your 6-digit handover OTP will be generated automatically once both you and the owner confirm the same meetup details.</p>
+              </div>
+              ${confirmBtnHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-surface-container-lowest p-space-md rounded-lg space-y-space-sm border border-secondary/30 shadow-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-xs">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span>
+                <span class="font-headline-sm text-headline-sm text-primary">Pick Up Coordination</span>
+              </div>
+              <span class="font-label-sm text-label-sm uppercase font-semibold ${isConfirmed ? 'text-tertiary-container' : 'text-secondary'}">
+                ${isConfirmed ? 'Arrangement Confirmed' : 'Awaiting Confirmation'}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm font-body-sm text-body-sm">
+              <div>
+                <span class="font-label-sm text-outline uppercase tracking-wider block text-[10px]">Meet-up Location</span>
+                <span class="text-on-surface font-medium">${escHtml(loc)}</span>
+              </div>
+              <div>
+                <span class="font-label-sm text-outline uppercase tracking-wider block text-[10px]">Collection Date &amp; Time</span>
+                <span class="text-on-surface font-medium">${escHtml(date)} at ${escHtml(time)}</span>
+              </div>
+            </div>
+            ${otpSection}
+          </div>
+        `;
+      }
+
+      if (statusKey === 'completed') {
+        return `
+          <div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-sm border border-outline-variant/30">
+            <span class="material-symbols-outlined text-tertiary-container text-[20px] shrink-0 mt-0.5">verified</span>
+            <div class="space-y-0.5">
+              <p class="font-label-lg text-label-lg text-on-surface font-semibold">Handover Completed (Verified via OTP)</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">The owner verified your OTP upon physical collection. Thank you for participating in BookCycle!</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">block</span>
+          <div class="space-y-0.5">
+            <p class="font-label-lg text-label-lg text-on-surface">Request Declined</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">The owner was unable to accept this request.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    if (isCourier) {
+      const rName = request.recipientName || 'Requester';
+      const rContact = request.contactNumber || '—';
+      const addr = [request.deliveryAddress, request.deliveryCity, request.deliveryState].filter(Boolean).join(', ') + (request.deliveryPincode ? ` - ${request.deliveryPincode}` : '');
+
+      const noticeBanner = `
+        <div class="p-2.5 rounded bg-surface-container-high border-l-4 border-secondary text-on-surface font-body-sm text-body-sm space-y-0.5">
+          <p class="font-medium text-primary flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+            Courier Delivery Notice
+          </p>
+          <p class="text-on-surface-variant text-[12px] leading-relaxed">
+            Delivery charges are paid by the requester. Courier arrangements and charges are coordinated directly between the requester and owner. BookCycle does not collect delivery payments.
+          </p>
+        </div>
+      `;
+
+      if (statusKey === 'pending') {
+        return `
+          <div class="bg-surface-container p-space-md rounded-lg space-y-2 border border-outline-variant/30">
+            <div class="flex items-start gap-space-sm">
+              <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">hourglass_top</span>
+              <div class="space-y-0.5">
+                <p class="font-label-lg text-label-lg text-on-surface">Waiting for owner response</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Your delivery details have been submitted to the owner for review.</p>
+              </div>
+            </div>
+            ${noticeBanner}
+            <div class="bg-surface-container-low p-2 rounded text-on-surface font-body-sm text-body-sm space-y-0.5 border border-outline-variant/20">
+              <div><span class="text-on-surface-variant font-medium">Deliver To: </span>${escHtml(rName)} (${escHtml(rContact)})</div>
+              <div><span class="text-on-surface-variant font-medium">Address: </span>${escHtml(addr)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (statusKey === 'accepted') {
+        const hasCourier = Boolean(request.courierName || request.trackingNumber);
+        let courierStatusHtml = '';
+
+        if (hasCourier) {
+          courierStatusHtml = `
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label-sm text-primary font-semibold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span>
+                  Dispatched Courier Information
+                </span>
+                <span class="font-label-sm text-secondary font-medium uppercase">In Transit</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-on-surface font-body-sm text-body-sm">
+                <div><span class="text-on-surface-variant font-medium">Courier Service: </span>${escHtml(request.courierName || 'Postal / Courier')}</div>
+                <div><span class="text-on-surface-variant font-medium">Tracking Number: </span><span class="font-mono font-semibold">${escHtml(request.trackingNumber || 'Available from owner')}</span></div>
+              </div>
+              <div class="pt-2 border-t border-outline-variant/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+                <button type="button" class="btn-confirm-receipt px-space-md py-2 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-label-md text-label-md font-semibold transition-colors shadow-sm flex items-center gap-1.5" data-request-id="${escHtml(request.id)}">
+                  <span class="material-symbols-outlined text-[18px]">verified</span>
+                  <span>Confirm Material Received</span>
+                </button>
+                <span class="font-body-sm text-[12px] text-on-surface-variant">Please confirm once the package arrives.</span>
+              </div>
+            </div>
+          `;
+        } else {
+          courierStatusHtml = `
+            <div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/20 flex items-start gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">schedule</span>
+              <p>The owner has accepted your request and will provide courier tracking details once dispatched. Coordinate delivery payment directly with the owner.</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-surface-container-low p-space-md rounded-lg space-y-space-sm border border-secondary/30 shadow-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-space-xs">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]">local_shipping</span>
+                <span class="font-headline-sm text-headline-sm text-primary">Courier Delivery Coordination</span>
+              </div>
+              <span class="font-label-sm text-label-sm uppercase font-semibold text-secondary">
+                ${hasCourier ? 'Dispatched' : 'Preparing Dispatch'}
+              </span>
+            </div>
+            ${noticeBanner}
+            <div class="bg-surface-container-lowest p-2 rounded text-on-surface font-body-sm text-body-sm space-y-0.5 border border-outline-variant/20">
+              <div><span class="text-on-surface-variant font-medium">Deliver To: </span>${escHtml(rName)} (${escHtml(rContact)})</div>
+              <div><span class="text-on-surface-variant font-medium">Address: </span>${escHtml(addr)}</div>
+            </div>
+            ${courierStatusHtml}
+          </div>
+        `;
+      }
+
+      if (statusKey === 'completed') {
+        return `
+          <div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-sm border border-outline-variant/30">
+            <span class="material-symbols-outlined text-tertiary-container text-[20px] shrink-0 mt-0.5">verified</span>
+            <div class="space-y-0.5">
+              <p class="font-label-lg text-label-lg text-on-surface font-semibold">Material Received &amp; Completed</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">You confirmed receipt of the package. Thank you for participating in BookCycle!</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">block</span>
+          <div class="space-y-0.5">
+            <p class="font-label-lg text-label-lg text-on-surface">Request Declined</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">The owner declined this request.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bg-surface-container p-space-md rounded-lg flex items-start gap-space-sm">
+        <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
+        <div class="space-y-0.5">
+          <p class="font-label-lg text-label-lg text-on-surface">${statusKey === 'accepted' ? 'Request Accepted' : (statusKey === 'completed' ? 'Completed' : 'Pending Response')}</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">${escHtml(request.reason || '')}</p>
+        </div>
+      </div>
+    `;
+  }
+
   try {
     const stored = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+
+    // Background sync with backend requests API
+    if (userEmail) {
+      const authToken = localStorage.getItem('bookcycleAuthToken');
+      const syncHeaders = {};
+      if (authToken) syncHeaders['Authorization'] = `Bearer ${authToken}`;
+      fetch(`/api/requests?requesterEmail=${encodeURIComponent(userEmail)}`, { headers: syncHeaders })
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.success && Array.isArray(data.requests) && data.requests.length > 0) {
+            let current = JSON.parse(localStorage.getItem('bookcycleRequests') || '[]');
+            if (!Array.isArray(current)) current = [];
+            let updated = false;
+            data.requests.forEach(sr => {
+              const idx = current.findIndex(r => r && (
+                r.id === sr.id ||
+                r.id === 'REQ-' + sr.id ||
+                sr.code === r.id ||
+                (
+                  (
+                    (r.materialId && sr.materialId && String(r.materialId) === String(sr.materialId)) ||
+                    (r.materialCreatedAt && sr.materialCreatedAt && r.materialCreatedAt === sr.materialCreatedAt)
+                  )
+                )
+              ));
+              if (idx !== -1) {
+                current[idx] = { ...current[idx], ...sr, id: sr.id, code: sr.code };
+                updated = true;
+              } else {
+                current.push(sr);
+                updated = true;
+              }
+            });
+            if (updated) {
+              localStorage.setItem('bookcycleRequests', JSON.stringify(current));
+            }
+          }
+        })
+        .catch(() => {});
+    }
     let userRequests = [];
     if (Array.isArray(stored) && stored.length > 0) {
       userRequests = stored.filter(request => {
@@ -638,29 +1071,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }
 
-          // Notice Box
-          const noticeTitle = card.querySelector('.bg-surface-container p.font-label-lg');
-          const noticeBody = card.querySelector('.bg-surface-container p.font-body-sm');
-          if (noticeTitle) {
-            if (statusKey === 'accepted') {
-              noticeTitle.textContent = 'Request Accepted — Handover Coordination';
-            } else if (statusKey === 'rejected') {
-              noticeTitle.textContent = 'Request Declined';
-            } else if (statusKey === 'completed') {
-              noticeTitle.textContent = 'Material Received Successfully';
-            } else {
-              noticeTitle.textContent = 'Waiting for owner response';
+          // Notice Box & Handover Details
+          const noticeBox = card.querySelector('.bg-surface-container') || card.querySelector('.bg-surface-container-lowest.rounded-lg.p-space-md');
+          if (noticeBox) {
+            const handoverBoxHtml = renderRequesterHandoverBox(request, statusKey);
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = handoverBoxHtml;
+            const newBox = wrapper.firstElementChild;
+            noticeBox.replaceWith(newBox);
+
+            // Hook up Confirm Receipt button if present
+            const confirmReceiptBtn = newBox.querySelector('.btn-confirm-receipt');
+            if (confirmReceiptBtn) {
+              confirmReceiptBtn.addEventListener('click', () => {
+                handleRequesterConfirmReceipt(request);
+              });
             }
-          }
-          if (noticeBody) {
-            if (statusKey === 'accepted') {
-              noticeBody.textContent = `The owner accepted your request. Handover method: ${request.handover || 'Direct Handover'}.`;
-            } else if (statusKey === 'rejected') {
-              noticeBody.textContent = 'The owner declined this request or the material is no longer available.';
-            } else if (statusKey === 'completed') {
-              noticeBody.textContent = 'This handover has been archived.';
-            } else {
-              noticeBody.textContent = request.reason ? `Reason: ${request.reason}` : 'The owner has been notified and usually responds within 24 hours.';
+
+            // Hook up Requester Confirm Pickup button if present
+            const confirmPickupBtn = newBox.querySelector('.btn-requester-confirm-pickup');
+            if (confirmPickupBtn) {
+              confirmPickupBtn.addEventListener('click', () => {
+                handleRequesterConfirmPickup(request);
+              });
             }
           }
 

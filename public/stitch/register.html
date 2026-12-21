@@ -136,8 +136,6 @@ class="w-full pl-11 pr-10 py-2.5 bg-surface-container-lowest border border-outli
 <option value="" disabled selected>Select classification</option>
 <option value="Student">Student</option>
 <option value="Faculty">Faculty</option>
-<option value="Community Scholar">Community Scholar</option>
-<option value="Institution">Institution</option>
 </select>
 <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">expand_more</span>
 </div>
@@ -373,6 +371,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  async function parseApiResponse(response) {
+    const text = await response.text();
+    if (!text) {
+      if (response.status === 502 || response.status === 503 || response.status === 504) {
+        return { success: false, message: "Server is currently unavailable. Please ensure the backend service is running and try again." };
+      }
+      return { success: false, message: "Invalid server response." };
+    }
+    try {
+      return JSON.parse(text);
+    } catch {
+      if (response.status === 502 || response.status === 503 || response.status === 504) {
+        return { success: false, message: "Server is currently unavailable. Please ensure the backend service is running and try again." };
+      }
+      return { success: false, message: "Invalid server response." };
+    }
+  }
+
   if (registerForm) {
     registerForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -404,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      const ALLOWED_ROLES = ['Student', 'Faculty', 'Community Scholar', 'Institution'];
+      const ALLOWED_ROLES = ['Student', 'Faculty'];
       if (!role || !ALLOWED_ROLES.includes(role)) {
         showStatus("Please select a valid user classification.", true);
         if (roleSelect) roleSelect.focus();
@@ -460,9 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
           })
         });
 
-        const data = await response.json().catch(function () {
-          return { success: false, message: "Invalid server response." };
-        });
+        const data = await parseApiResponse(response);
 
         if (!response.ok || !data.success) {
           setSubmitting(false);

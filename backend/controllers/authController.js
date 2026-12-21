@@ -1,6 +1,34 @@
 const { createClient } = require('@supabase/supabase-js');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
 const baseSupabase = require('../config/supabase');
+const { pool } = require('../config/db');
+
+/**
+ * Determines whether an error from Supabase indicates that the Supabase service
+ * is unconfigured or network-unreachable (as opposed to an auth rejection such as
+ * invalid credentials or email_not_confirmed).
+ *
+ * @param {any} err
+ * @returns {boolean}
+ */
+function isSupabaseUnavailable(err) {
+  if (!err) return false;
+  const msg = String(err.message || err).toLowerCase();
+  const code = String(err.code || err.cause?.code || '').toLowerCase();
+  return (
+    err.status === 0 ||
+    msg.includes('supabase authentication unavailable') ||
+    msg.includes('not configured') ||
+    msg.includes('fetch failed') ||
+    msg.includes('enotfound') ||
+    msg.includes('econnrefused') ||
+    msg.includes('etimedout') ||
+    code === 'enotfound' ||
+    code === 'econnrefused' ||
+    code === 'etimedout'
+  );
+}
 
 /**
  * Returns a user-scoped Supabase client when an access token is available,
@@ -40,7 +68,7 @@ function getScopedClient(token) {
  */
 const registerUser = async (req, res) => {
   try {
-    const { fullName, email, password, role, phone, city, area } = req.body;
+    const { fullName, email, password, role, phone, city, area } = req.body || {};
 
     // Validate required fields
     if (!fullName || !email || !password || !role || !city || !area) {
@@ -52,34 +80,96 @@ const registerUser = async (req, res) => {
 
     const trimmedEmail = email.trim().toLowerCase();
 
-    // Check if user already exists in public.users
-    const { data: existingUser } = await baseSupabase
-      .from('users')
-      .select('id')
-      .eq('email', trimmedEmail)
-      .maybeSingle();
+    // Check if user already exists in Supabase public.users (if Supabase is reachable)
+    let supabaseReachable = true;
+    try {
+      const { data: existingUser, error: existingErr } = await baseSupabase
+        .from('users')
+        .select('id')
+        .eq('email', trimmedEmail)
+        .maybeSingle();
 
-    if (existingUser) {
-      return res.status(409).json({
-        success: false,
-        message: 'An account with this email already exists. Please log in instead.'
-      });
+      if (existingErr && isSupabaseUnavailable(existingErr)) {
+        supabaseReachable = false;
+      } else if (existingUser) {
+        return res.status(409).json({
+          success: false,
+          message: 'An account with this email already exists. Please log in instead.'
+        });
+      }
+    } catch (lookupErr) {
+      if (isSupabaseUnavailable(lookupErr)) {
+        supabaseReachable = false;
+      } else {
+        throw lookupErr;
+      }
     }
 
     // Step 1: Create user in Supabase Auth with metadata for the DB trigger
-    const { data: authData, error: authError } = await baseSupabase.auth.signUp({
-      email: trimmedEmail,
-      password,
-      options: {
-        data: {
-          full_name: fullName.trim(),
+    let authData = null;
+    let authError = null;
+    if (supabaseReachable) {
+      const signUpRes = await baseSupabase.auth.signUp({
+        email: trimmedEmail,
+        password,
+        options: {
+          data: {
+            full_name: fullName.trim(),
+            role: role.trim(),
+            phone: phone ? phone.trim() : null,
+            city: city.trim(),
+            area: area.trim()
+          }
+        }
+      });
+      authData = signUpRes.data;
+      authError = signUpRes.error;
+    }
+
+    // Fallback to MySQL if Supabase is unconfigured or network-unreachable
+    if (!supabaseReachable || (authError && isSupabaseUnavailable(authError))) {
+      const [existingRows] = await pool.query(
+        'SELECT id FROM users WHERE email = ? LIMIT 1',
+        [trimmedEmail]
+      );
+      if (existingRows.length > 0) {
+        return res.status(409).json({
+          success: false,
+          message: 'An account with this email already exists. Please log in instead.'
+        });
+      }
+
+      const passwordHash = await bcrypt.hash(password, 10);
+      const [insertResult] = await pool.query(
+        `INSERT INTO users (full_name, email, password_hash, role, phone, city, area, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'Active')`,
+        [
+          fullName.trim(),
+          trimmedEmail,
+          passwordHash,
+          role.trim(),
+          phone ? phone.trim() : null,
+          city.trim(),
+          area.trim()
+        ]
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: 'User registered successfully.',
+        user: {
+          id: insertResult.insertId,
+          supabaseUid: null,
+          fullName: fullName.trim(),
+          email: trimmedEmail,
           role: role.trim(),
           phone: phone ? phone.trim() : null,
           city: city.trim(),
-          area: area.trim()
+          area: area.trim(),
+          status: 'Active'
         }
-      }
-    });
+      });
+    }
 
     if (authError) {
       if (authError.message && authError.message.toLowerCase().includes('already registered')) {
@@ -173,7 +263,7 @@ const registerUser = async (req, res) => {
  */
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     // Validate required credentials
     if (!email || !password) {
@@ -192,6 +282,72 @@ const loginUser = async (req, res) => {
     });
 
     if (authError) {
+      // Fall back to MySQL + bcrypt only when Supabase is unconfigured or network-unreachable
+      if (isSupabaseUnavailable(authError)) {
+        const [rows] = await pool.query(
+          `SELECT id, full_name, email, password_hash, role, phone, city, area, status, created_at, supabase_uid
+           FROM users
+           WHERE email = ?
+           LIMIT 1`,
+          [trimmedEmail]
+        );
+
+        const dbUser = rows[0];
+        if (!dbUser || !dbUser.password_hash || dbUser.password_hash === 'supabase_managed') {
+          return res.status(401).json({
+            success: false,
+            message: 'Invalid email or password. Please verify your credentials.'
+          });
+        }
+
+        const isMatch = await bcrypt.compare(password, dbUser.password_hash);
+        if (!isMatch) {
+          return res.status(401).json({
+            success: false,
+            message: 'Invalid email or password. Please verify your credentials.'
+          });
+        }
+
+        const dbStatus = (dbUser.status || 'Active').toLowerCase();
+        if (dbStatus === 'blocked' || dbStatus === 'suspended') {
+          return res.status(403).json({
+            success: false,
+            message: `Account is ${dbUser.status}. Access denied. Please contact administration.`
+          });
+        }
+
+        const safeUser = {
+          id: dbUser.id,
+          supabaseUid: dbUser.supabase_uid || null,
+          fullName: dbUser.full_name || '',
+          email: dbUser.email,
+          role: dbUser.role || 'Student',
+          phone: dbUser.phone !== undefined ? dbUser.phone : null,
+          city: dbUser.city || '',
+          area: dbUser.area || '',
+          status: dbUser.status || 'Active',
+          createdAt: dbUser.created_at
+        };
+
+        const jwtSecret = process.env.JWT_SECRET || 'bookcycle_secret_key_2026';
+        const authToken = jwt.sign(
+          {
+            id: safeUser.id,
+            email: safeUser.email,
+            role: safeUser.role || 'Student'
+          },
+          jwtSecret,
+          { expiresIn: '7d' }
+        );
+
+        return res.status(200).json({
+          success: true,
+          message: 'Login successful.',
+          token: authToken,
+          user: safeUser
+        });
+      }
+
       console.error('Supabase Auth login error:', authError.message, '(code:', authError.code, 'status:', authError.status, ')');
       const errorMsg = (authError.message || '').toLowerCase();
       const errorCode = (authError.code || '').toLowerCase();

@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "start": "node server.js",
-  "test": "node test_api_security.mjs"
-},
+    "start": "node server.js",
+    "test": "node test_handover_workflow.mjs",
+    "test:security": "node test_api_security.mjs",
+    "test:handover": "node test_handover_workflow.mjs"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

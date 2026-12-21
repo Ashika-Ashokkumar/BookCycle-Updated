@@ -762,6 +762,8 @@
         localStorage.removeItem('bookcycleCurrentUser');
         localStorage.removeItem('bookcycleUserData');
         localStorage.removeItem('bookcycleUser');
+        localStorage.removeItem('bookcycleAuthToken');
+        localStorage.removeItem('bookcycleRefreshToken');
         localStorage.setItem('bookcycleLoggedIn', 'false');
       } catch (e) {
         console.error('Logout error:', e);

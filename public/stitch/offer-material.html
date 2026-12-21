@@ -129,17 +129,23 @@
 </label>
 <input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-title" placeholder="e.g. Organic Chemistry Lecture Bindings, Volume II" type="text" value="Engineering Mathematics Notes"/>
 </div>
-<!-- Description Textarea -->
+<!-- Academic Level / Exam Category Dropdown -->
 <div class="space-y-1">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-primary" for="material-description">
-                Description &amp; Syllabus Context <span class="text-error">*</span>
+<label class="font-label-md text-label-md text-primary block" for="material-academic-level">
+              Academic Level / Exam Category <span class="text-error">*</span>
 </label>
-<span class="font-label-sm text-[11px] text-on-surface-variant">148 / 500 chars</span>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md pr-10 py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm cursor-pointer appearance-none" id="material-academic-level" required>
+<option disabled="" selected="" value="">Select category</option>
+<option value="School">School</option>
+<option value="College / University">College / University</option>
+<option value="Competitive Exams">Competitive Exams</option>
+<option value="Government Job Exams">Government Job Exams</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">expand_more</span>
 </div>
-<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md p-space-md rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none shadow-sm leading-relaxed" id="material-description" rows="4">Comprehensive multivariable calculus, linear algebra matrices, and differential equations handwritten compendium. Clean pages with solved semester problems.</textarea>
 </div>
-<!-- Dual Field: Quantity (Count Strict) & Academic Subject -->
+<!-- Dual Field: Quantity (Count Strict) & Academic Subject / Exam Name -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
 <!-- Numeric Count (Strict count, never weight) -->
 <div class="space-y-1">
@@ -152,12 +158,12 @@
 </div>
 <p class="font-label-sm text-[11px] text-on-surface-variant mt-1">Specify total count of booklets, volumes, or distinct sets.</p>
 </div>
-<!-- Subject Category -->
+<!-- Subject / Exam Name -->
 <div class="space-y-1">
 <label class="font-label-md text-label-md text-primary block" for="material-subject">
-                Subject <span class="text-error">*</span>
+                Subject / Exam Name <span class="text-error">*</span>
 </label>
-<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-subject" placeholder="Enter subject name" type="text"/>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm" id="material-subject" placeholder="Example: Mathematics, Biology, NEET, TNPSC Group 4" type="text"/>
 </div>
 </div>
 <!-- Condition Radio Array -->
@@ -244,14 +250,18 @@
 <span class="font-label-md text-label-md text-primary font-medium">Study Notes</span>
 </div>
 <div>
-<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Discipline</span>
-<span class="font-label-md text-label-md text-primary font-medium">Mathematics</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Academic Level</span>
+<span class="font-label-md text-label-md text-primary font-medium">—</span>
+</div>
+<div class="mt-2">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Subject / Exam Name</span>
+<span class="font-label-md text-label-md text-primary font-medium">—</span>
 </div>
 <div class="mt-2">
 <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Quantity</span>
 <span class="font-label-md text-label-md text-primary font-medium">5 Units</span>
 </div>
-<div class="mt-2">
+<div class="mt-2 col-span-2">
 <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider block">Condition</span>
 <span class="font-label-md text-label-md text-primary font-medium">Partially Used</span>
 </div>
@@ -290,11 +300,16 @@
 <div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[16px]">check</span>
 </div>
-<div>
+<div class="space-y-1">
 <h4 class="font-label-md text-label-md text-primary font-semibold">Material Listed Successfully</h4>
 <p class="font-body-sm text-[12px] text-on-surface-variant leading-snug mt-0.5">
               Your material is cataloged and available on BookCycle. Status: <strong class="text-primary font-semibold">Available</strong>.
             </p>
+<div class="mt-2 pt-2 border-t border-outline-variant/20 flex flex-wrap items-center gap-x-2 gap-y-1 font-label-sm text-[11px] text-on-surface-variant">
+  <span class="inline-flex items-center gap-1"><span class="font-semibold text-primary">Level:</span> <span id="preview-academic-level">—</span></span>
+  <span>&bull;</span>
+  <span class="inline-flex items-center gap-1"><span class="font-semibold text-primary">Subject / Exam:</span> <span id="preview-subject">—</span></span>
+</div>
 </div>
 </div>
 </div>
@@ -435,9 +450,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const category = document.querySelector('input[name="material_category"]:checked')?.value || 'Study Notes';
     const condition = document.querySelector('input[name="material_condition"]:checked')?.value || 'Partially Used';
     const quantity = getValue('#material-quantity', '5');
-    const subject = getValue('#material-subject', 'Mathematics');
+    const subject = getValue('#material-subject', '');
     const city = getValue('#material-city', 'Madurai');
     const area = getValue('#material-area', 'Anna Nagar / Univ Gate');
+    const academicLevel = getValue('#material-academic-level', '');
 
     // Find the actual Offer Ledger card by its visible heading text.
     const ledgerLabel = Array.from(document.querySelectorAll('span')).find(
@@ -466,7 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ledgerTitle = ledger.querySelector('h3');
     if (ledgerTitle) ledgerTitle.textContent = title;
 
-    // Category, Discipline, Quantity and Condition.
+    // Category, Academic Level, Subject / Exam Name, Quantity and Condition.
     const infoBoxes = ledger.querySelectorAll('.grid.grid-cols-2 > div');
     infoBoxes.forEach(box => {
       const labels = box.querySelectorAll('span');
@@ -477,7 +493,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!valueEl) return;
 
       if (label === 'Category') valueEl.textContent = category;
-      else if (label === 'Discipline') valueEl.textContent = subject;
+      else if (label === 'Academic Level' || label === 'Academic Level / Exam Category') {
+        valueEl.textContent = (academicLevel && academicLevel !== 'Select category') ? academicLevel : '—';
+      }
+      else if (label === 'Subject / Exam Name' || label === 'Subject' || label === 'Discipline') {
+        valueEl.textContent = subject || '—';
+      }
       else if (label === 'Quantity') valueEl.textContent = `${quantity} Units`;
       else if (label === 'Condition') valueEl.textContent = condition;
     });
@@ -490,16 +511,33 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       if (textNode) textNode.textContent = ` ${city}, ${area}`;
     }
+
+    // Post-publish preview update
+    const prevAcademic = document.getElementById('preview-academic-level');
+    if (prevAcademic) {
+      prevAcademic.textContent = (academicLevel && academicLevel !== 'Select category') ? academicLevel : '—';
+    }
+    const prevSubj = document.getElementById('preview-subject');
+    if (prevSubj) {
+      prevSubj.textContent = subject || '—';
+    }
   }
 
   purposeInputs.forEach(input => {
     input.addEventListener('change', updatePurposeUI);
     input.addEventListener('input', updatePurposeUI);
   });
-  ['#material-title', '#material-quantity', '#material-city', '#material-area', '#material-subject'].forEach(selector => {
-    document.querySelector(selector)?.addEventListener('input', () => {
+  ['#material-title', '#material-quantity', '#material-city', '#material-area', '#material-subject', '#material-academic-level'].forEach(selector => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.addEventListener('input', () => {
       updateLedger(document.querySelector('input[name="material_purpose"]:checked')?.value || 'Reuse');
     });
+    if (el.tagName === 'SELECT') {
+      el.addEventListener('change', () => {
+        updateLedger(document.querySelector('input[name="material_purpose"]:checked')?.value || 'Reuse');
+      });
+    }
   });
   document.querySelectorAll('input[name="material_category"], input[name="material_condition"]').forEach(el => {
     el.addEventListener('change', () => updateLedger(document.querySelector('input[name="material_purpose"]:checked')?.value || 'Reuse'));
@@ -523,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const setVal = (id, val) => { if (val !== undefined) { const el = document.getElementById(id); if (el) el.value = val; } };
       setVal('material-title', editingMaterial.title);
-      setVal('material-description', editingMaterial.description);
+      setVal('material-academic-level', editingMaterial.academicLevel || editingMaterial.academic_level || '');
       setVal('material-subject', editingMaterial.subject);
       setVal('material-quantity', editingMaterial.quantity);
       setVal('material-city', editingMaterial.city);
@@ -599,11 +637,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const descInput = document.getElementById('material-description');
-      const description = descInput ? descInput.value.trim() : '';
-      if (!description) {
-        alert('Please enter a description for the material.');
-        if (descInput) descInput.focus();
+      const academicLevelSelect = document.getElementById('material-academic-level');
+      const academicLevel = academicLevelSelect ? academicLevelSelect.value.trim() : '';
+      if (!academicLevel) {
+        alert('Please select an Academic Level / Exam Category.');
+        if (academicLevelSelect) academicLevelSelect.focus();
         return;
       }
 
@@ -619,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const subjectInput = document.getElementById('material-subject');
       const subject = subjectInput ? subjectInput.value.trim() : '';
       if (!subject) {
-        alert('Please enter a subject.');
+        alert('Please enter a subject / exam name.');
         if (subjectInput) subjectInput.focus();
         return;
       }
@@ -677,12 +715,14 @@ document.addEventListener('DOMContentLoaded', () => {
         title: title,
         purpose: purpose,
         category: category,
+        academicLevel: academicLevel,
+        academic_level: academicLevel,
         condition: condition,
         quantity: String(qtyNum),
         subject: subject,
         city: city,
         area: area,
-        description: description,
+        description: '',
         instructions: instructions,
         image: '',
         status: 'Available',
@@ -715,12 +755,14 @@ document.addEventListener('DOMContentLoaded', () => {
             title: title,
             purpose: purpose,
             category: category,
+            academicLevel: academicLevel,
+            academic_level: academicLevel,
             condition: condition,
             quantity: String(qtyNum),
             subject: subject,
             city: city,
             area: area,
-            description: description,
+            description: existingItem.description || '',
             instructions: instructions,
             image: '',
             createdAt: existingItem.createdAt,
@@ -769,12 +811,13 @@ document.addEventListener('DOMContentLoaded', () => {
               title: title,
               purpose: purpose,
               category: category,
+              academicLevel: academicLevel,
               condition: condition,
               quantity: String(qtyNum),
               subject: subject,
               city: city,
               area: area,
-              description: description,
+              description: '',
               instructions: instructions,
               ownerEmail: owner ? owner.email : ""
             })

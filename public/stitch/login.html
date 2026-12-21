@@ -268,6 +268,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  async function parseApiResponse(response) {
+    const text = await response.text();
+    if (!text) {
+      if (response.status === 502 || response.status === 503 || response.status === 504) {
+        return { success: false, message: "Server is currently unavailable. Please ensure the backend service is running and try again." };
+      }
+      return { success: false, message: "Invalid server response." };
+    }
+    try {
+      return JSON.parse(text);
+    } catch {
+      if (response.status === 502 || response.status === 503 || response.status === 504) {
+        return { success: false, message: "Server is currently unavailable. Please ensure the backend service is running and try again." };
+      }
+      return { success: false, message: "Invalid server response." };
+    }
+  }
+
   if (loginForm) {
     loginForm.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -297,9 +315,7 @@ document.addEventListener("DOMContentLoaded", function () {
           })
         });
 
-        const data = await response.json().catch(function () {
-          return { success: false, message: "Invalid server response." };
-        });
+        const data = await parseApiResponse(response);
 
         if (!response.ok || !data.success) {
           setSubmitting(false);
@@ -396,9 +412,7 @@ document.addEventListener("DOMContentLoaded", function () {
           body: JSON.stringify({ email: email })
         });
 
-        const data = await response.json().catch(function () {
-          return { success: false, message: "Invalid server response." };
-        });
+        const data = await parseApiResponse(response);
 
         if (response.ok && data.success) {
           showStatus("Password recovery email sent! Please check your inbox for the reset link.", false);
