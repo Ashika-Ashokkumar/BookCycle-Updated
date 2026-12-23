@@ -293,84 +293,10 @@ const loginUser = async (req, res) => {
     });
 
     if (authError) {
-      // Fall back to MySQL + bcrypt only when Supabase is unconfigured or network-unreachable
-      if (isSupabaseUnavailable(authError)) {
-        if (!isMysqlFallbackConfigured()) {
-          return res.status(503).json({
-            success: false,
-            message: 'Authentication service is temporarily unavailable. Please try again later.'
-          });
-        }
-
-        const [rows] = await pool.query(
-          `SELECT id, full_name, email, password_hash, role, phone, city, area, status, created_at, supabase_uid
-           FROM users
-           WHERE email = ?
-           LIMIT 1`,
-          [trimmedEmail]
-        );
-
-        const dbUser = rows[0];
-        if (!dbUser || !dbUser.password_hash || dbUser.password_hash === 'supabase_managed') {
-          return res.status(401).json({
-            success: false,
-            message: 'Invalid email or password. Please verify your credentials.'
-          });
-        }
-
-        const isMatch = await bcrypt.compare(password, dbUser.password_hash);
-        if (!isMatch) {
-          return res.status(401).json({
-            success: false,
-            message: 'Invalid email or password. Please verify your credentials.'
-          });
-        }
-
-        const dbStatus = (dbUser.status || 'Active').toLowerCase();
-        if (dbStatus === 'blocked' || dbStatus === 'suspended') {
-          return res.status(403).json({
-            success: false,
-            message: `Account is ${dbUser.status}. Access denied. Please contact administration.`
-          });
-        }
-
-        const safeUser = {
-          id: dbUser.id,
-          supabaseUid: dbUser.supabase_uid || null,
-          fullName: dbUser.full_name || '',
-          email: dbUser.email,
-          role: dbUser.role || 'Student',
-          phone: dbUser.phone !== undefined ? dbUser.phone : null,
-          city: dbUser.city || '',
-          area: dbUser.area || '',
-          status: dbUser.status || 'Active',
-          createdAt: dbUser.created_at
-        };
-
-        const jwtSecret = process.env.JWT_SECRET || 'bookcycle_secret_key_2026';
-        const authToken = jwt.sign(
-          {
-            id: safeUser.id,
-            email: safeUser.email,
-            role: safeUser.role || 'Student'
-          },
-          jwtSecret,
-          { expiresIn: '7d' }
-        );
-
-        return res.status(200).json({
-          success: true,
-          message: 'Login successful.',
-          token: authToken,
-          user: safeUser
-        });
-      }
-
-      console.error('Supabase Auth login error:', authError.message, '(code:', authError.code, 'status:', authError.status, ')');
       const errorMsg = (authError.message || '').toLowerCase();
       const errorCode = (authError.code || '').toLowerCase();
 
-      // Clear guidance if email is not yet confirmed
+      // Clear guidance if email is not yet confirmed in Supabase Auth
       if (errorCode === 'email_not_confirmed' || errorMsg.includes('email not confirmed') || errorMsg.includes('not confirmed')) {
         return res.status(401).json({
           success: false,
@@ -378,6 +304,81 @@ const loginUser = async (req, res) => {
         });
       }
 
+      const supabaseUnavailable = isSupabaseUnavailable(authError);
+
+      // Fall back to MySQL + bcrypt when Supabase is unavailable or when credentials
+      // belong to a local MySQL user (e.g. legacy accounts or locally updated passwords)
+      if (isMysqlFallbackConfigured()) {
+        try {
+          const [rows] = await pool.query(
+            `SELECT id, full_name, email, password_hash, role, phone, city, area, status, created_at, supabase_uid
+             FROM users
+             WHERE email = ?
+             LIMIT 1`,
+            [trimmedEmail]
+          );
+
+          const dbUser = rows[0];
+          if (dbUser && dbUser.password_hash && dbUser.password_hash !== 'supabase_managed') {
+            const isMatch = await bcrypt.compare(password, dbUser.password_hash);
+            if (isMatch) {
+              const dbStatus = (dbUser.status || 'Active').toLowerCase();
+              if (dbStatus === 'blocked' || dbStatus === 'suspended') {
+                return res.status(403).json({
+                  success: false,
+                  message: `Account is ${dbUser.status}. Access denied. Please contact administration.`
+                });
+              }
+
+              const safeUser = {
+                id: dbUser.id,
+                supabaseUid: dbUser.supabase_uid || null,
+                fullName: dbUser.full_name || '',
+                email: dbUser.email,
+                role: dbUser.role || 'Student',
+                phone: dbUser.phone !== undefined ? dbUser.phone : null,
+                city: dbUser.city || '',
+                area: dbUser.area || '',
+                status: dbUser.status || 'Active',
+                createdAt: dbUser.created_at
+              };
+
+              const jwtSecret = process.env.JWT_SECRET || 'bookcycle_secret_key_2026';
+              const authToken = jwt.sign(
+                {
+                  id: safeUser.id,
+                  email: safeUser.email,
+                  role: safeUser.role || 'Student'
+                },
+                jwtSecret,
+                { expiresIn: '7d' }
+              );
+
+              return res.status(200).json({
+                success: true,
+                message: 'Login successful.',
+                token: authToken,
+                user: safeUser
+              });
+            }
+          }
+        } catch (mysqlErr) {
+          console.error('MySQL fallback login error:', mysqlErr.message);
+          if (supabaseUnavailable) {
+            return res.status(503).json({
+              success: false,
+              message: 'Authentication service is temporarily unavailable. Please try again later.'
+            });
+          }
+        }
+      } else if (supabaseUnavailable) {
+        return res.status(503).json({
+          success: false,
+          message: 'Authentication service is temporarily unavailable. Please try again later.'
+        });
+      }
+
+      console.error('Supabase Auth login error:', authError.message, '(code:', authError.code, 'status:', authError.status, ')');
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password. Please verify your credentials.'
