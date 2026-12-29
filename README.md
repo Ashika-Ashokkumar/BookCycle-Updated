@@ -1,16 +1,40 @@
-# React + Vite
+# BookCycle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A platform to donate, reuse and recycle study materials.
 
-Currently, two official plugins are available:
+## Tech Stack
+- Frontend: React.js + Vite
+- Backend: Node.js + Express.js
+- Database: TiDB Cloud
+- Authentication: Supabase Auth
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Installation
+1. Install Node.js.
+2. Clone the repository:
+```
+git clone https://github.com/Ashika-Ashokkumar/BookCycle-Updated.git
+cd BookCycle-Updated
+```
+3. Run the frontend:
+```
+npm install
+npm run dev
+```
+4. In a new terminal, run the backend:
+```
+cd BookCycle-Updated/backend
+npm install
+npm start
+```
 
-## React Compiler
+## Configuration
+- Create a `.env` file with your own Supabase and TiDB Cloud details.
+- Run `supabase_schema.sql` and then `supabase_triggers.sql` in the Supabase SQL Editor.
+- Do not upload `.env` to GitHub.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Team
+- Ashika Ashokkumar
+- Pragathee S
+- J. Vijaya Lakshmi Swathi
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Guide: Dr. R. Murugeswari
